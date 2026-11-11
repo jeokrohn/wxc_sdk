@@ -49,6 +49,7 @@ from script.sdk_sync._endpoint_resolver import (
     resolve_http_method,
 )
 from wxc_sdk import WebexSimpleApi
+from wxc_sdk.api_child import ApiChild
 
 __all__ = [
     'EndpointReference',
@@ -137,16 +138,15 @@ def is_base_attr(*, base: type[Any], name: str, attr: Any) -> bool:
 
 def obj_methods(obj: Any) -> Iterator[str]:
     """
-    Get names of all methods defined in the object class and not inherited from a base class.
+    Get user-facing methods defined on the object class or one of its mixins.
 
-    The SDK API tree contains many helper methods inherited from :class:`ApiChild`.
-    Those helpers are intentionally excluded so the output focuses on user-facing SDK
-    calls.
+    Methods inherited from :class:`ApiChild` provide shared request plumbing and are
+    excluded. Methods inherited from any other class remain eligible; endpoint and HTTP
+    method resolution filters out helpers that do not represent SDK operations.
 
     :param obj: API object to inspect.
     :return: Iterator of method names such as ``list`` or ``details``.
     """
-    bases = obj.__class__.__bases__
     obj_class = obj.__class__
     for name in dir(obj_class):
         if name.startswith('_'):
@@ -156,7 +156,8 @@ def obj_methods(obj: Any) -> Iterator[str]:
         attr = getattr(obj_class, name)
         if not callable(attr):
             continue
-        if any(is_base_attr(base=base, name=name, attr=attr) for base in bases):
+        owner = next((base for base in obj_class.__mro__ if name in base.__dict__), None)
+        if owner in ApiChild.__mro__:
             continue
         yield name
 

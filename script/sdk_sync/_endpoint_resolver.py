@@ -148,7 +148,7 @@ def eval_expr(node: ast.AST, env: dict[str, Any]) -> Any:
         value = eval_expr(node.value, env)
         if isinstance(value, Placeholder):
             return Placeholder(node.attr)
-        return Placeholder(node.attr)
+        return getattr(value, node.attr, Placeholder(node.attr))
     if isinstance(node, ast.JoinedStr):
         parts = []
         for value in node.values:
@@ -489,6 +489,7 @@ def resolve_endpoint(obj: Any, method_name: str) -> str | None:
         for name, parameter in signature.parameters.items()
         if name != 'self' and parameter.kind not in {inspect.Parameter.VAR_POSITIONAL, inspect.Parameter.VAR_KEYWORD}
     }
+    env['self'] = obj
 
     for call in endpoint_calls(func):
         try:
