@@ -507,7 +507,7 @@ class VoicemailMessageStorage(ApiModel):
 
 
 class VoicemailEnabled(ApiModel):
-    enabled: bool
+    enabled: Optional[bool] = None
 
 
 class VoicemailNotifications(VoicemailEnabled):
