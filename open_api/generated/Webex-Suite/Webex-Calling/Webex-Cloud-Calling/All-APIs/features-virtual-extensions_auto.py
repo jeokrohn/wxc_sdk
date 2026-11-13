@@ -160,10 +160,10 @@ class FeaturesVirtualExtensionsApi(ApiChild, base='telephony/config'):
     query parameter.
     """
 
-    def get_a_list_of_a_virtual_extension_range(self, order: str = None, name: str = None, prefix: str = None,
-                                                location_id: str = None, org_level_only: bool = None,
-                                                org_id: str = None,
-                                                **params: Any) -> Generator[GetVirtualExtensionRangeListObject, None, None]:
+    def get_alist_of_avirtual_extension_range(self, order: str = None, name: str = None, prefix: str = None,
+                                              location_id: str = None, org_level_only: bool = None,
+                                              org_id: str = None,
+                                              **params: Any) -> Generator[GetVirtualExtensionRangeListObject, None, None]:
         """
         Get a list of a Virtual Extension Range
 
@@ -210,8 +210,8 @@ class FeaturesVirtualExtensionsApi(ApiChild, base='telephony/config'):
         url = self.ep('virtualExtensionRanges')
         return self.session.follow_pagination(url=url, model=GetVirtualExtensionRangeListObject, item_key='virtualExtensionRanges', params=params)
 
-    def create_a_virtual_extension_range(self, name: str, prefix: str, patterns: list[str] = None,
-                                         location_id: str = None, org_id: str = None) -> str:
+    def create_avirtual_extension_range(self, name: str, prefix: str, patterns: list[str] = None,
+                                        location_id: str = None, org_id: str = None) -> str:
         """
         Create a Virtual Extension Range
 
@@ -259,11 +259,11 @@ class FeaturesVirtualExtensionsApi(ApiChild, base='telephony/config'):
         r = data['id']
         return r
 
-    def validate_the_prefix_and_extension_pattern_for_a_virtual_extension_range(self, location_id: str = None,
-                                                                                name: str = None, prefix: str = None,
-                                                                                patterns: list[str] = None,
-                                                                                range_id: str = None,
-                                                                                org_id: str = None) -> ValidateVirtualExtensionRangeResponseObject:
+    def validate_the_prefix_and_extension_pattern_for_avirtual_extension_range(self, location_id: str = None,
+                                                                               name: str = None, prefix: str = None,
+                                                                               patterns: list[str] = None,
+                                                                               range_id: str = None,
+                                                                               org_id: str = None) -> ValidateVirtualExtensionRangeResponseObject:
         """
         Validate the prefix and extension pattern for a Virtual Extension Range.
 
@@ -311,7 +311,7 @@ class FeaturesVirtualExtensionsApi(ApiChild, base='telephony/config'):
         r = ValidateVirtualExtensionRangeResponseObject.model_validate(data)
         return r
 
-    def delete_a_virtual_extension_range(self, extension_range_id: str, org_id: str = None) -> None:
+    def delete_avirtual_extension_range(self, extension_range_id: str, org_id: str = None) -> None:
         """
         Delete a Virtual Extension Range
 
@@ -338,8 +338,8 @@ class FeaturesVirtualExtensionsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'virtualExtensionRanges/{extension_range_id}')
         super().delete(url, params=params)
 
-    def get_details_of_a_virtual_extension_range(self, extension_range_id: str,
-                                                 org_id: str = None) -> GetVirtualExtensionRangeDetailsObject:
+    def get_details_of_avirtual_extension_range(self, extension_range_id: str,
+                                                org_id: str = None) -> GetVirtualExtensionRangeDetailsObject:
         """
         Get details of a Virtual Extension Range
 
@@ -477,8 +477,8 @@ class FeaturesVirtualExtensionsApi(ApiChild, base='telephony/config'):
         url = self.ep('virtualExtensions')
         return self.session.follow_pagination(url=url, model=GetVirtualExtensionObject, item_key='virtualExtensions', params=params)
 
-    def create_a_virtual_extension(self, display_name: str, phone_number: str, extension: str, first_name: str = None,
-                                   last_name: str = None, location_id: str = None, org_id: str = None) -> str:
+    def create_avirtual_extension(self, display_name: str, phone_number: str, extension: str, first_name: str = None,
+                                  last_name: str = None, location_id: str = None, org_id: str = None) -> str:
         """
         Create a Virtual Extension
 
@@ -621,7 +621,7 @@ class FeaturesVirtualExtensionsApi(ApiChild, base='telephony/config'):
         url = self.ep('virtualExtensions/settings')
         super().put(url, params=params, json=body)
 
-    def delete_a_virtual_extension(self, extension_id: str, org_id: str = None) -> None:
+    def delete_avirtual_extension(self, extension_id: str, org_id: str = None) -> None:
         """
         Delete a Virtual Extension
 
@@ -646,7 +646,7 @@ class FeaturesVirtualExtensionsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'virtualExtensions/{extension_id}')
         super().delete(url, params=params)
 
-    def get_a_virtual_extension(self, extension_id: str, org_id: str = None) -> GetVirtualExtensionObject:
+    def get_avirtual_extension(self, extension_id: str, org_id: str = None) -> GetVirtualExtensionObject:
         """
         Get a Virtual Extension
 
@@ -674,9 +674,9 @@ class FeaturesVirtualExtensionsApi(ApiChild, base='telephony/config'):
         r = GetVirtualExtensionObject.model_validate(data)
         return r
 
-    def update_a_virtual_extension(self, extension_id: str, first_name: str = None, last_name: str = None,
-                                   display_name: str = None, phone_number: str = None, extension: str = None,
-                                   org_id: str = None) -> None:
+    def update_avirtual_extension(self, extension_id: str, first_name: str = None, last_name: str = None,
+                                  display_name: str = None, phone_number: str = None, extension: str = None,
+                                  org_id: str = None) -> None:
         """
         Update a Virtual Extension
 

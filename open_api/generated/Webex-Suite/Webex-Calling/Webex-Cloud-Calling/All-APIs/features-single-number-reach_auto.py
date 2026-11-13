@@ -122,7 +122,7 @@ class FeaturesSingleNumberReachApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/singleNumberReach/availableNumbers')
         return self.session.follow_pagination(url=url, model=SingleNumberReachPrimaryAvailableNumberObject, item_key='phoneNumbers', params=params)
 
-    def get_single_number_reach_settings_for_a_person(self, person_id: str) -> GetSingleNumberReachObject:
+    def get_single_number_reach_settings_for_aperson(self, person_id: str) -> GetSingleNumberReachObject:
         """
         Get Single Number Reach Settings For A Person
 
@@ -144,8 +144,8 @@ class FeaturesSingleNumberReachApi(ApiChild, base='telephony/config'):
         r = GetSingleNumberReachObject.model_validate(data)
         return r
 
-    def update_single_number_reach_settings_for_a_person(self, person_id: str,
-                                                         alert_all_numbers_for_click_to_dial_calls_enabled: bool = None) -> None:
+    def update_single_number_reach_settings_for_aperson(self, person_id: str,
+                                                        alert_all_numbers_for_click_to_dial_calls_enabled: bool = None) -> None:
         """
         Update Single number reach settings for a person.
 
@@ -169,9 +169,9 @@ class FeaturesSingleNumberReachApi(ApiChild, base='telephony/config'):
         url = self.ep(f'people/{person_id}/singleNumberReach')
         super().put(url, json=body)
 
-    def create_single_number_reach_for_a_person(self, person_id: str, phone_number: str, enabled: bool, name: str,
-                                                do_not_forward_calls_enabled: bool = None,
-                                                answer_confirmation_enabled: bool = None) -> str:
+    def create_single_number_reach_for_aperson(self, person_id: str, phone_number: str, enabled: bool, name: str,
+                                               do_not_forward_calls_enabled: bool = None,
+                                               answer_confirmation_enabled: bool = None) -> str:
         """
         Create Single Number Reach For a Person
 
@@ -213,7 +213,7 @@ class FeaturesSingleNumberReachApi(ApiChild, base='telephony/config'):
         r = data['id']
         return r
 
-    def delete_a_single_number_reach_number(self, person_id: str, id: str, org_id: str = None) -> None:
+    def delete_asingle_number_reach_number(self, person_id: str, id: str, org_id: str = None) -> None:
         """
         Delete A Single Number Reach Number
 
@@ -240,10 +240,10 @@ class FeaturesSingleNumberReachApi(ApiChild, base='telephony/config'):
         url = self.ep(f'people/{person_id}/singleNumberReach/numbers/{id}')
         super().delete(url, params=params)
 
-    def update_single_number_reach_settings_for_a_number(self, person_id: str, id: str, phone_number: str,
-                                                         enabled: bool, name: str,
-                                                         do_not_forward_calls_enabled: bool = None,
-                                                         answer_confirmation_enabled: bool = None) -> str:
+    def update_single_number_reach_settings_for_anumber(self, person_id: str, id: str, phone_number: str,
+                                                        enabled: bool, name: str,
+                                                        do_not_forward_calls_enabled: bool = None,
+                                                        answer_confirmation_enabled: bool = None) -> str:
         """
         Update Single number reach settings for a number.
 

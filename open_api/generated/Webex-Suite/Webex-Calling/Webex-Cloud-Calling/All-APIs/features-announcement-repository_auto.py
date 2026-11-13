@@ -273,9 +273,9 @@ class FeaturesAnnouncementRepositoryApi(ApiChild, base='telephony/config'):
         url = self.ep('announcements')
         return self.session.follow_pagination(url=url, model=AnnouncementsListResponse, item_key='announcements', params=params)
 
-    def upload_a_binary_announcement_greeting_at_organization_level(self, name: str, file_uri: str, file_name: str,
-                                                                    is_text_to_speech: bool = None,
-                                                                    org_id: str = None) -> str:
+    def upload_abinary_announcement_greeting_at_organization_level(self, name: str, file_uri: str, file_name: str,
+                                                                   is_text_to_speech: bool = None,
+                                                                   org_id: str = None) -> str:
         """
         Upload a binary announcement greeting at organization level
 
@@ -398,8 +398,8 @@ class FeaturesAnnouncementRepositoryApi(ApiChild, base='telephony/config'):
         url = self.ep(f'announcements/{announcement_id}')
         super().delete(url, params=params)
 
-    def fetch_details_of_a_binary_announcement_greeting_at_the_organization_level(self, announcement_id: str,
-                                                                                  org_id: str = None) -> AnnouncementResponseWithPlaylist:
+    def fetch_details_of_abinary_announcement_greeting_at_the_organization_level(self, announcement_id: str,
+                                                                                 org_id: str = None) -> AnnouncementResponseWithPlaylist:
         """
         Fetch details of a binary announcement greeting at the organization level
 
@@ -424,10 +424,10 @@ class FeaturesAnnouncementRepositoryApi(ApiChild, base='telephony/config'):
         r = AnnouncementResponseWithPlaylist.model_validate(data)
         return r
 
-    def modify_a_binary_announcement_greeting_at_organization_level(self, announcement_id: str, name: str,
-                                                                    file_uri: str, file_name: str,
-                                                                    is_text_to_speech: bool = None,
-                                                                    org_id: str = None) -> None:
+    def modify_abinary_announcement_greeting_at_organization_level(self, announcement_id: str, name: str,
+                                                                   file_uri: str, file_name: str,
+                                                                   is_text_to_speech: bool = None,
+                                                                   org_id: str = None) -> None:
         """
         Modify a binary announcement greeting at organization level
 
@@ -496,9 +496,9 @@ class FeaturesAnnouncementRepositoryApi(ApiChild, base='telephony/config'):
         r = data['fileUri']
         return r
 
-    def upload_a_binary_announcement_greeting_at_the_location_level(self, location_id: str, name: str, file_uri: str,
-                                                                    file_name: str, is_text_to_speech: bool = None,
-                                                                    org_id: str = None) -> str:
+    def upload_abinary_announcement_greeting_at_the_location_level(self, location_id: str, name: str, file_uri: str,
+                                                                   file_name: str, is_text_to_speech: bool = None,
+                                                                   org_id: str = None) -> str:
         """
         Upload a binary announcement greeting at the location level
 
@@ -542,8 +542,8 @@ class FeaturesAnnouncementRepositoryApi(ApiChild, base='telephony/config'):
         r = data['id']
         return r
 
-    def fetch_repository_usage_for_announcements_in_a_location(self, location_id: str,
-                                                               org_id: str = None) -> AnnouncementUsageResponse:
+    def fetch_repository_usage_for_announcements_in_alocation(self, location_id: str,
+                                                              org_id: str = None) -> AnnouncementUsageResponse:
         """
         Fetch repository usage for announcements in a location
 
@@ -566,8 +566,8 @@ class FeaturesAnnouncementRepositoryApi(ApiChild, base='telephony/config'):
         r = AnnouncementUsageResponse.model_validate(data)
         return r
 
-    def delete_an_announcement_greeting_in_a_location(self, location_id: str, announcement_id: str,
-                                                      org_id: str = None) -> None:
+    def delete_an_announcement_greeting_in_alocation(self, location_id: str, announcement_id: str,
+                                                     org_id: str = None) -> None:
         """
         Delete an announcement greeting in a location.
 
@@ -588,8 +588,8 @@ class FeaturesAnnouncementRepositoryApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/announcements/{announcement_id}')
         super().delete(url, params=params)
 
-    def fetch_details_of_a_binary_announcement_greeting_at_location_level(self, location_id: str, announcement_id: str,
-                                                                          org_id: str = None) -> AnnouncementResponse:
+    def fetch_details_of_abinary_announcement_greeting_at_location_level(self, location_id: str, announcement_id: str,
+                                                                         org_id: str = None) -> AnnouncementResponse:
         """
         Fetch details of a binary announcement greeting at location level
 
@@ -616,10 +616,10 @@ class FeaturesAnnouncementRepositoryApi(ApiChild, base='telephony/config'):
         r = AnnouncementResponse.model_validate(data)
         return r
 
-    def modify_a_binary_announcement_greeting_at_location_level(self, location_id: str, announcement_id: str,
-                                                                name: str, file_uri: str, file_name: str,
-                                                                is_text_to_speech: bool = None,
-                                                                org_id: str = None) -> None:
+    def modify_abinary_announcement_greeting_at_location_level(self, location_id: str, announcement_id: str, name: str,
+                                                               file_uri: str, file_name: str,
+                                                               is_text_to_speech: bool = None,
+                                                               org_id: str = None) -> None:
         """
         Modify a binary announcement greeting at location level
 

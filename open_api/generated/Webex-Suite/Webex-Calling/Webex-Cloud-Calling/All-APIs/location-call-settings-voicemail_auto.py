@@ -515,17 +515,17 @@ class LocationCallSettingsVoicemailApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/voicemail')
         super().put(url, params=params, json=body)
 
-    def create_a_new_voicemail_group_for_a_location(self, location_id: str, name: str, extension: int, passcode: int,
-                                                    language_code: str,
-                                                    message_storage: GetLocationVoicemailGroupObjectMessageStorage,
-                                                    notifications: GetLocationVoicemailGroupObjectNotifications,
-                                                    fax_message: GetLocationVoicemailGroupObjectFaxMessage,
-                                                    transfer_to_number: GetLocationVoicemailGroupObjectNotifications,
-                                                    email_copy_of_message: GetLocationVoicemailGroupObjectEmailCopyOfMessage,
-                                                    phone_number: str = None, first_name: str = None,
-                                                    last_name: str = None,
-                                                    direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
-                                                    dial_by_name: str = None, org_id: str = None) -> str:
+    def create_anew_voicemail_group_for_alocation(self, location_id: str, name: str, extension: int, passcode: int,
+                                                  language_code: str,
+                                                  message_storage: GetLocationVoicemailGroupObjectMessageStorage,
+                                                  notifications: GetLocationVoicemailGroupObjectNotifications,
+                                                  fax_message: GetLocationVoicemailGroupObjectFaxMessage,
+                                                  transfer_to_number: GetLocationVoicemailGroupObjectNotifications,
+                                                  email_copy_of_message: GetLocationVoicemailGroupObjectEmailCopyOfMessage,
+                                                  phone_number: str = None, first_name: str = None,
+                                                  last_name: str = None,
+                                                  direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
+                                                  dial_by_name: str = None, org_id: str = None) -> str:
         """
         Create a new Voicemail Group for a Location
 
@@ -670,8 +670,8 @@ class LocationCallSettingsVoicemailApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/voicemailGroups/faxMessage/availableNumbers')
         return self.session.follow_pagination(url=url, model=VoicePortalAvailableNumberObject, item_key='phoneNumbers', params=params)
 
-    def delete_a_voicemail_group_for_a_location(self, location_id: str, voicemail_group_id: str,
-                                                org_id: str = None) -> None:
+    def delete_avoicemail_group_for_alocation(self, location_id: str, voicemail_group_id: str,
+                                              org_id: str = None) -> None:
         """
         Delete a Voicemail Group for a Location
 

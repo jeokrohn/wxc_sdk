@@ -648,8 +648,8 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         url = self.ep(f'telephony/config/workspaces/{workspace_id}/monitoring/speedDials/availableMembers')
         return self.session.follow_pagination(url=url, model=AvailableMemberObject, item_key='members', params=params)
 
-    def retrieve_call_forwarding_settings_for_a_workspace(self, workspace_id: str,
-                                                          org_id: str = None) -> ModifyPlaceCallForwardSettings:
+    def retrieve_call_forwarding_settings_for_aworkspace(self, workspace_id: str,
+                                                         org_id: str = None) -> ModifyPlaceCallForwardSettings:
         """
         Retrieve Call Forwarding Settings for a Workspace.
 
@@ -686,10 +686,10 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         r = ModifyPlaceCallForwardSettings.model_validate(data)
         return r
 
-    def modify_call_forwarding_settings_for_a_workspace(self, workspace_id: str,
-                                                        call_forwarding: CallForwardingPlaceSettingGet,
-                                                        business_continuity: CallForwardingBusyGet,
-                                                        org_id: str = None) -> None:
+    def modify_call_forwarding_settings_for_aworkspace(self, workspace_id: str,
+                                                       call_forwarding: CallForwardingPlaceSettingGet,
+                                                       business_continuity: CallForwardingBusyGet,
+                                                       org_id: str = None) -> None:
         """
         Modify call forwarding settings for a Workspace.
 
@@ -733,7 +733,7 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         url = self.ep(f'workspaces/{workspace_id}/features/callForwarding')
         super().put(url, params=params, json=body)
 
-    def retrieve_call_waiting_settings_for_a_workspace(self, workspace_id: str, org_id: str = None) -> bool:
+    def retrieve_call_waiting_settings_for_aworkspace(self, workspace_id: str, org_id: str = None) -> bool:
         """
         Retrieve Call Waiting Settings for a Workspace.
 
@@ -760,8 +760,8 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         r = data['enabled']
         return r
 
-    def modify_call_waiting_settings_for_a_workspace(self, workspace_id: str, enabled: bool = None,
-                                                     org_id: str = None) -> None:
+    def modify_call_waiting_settings_for_aworkspace(self, workspace_id: str, enabled: bool = None,
+                                                    org_id: str = None) -> None:
         """
         Modify Call Waiting Settings for a Workspace.
 
@@ -791,7 +791,7 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         url = self.ep(f'workspaces/{workspace_id}/features/callWaiting')
         super().put(url, params=params, json=body)
 
-    def read_caller_id_settings_for_a_workspace(self, workspace_id: str, org_id: str = None) -> PlaceCallerIdGet:
+    def read_caller_idsettings_for_aworkspace(self, workspace_id: str, org_id: str = None) -> PlaceCallerIdGet:
         """
         Read Caller ID Settings for a Workspace
 
@@ -819,15 +819,15 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         r = PlaceCallerIdGet.model_validate(data)
         return r
 
-    def configure_caller_id_settings_for_a_workspace(self, workspace_id: str, selected: CLIDPolicySelection,
-                                                     custom_number: str = None, display_name: str = None,
-                                                     display_detail: str = None,
-                                                     block_in_forward_calls_enabled: bool = None,
-                                                     external_caller_id_name_policy: ModifyPlaceCallerIdGetExternalCallerIdNamePolicy = None,
-                                                     custom_external_caller_id_name: str = None,
-                                                     location_external_caller_id_name: str = None,
-                                                     direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
-                                                     dial_by_name: str = None, org_id: str = None) -> None:
+    def configure_caller_idsettings_for_aworkspace(self, workspace_id: str, selected: CLIDPolicySelection,
+                                                   custom_number: str = None, display_name: str = None,
+                                                   display_detail: str = None,
+                                                   block_in_forward_calls_enabled: bool = None,
+                                                   external_caller_id_name_policy: ModifyPlaceCallerIdGetExternalCallerIdNamePolicy = None,
+                                                   custom_external_caller_id_name: str = None,
+                                                   location_external_caller_id_name: str = None,
+                                                   direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
+                                                   dial_by_name: str = None, org_id: str = None) -> None:
         """
         Configure Caller ID Settings for a Workspace
 
@@ -905,8 +905,8 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         url = self.ep(f'workspaces/{workspace_id}/features/callerId')
         super().put(url, params=params, json=body)
 
-    def retrieve_incoming_permission_settings_for_a_workspace(self, workspace_id: str,
-                                                              org_id: str = None) -> UserInboundPermissionGet:
+    def retrieve_incoming_permission_settings_for_aworkspace(self, workspace_id: str,
+                                                             org_id: str = None) -> UserInboundPermissionGet:
         """
         Retrieve Incoming Permission settings for a Workspace.
 
@@ -933,11 +933,11 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         r = UserInboundPermissionGet.model_validate(data)
         return r
 
-    def modify_incoming_permission_settings_for_a_workspace(self, workspace_id: str, use_custom_enabled: bool = None,
-                                                            external_transfer: UserInboundPermissionGetExternalTransfer = None,
-                                                            internal_calls_enabled: bool = None,
-                                                            collect_calls_enabled: bool = None,
-                                                            org_id: str = None) -> None:
+    def modify_incoming_permission_settings_for_aworkspace(self, workspace_id: str, use_custom_enabled: bool = None,
+                                                           external_transfer: UserInboundPermissionGetExternalTransfer = None,
+                                                           internal_calls_enabled: bool = None,
+                                                           collect_calls_enabled: bool = None,
+                                                           org_id: str = None) -> None:
         """
         Modify Incoming Permission settings for a Workspace.
 
@@ -979,7 +979,7 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         url = self.ep(f'workspaces/{workspace_id}/features/incomingPermission')
         super().put(url, params=params, json=body)
 
-    def read_call_intercept_settings_for_a_workspace(self, workspace_id: str, org_id: str = None) -> InterceptGet:
+    def read_call_intercept_settings_for_aworkspace(self, workspace_id: str, org_id: str = None) -> InterceptGet:
         """
         Read Call Intercept Settings for a Workspace
 
@@ -1010,10 +1010,10 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         r = InterceptGet.model_validate(data)
         return r
 
-    def configure_call_intercept_settings_for_a_workspace(self, workspace_id: str, enabled: bool = None,
-                                                          incoming: InterceptIncomingPatch = None,
-                                                          outgoing: InterceptOutGoingGet = None,
-                                                          org_id: str = None) -> None:
+    def configure_call_intercept_settings_for_aworkspace(self, workspace_id: str, enabled: bool = None,
+                                                         incoming: InterceptIncomingPatch = None,
+                                                         outgoing: InterceptOutGoingGet = None,
+                                                         org_id: str = None) -> None:
         """
         Configure Call Intercept Settings for a Workspace
 
@@ -1122,8 +1122,8 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         url = self.ep(f'workspaces/{workspace_id}/features/monitoring')
         super().put(url, params=params, json=body)
 
-    def list_numbers_associated_with_a_specific_workspace(self, workspace_id: str,
-                                                          org_id: str = None) -> PlaceGetNumbersResponse:
+    def list_numbers_associated_with_aspecific_workspace(self, workspace_id: str,
+                                                         org_id: str = None) -> PlaceGetNumbersResponse:
         """
         List numbers associated with a specific workspace
 
@@ -1148,8 +1148,8 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         r = PlaceGetNumbersResponse.model_validate(data)
         return r
 
-    def retrieve_outgoing_permission_settings_for_a_workspace(self, workspace_id: str,
-                                                              org_id: str = None) -> UserOutgoingPermissionGet:
+    def retrieve_outgoing_permission_settings_for_aworkspace(self, workspace_id: str,
+                                                             org_id: str = None) -> UserOutgoingPermissionGet:
         """
         Retrieve Outgoing Permission settings for a Workspace.
 
@@ -1176,10 +1176,10 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         r = UserOutgoingPermissionGet.model_validate(data)
         return r
 
-    def modify_outgoing_permission_settings_for_a_workspace(self, workspace_id: str, use_custom_enabled: bool = None,
-                                                            use_custom_permissions: bool = None,
-                                                            calling_permissions: list[ModifyCallingPermission] = None,
-                                                            org_id: str = None) -> None:
+    def modify_outgoing_permission_settings_for_aworkspace(self, workspace_id: str, use_custom_enabled: bool = None,
+                                                           use_custom_permissions: bool = None,
+                                                           calling_permissions: list[ModifyCallingPermission] = None,
+                                                           org_id: str = None) -> None:
         """
         Modify Outgoing Permission Settings for a Workspace
 
@@ -1221,7 +1221,7 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         url = self.ep(f'workspaces/{workspace_id}/features/outgoingPermission')
         super().put(url, params=params, json=body)
 
-    def delete_all_access_codes_for_a_workspace(self, workspace_id: str, org_id: str = None) -> None:
+    def delete_all_access_codes_for_aworkspace(self, workspace_id: str, org_id: str = None) -> None:
         """
         Delete all Access Codes for a Workspace
 
@@ -1247,8 +1247,8 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         url = self.ep(f'workspaces/{workspace_id}/features/outgoingPermission/accessCodes')
         super().delete(url, params=params)
 
-    def retrieve_access_codes_for_a_workspace(self, workspace_id: str,
-                                              org_id: str = None) -> builtins.list[AuthorizationCode]:
+    def retrieve_access_codes_for_aworkspace(self, workspace_id: str,
+                                             org_id: str = None) -> builtins.list[AuthorizationCode]:
         """
         Retrieve Access codes for a Workspace.
 
@@ -1274,8 +1274,8 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         r = TypeAdapter(list[AuthorizationCode]).validate_python(data['accessCodes'])
         return r
 
-    def create_access_codes_for_a_workspace(self, workspace_id: str, code: str, description: str,
-                                            org_id: str = None) -> None:
+    def create_access_codes_for_aworkspace(self, workspace_id: str, code: str, description: str,
+                                           org_id: str = None) -> None:
         """
         Create Access Codes for a Workspace
 
@@ -1308,8 +1308,8 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         url = self.ep(f'workspaces/{workspace_id}/features/outgoingPermission/accessCodes')
         super().post(url, params=params, json=body)
 
-    def modify_access_codes_for_a_workspace(self, workspace_id: str, delete_codes: list[str] = None,
-                                            org_id: str = None) -> None:
+    def modify_access_codes_for_aworkspace(self, workspace_id: str, delete_codes: list[str] = None,
+                                           org_id: str = None) -> None:
         """
         Modify Access codes for a workspace.
 
@@ -1338,8 +1338,8 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         url = self.ep(f'workspaces/{workspace_id}/features/outgoingPermission/accessCodes')
         super().put(url, params=params, json=body)
 
-    def retrieve_transfer_numbers_settings_for_a_workspace(self, workspace_id: str,
-                                                           org_id: str = None) -> TransferNumberGet:
+    def retrieve_transfer_numbers_settings_for_aworkspace(self, workspace_id: str,
+                                                          org_id: str = None) -> TransferNumberGet:
         """
         Retrieve Transfer Numbers Settings for a Workspace.
 
@@ -1367,11 +1367,11 @@ class WorkspaceCallSettings12Api(ApiChild, base=''):
         r = TransferNumberGet.model_validate(data)
         return r
 
-    def modify_transfer_numbers_settings_for_a_workspace(self, workspace_id: str, use_custom_transfer_numbers: bool,
-                                                         auto_transfer_number1: str = None,
-                                                         auto_transfer_number2: str = None,
-                                                         auto_transfer_number3: str = None,
-                                                         org_id: str = None) -> None:
+    def modify_transfer_numbers_settings_for_aworkspace(self, workspace_id: str, use_custom_transfer_numbers: bool,
+                                                        auto_transfer_number1: str = None,
+                                                        auto_transfer_number2: str = None,
+                                                        auto_transfer_number3: str = None,
+                                                        org_id: str = None) -> None:
         """
         Modify Transfer Numbers Settings for a Workspace
 

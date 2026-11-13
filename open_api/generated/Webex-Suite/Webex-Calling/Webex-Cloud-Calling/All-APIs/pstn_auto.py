@@ -263,7 +263,7 @@ class PSTNApi(ApiChild, base='telephony/pstn'):
     query parameter.
     """
 
-    def retrieve_pstn_connection_for_a_location(self, location_id: str, org_id: str = None) -> ConnectionResponse:
+    def retrieve_pstnconnection_for_alocation(self, location_id: str, org_id: str = None) -> ConnectionResponse:
         """
         Retrieve PSTN Connection for a Location
 
@@ -288,8 +288,8 @@ class PSTNApi(ApiChild, base='telephony/pstn'):
         r = ConnectionResponse.model_validate(data)
         return r
 
-    def setup_pstn_connection_for_a_location(self, location_id: str, id: str = None, premise_route_type: str = None,
-                                             premise_route_id: str = None, org_id: str = None) -> None:
+    def setup_pstnconnection_for_alocation(self, location_id: str, id: str = None, premise_route_type: str = None,
+                                           premise_route_id: str = None, org_id: str = None) -> None:
         """
         Setup PSTN Connection for a Location
 
@@ -327,9 +327,9 @@ class PSTNApi(ApiChild, base='telephony/pstn'):
         url = self.ep(f'locations/{location_id}/connection')
         super().put(url, params=params, json=body)
 
-    def retrieve_pstn_connection_options_for_a_location(self, location_id: str,
-                                                        service_types: list[AllowedServiceTypesFromHydra] = None,
-                                                        org_id: str = None) -> builtins.list[ConnectionOptionsResponse]:
+    def retrieve_pstnconnection_options_for_alocation(self, location_id: str,
+                                                      service_types: list[AllowedServiceTypesFromHydra] = None,
+                                                      org_id: str = None) -> builtins.list[ConnectionOptionsResponse]:
         """
         Retrieve PSTN Connection Options for a Location
 

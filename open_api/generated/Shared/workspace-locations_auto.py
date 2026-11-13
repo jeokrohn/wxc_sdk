@@ -119,8 +119,8 @@ class WorkspaceLocationsApi(ApiChild, base='workspaceLocations'):
         r = TypeAdapter(list[Location]).validate_python(data['items'])
         return r
 
-    def create_a_workspace_location(self, display_name: str, address: str, country_code: str, latitude: int,
-                                    longitude: int, city_name: str = None, notes: str = None) -> Location:
+    def create_aworkspace_location(self, display_name: str, address: str, country_code: str, latitude: int,
+                                   longitude: int, city_name: str = None, notes: str = None) -> Location:
         """
         Create a Workspace Location
 
@@ -164,7 +164,7 @@ class WorkspaceLocationsApi(ApiChild, base='workspaceLocations'):
         r = Location.model_validate(data)
         return r
 
-    def delete_a_workspace_location(self, location_id: str) -> None:
+    def delete_aworkspace_location(self, location_id: str) -> None:
         """
         Delete a Workspace Location
 
@@ -184,7 +184,7 @@ class WorkspaceLocationsApi(ApiChild, base='workspaceLocations'):
         url = self.ep(f'{location_id}')
         super().delete(url)
 
-    def get_a_workspace_location_details(self, location_id: str) -> Location:
+    def get_aworkspace_location_details(self, location_id: str) -> Location:
         """
         Get a Workspace Location Details
 
@@ -205,9 +205,9 @@ class WorkspaceLocationsApi(ApiChild, base='workspaceLocations'):
         r = Location.model_validate(data)
         return r
 
-    def update_a_workspace_location(self, location_id: str, display_name: str, address: str, country_code: str,
-                                    latitude: int, longitude: int, id: str = None, city_name: str = None,
-                                    notes: str = None) -> Location:
+    def update_aworkspace_location(self, location_id: str, display_name: str, address: str, country_code: str,
+                                   latitude: int, longitude: int, id: str = None, city_name: str = None,
+                                   notes: str = None) -> Location:
         """
         Update a Workspace Location
 
@@ -281,8 +281,7 @@ class WorkspaceLocationsApi(ApiChild, base='workspaceLocations'):
         r = TypeAdapter(list[Floor]).validate_python(data['items'])
         return r
 
-    def create_a_workspace_location_floor(self, location_id: str, floor_number: int,
-                                          display_name: str = None) -> Floor:
+    def create_aworkspace_location_floor(self, location_id: str, floor_number: int, display_name: str = None) -> Floor:
         """
         Create a Workspace Location Floor
 
@@ -312,7 +311,7 @@ class WorkspaceLocationsApi(ApiChild, base='workspaceLocations'):
         r = Floor.model_validate(data)
         return r
 
-    def delete_a_workspace_location_floor(self, location_id: str, floor_id: str) -> None:
+    def delete_aworkspace_location_floor(self, location_id: str, floor_id: str) -> None:
         """
         Delete a Workspace Location Floor
 
@@ -333,7 +332,7 @@ class WorkspaceLocationsApi(ApiChild, base='workspaceLocations'):
         url = self.ep(f'{location_id}/floors/{floor_id}')
         super().delete(url)
 
-    def get_a_workspace_location_floor_details(self, location_id: str, floor_id: str) -> Floor:
+    def get_aworkspace_location_floor_details(self, location_id: str, floor_id: str) -> Floor:
         """
         Get a Workspace Location Floor Details
 
@@ -356,8 +355,8 @@ class WorkspaceLocationsApi(ApiChild, base='workspaceLocations'):
         r = Floor.model_validate(data)
         return r
 
-    def update_a_workspace_location_floor(self, location_id: str, floor_id: str, floor_number: int,
-                                          display_name: str = None) -> Floor:
+    def update_aworkspace_location_floor(self, location_id: str, floor_id: str, floor_number: int,
+                                         display_name: str = None) -> Floor:
         """
         Update a Workspace Location Floor
 

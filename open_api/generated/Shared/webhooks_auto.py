@@ -165,8 +165,8 @@ class WebhooksApi(ApiChild, base='webhooks'):
         url = self.ep()
         return self.session.follow_pagination(url=url, model=Webhook, item_key='items', params=params)
 
-    def create_a_webhook(self, name: str, target_url: str, resource: WebhookResource, event: WebhookEvent,
-                         filter: str = None, secret: str = None, owned_by: str = None) -> Webhook:
+    def create_awebhook(self, name: str, target_url: str, resource: WebhookResource, event: WebhookEvent,
+                        filter: str = None, secret: str = None, owned_by: str = None) -> Webhook:
         """
         Create a Webhook
 
@@ -215,7 +215,7 @@ class WebhooksApi(ApiChild, base='webhooks'):
         r = Webhook.model_validate(data)
         return r
 
-    def delete_a_webhook(self, webhook_id: str) -> None:
+    def delete_awebhook(self, webhook_id: str) -> None:
         """
         Delete a Webhook
 
@@ -247,8 +247,8 @@ class WebhooksApi(ApiChild, base='webhooks'):
         r = Webhook.model_validate(data)
         return r
 
-    def update_a_webhook(self, webhook_id: str, name: str, target_url: str, secret: str = None, owned_by: str = None,
-                         status: Status = None) -> Webhook:
+    def update_awebhook(self, webhook_id: str, name: str, target_url: str, secret: str = None, owned_by: str = None,
+                        status: Status = None) -> Webhook:
         """
         Update a Webhook
 

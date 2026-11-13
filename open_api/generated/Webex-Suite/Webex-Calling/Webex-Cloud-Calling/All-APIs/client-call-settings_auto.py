@@ -67,7 +67,7 @@ class ClientCallSettingsApi(ApiChild, base='telephony/config/settings/msTeams'):
     query parameter.
     """
 
-    def get_an_organization_s_ms_teams_settings(self, org_id: str = None) -> GetCustomerMSTeamsSettingsObject:
+    def get_an_organization_smsteams_settings(self, org_id: str = None) -> GetCustomerMSTeamsSettingsObject:
         """
         Get an Organization's MS Teams Settings
 
@@ -93,8 +93,8 @@ class ClientCallSettingsApi(ApiChild, base='telephony/config/settings/msTeams'):
         r = GetCustomerMSTeamsSettingsObject.model_validate(data)
         return r
 
-    def update_an_organization_s_ms_teams_setting(self, setting_name: SettingsObjectSettingName, value: bool,
-                                                  org_id: str = None) -> None:
+    def update_an_organization_smsteams_setting(self, setting_name: SettingsObjectSettingName, value: bool,
+                                                org_id: str = None) -> None:
         """
         Update an Organization's MS Teams Setting
 

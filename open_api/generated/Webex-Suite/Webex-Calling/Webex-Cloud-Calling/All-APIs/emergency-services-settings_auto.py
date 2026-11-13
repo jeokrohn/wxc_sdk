@@ -533,8 +533,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep('emergencyCallNotification')
         super().put(url, params=params, json=body)
 
-    def get_dependencies_for_a_hunt_group_emergency_callback_number(self, hunt_group_id: str,
-                                                                    org_id: str = None) -> VirtualLinesECBNDependenciesObject:
+    def get_dependencies_for_ahunt_group_emergency_callback_number(self, hunt_group_id: str,
+                                                                   org_id: str = None) -> VirtualLinesECBNDependenciesObject:
         """
         Get Dependencies for a Hunt Group Emergency Callback Number
 
@@ -560,8 +560,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         r = VirtualLinesECBNDependenciesObject.model_validate(data)
         return r
 
-    def get_a_location_emergency_call_notification(self, location_id: str,
-                                                   org_id: str = None) -> GetLocationCallNotificationObject:
+    def get_alocation_emergency_call_notification(self, location_id: str,
+                                                  org_id: str = None) -> GetLocationCallNotificationObject:
         """
         Get a Location Emergency Call Notification
 
@@ -590,9 +590,9 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         r = GetLocationCallNotificationObject.model_validate(data)
         return r
 
-    def update_a_location_emergency_call_notification(self, location_id: str,
-                                                      emergency_call_notification_enabled: bool = None,
-                                                      email_address: str = None, org_id: str = None) -> None:
+    def update_alocation_emergency_call_notification(self, location_id: str,
+                                                     emergency_call_notification_enabled: bool = None,
+                                                     email_address: str = None, org_id: str = None) -> None:
         """
         Update a location emergency call notification.
 
@@ -632,8 +632,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/emergencyCallNotification')
         super().put(url, params=params, json=body)
 
-    def get_a_location_s_red_sky_emergency_calling_parameters(self, location_id: str,
-                                                              org_id: str = None) -> GetLocationCallingParamtersResponse:
+    def get_alocation_sred_sky_emergency_calling_parameters(self, location_id: str,
+                                                            org_id: str = None) -> GetLocationCallingParamtersResponse:
         """
         Get a Location's RedSky Emergency Calling Parameters
 
@@ -660,9 +660,9 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         r = GetLocationCallingParamtersResponse.model_validate(data)
         return r
 
-    def create_a_red_sky_building_address_and_alert_email_for_a_location(self, location_id: str, alerting_email: str,
-                                                                         address: AddressObject = None,
-                                                                         org_id: str = None) -> None:
+    def create_ared_sky_building_address_and_alert_email_for_alocation(self, location_id: str, alerting_email: str,
+                                                                       address: AddressObject = None,
+                                                                       org_id: str = None) -> None:
         """
         Create a RedSky Building Address and Alert Email for a Location
 
@@ -695,8 +695,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/redSky/building')
         super().post(url, params=params, json=body)
 
-    def update_a_red_sky_building_address_for_a_location(self, location_id: str, address: AddressObject = None,
-                                                         org_id: str = None) -> None:
+    def update_ared_sky_building_address_for_alocation(self, location_id: str, address: AddressObject = None,
+                                                       org_id: str = None) -> None:
         """
         Update a RedSky Building Address for a Location
 
@@ -727,8 +727,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/redSky/building')
         super().put(url, params=params, json=body)
 
-    def get_a_location_s_red_sky_compliance_status(self, location_id: str,
-                                                   org_id: str = None) -> GetLocationComplianceStatusResponse:
+    def get_alocation_sred_sky_compliance_status(self, location_id: str,
+                                                 org_id: str = None) -> GetLocationComplianceStatusResponse:
         """
         Get a Location's RedSky Compliance Status
 
@@ -755,9 +755,9 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         r = GetLocationComplianceStatusResponse.model_validate(data)
         return r
 
-    def update_a_location_s_red_sky_compliance_status(self, location_id: str,
-                                                      compliance_status: ComplianceStatusRequestEnum,
-                                                      org_id: str = None) -> ComplianceStatusLocationStatusObject:
+    def update_alocation_sred_sky_compliance_status(self, location_id: str,
+                                                    compliance_status: ComplianceStatusRequestEnum,
+                                                    org_id: str = None) -> ComplianceStatusLocationStatusObject:
         """
         Update a Location's RedSky Compliance Status
 
@@ -790,8 +790,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         r = ComplianceStatusLocationStatusObject.model_validate(data['locationsStatus'])
         return r
 
-    def get_a_person_s_emergency_callback_number(self, person_id: str,
-                                                 org_id: str = None) -> GetPersonCallbackNumberObject:
+    def get_aperson_semergency_callback_number(self, person_id: str,
+                                               org_id: str = None) -> GetPersonCallbackNumberObject:
         """
         Get a Person's Emergency Callback Number
 
@@ -822,10 +822,10 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         r = GetPersonCallbackNumberObject.model_validate(data)
         return r
 
-    def update_a_person_s_emergency_callback_number(self, person_id: str, selected: CallBackSelectedPatch = None,
-                                                    location_member_id: str = None, elin_enabled: bool = None,
-                                                    elin_for_webex_app_enabled: bool = None,
-                                                    org_id: str = None) -> None:
+    def update_aperson_semergency_callback_number(self, person_id: str, selected: CallBackSelectedPatch = None,
+                                                  location_member_id: str = None, elin_enabled: bool = None,
+                                                  elin_for_webex_app_enabled: bool = None,
+                                                  org_id: str = None) -> None:
         """
         Update a Person's Emergency Callback Number
 
@@ -874,8 +874,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'people/{person_id}/emergencyCallbackNumber')
         super().put(url, params=params, json=body)
 
-    def retrieve_a_person_s_emergency_callback_number_dependencies(self, person_id: str,
-                                                                   org_id: str = None) -> VirtualLinesECBNDependenciesObject:
+    def retrieve_aperson_semergency_callback_number_dependencies(self, person_id: str,
+                                                                 org_id: str = None) -> VirtualLinesECBNDependenciesObject:
         """
         Retrieve A Person's Emergency Callback Number Dependencies
 
@@ -961,8 +961,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep('redSky')
         super().post(url, params=params, json=body)
 
-    def login_to_a_red_sky_admin_account(self, email: str, password: str, red_sky_org_id: str = None,
-                                         org_id: str = None) -> LoginResponse:
+    def login_to_ared_sky_admin_account(self, email: str, password: str, red_sky_org_id: str = None,
+                                        org_id: str = None) -> LoginResponse:
         """
         Login to a RedSky Admin Account
 
@@ -1088,8 +1088,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep('redSky/serviceSettings')
         super().put(url, params=params, json=body)
 
-    def get_the_organization_compliance_status_for_a_red_sky_account(self,
-                                                                     org_id: str = None) -> ComplianceStatusResponse:
+    def get_the_organization_compliance_status_for_ared_sky_account(self,
+                                                                    org_id: str = None) -> ComplianceStatusResponse:
         """
         Get the Organization Compliance Status for a RedSky Account
 
@@ -1115,9 +1115,9 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         r = ComplianceStatusResponse.model_validate(data)
         return r
 
-    def update_the_organization_red_sky_account_s_compliance_status(self,
-                                                                    compliance_status: ComplianceStatusRequestEnum,
-                                                                    org_id: str = None) -> ComplianceStatusResponse:
+    def update_the_organization_red_sky_account_scompliance_status(self,
+                                                                   compliance_status: ComplianceStatusRequestEnum,
+                                                                   org_id: str = None) -> ComplianceStatusResponse:
         """
         Update the Organization RedSky Account's Compliance Status
 
@@ -1175,10 +1175,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         r = VirtualLinesECBNObject.model_validate(data)
         return r
 
-    def update_a_virtual_line_s_emergency_callback_settings(self, virtual_line_id: str,
-                                                            selected: CallBackSelectedPatch,
-                                                            location_member_id: str = None,
-                                                            org_id: str = None) -> None:
+    def update_avirtual_line_semergency_callback_settings(self, virtual_line_id: str, selected: CallBackSelectedPatch,
+                                                          location_member_id: str = None, org_id: str = None) -> None:
         """
         Update a Virtual Line's Emergency Callback settings
 
@@ -1212,8 +1210,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'virtualLines/{virtual_line_id}/emergencyCallbackNumber')
         super().put(url, params=params, json=body)
 
-    def get_dependencies_for_a_virtual_line_emergency_callback_number(self, virtual_line_id: str,
-                                                                      org_id: str = None) -> VirtualLinesECBNDependenciesObject:
+    def get_dependencies_for_avirtual_line_emergency_callback_number(self, virtual_line_id: str,
+                                                                     org_id: str = None) -> VirtualLinesECBNDependenciesObject:
         """
         Get Dependencies for a Virtual Line Emergency Callback Number
 
@@ -1239,8 +1237,8 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         r = VirtualLinesECBNDependenciesObject.model_validate(data)
         return r
 
-    def get_a_workspace_emergency_callback_number(self, workspace_id: str,
-                                                  org_id: str = None) -> GetWorkspaceCallbackNumberObject:
+    def get_aworkspace_emergency_callback_number(self, workspace_id: str,
+                                                 org_id: str = None) -> GetWorkspaceCallbackNumberObject:
         """
         Get a Workspace Emergency Callback Number
 
@@ -1269,9 +1267,9 @@ class EmergencyServicesSettingsApi(ApiChild, base='telephony/config'):
         r = GetWorkspaceCallbackNumberObject.model_validate(data)
         return r
 
-    def update_a_workspace_emergency_callback_number(self, workspace_id: str, selected: CallBackSelectedPatch = None,
-                                                     location_member_id: str = None, elin_enabled: bool = None,
-                                                     org_id: str = None) -> None:
+    def update_aworkspace_emergency_callback_number(self, workspace_id: str, selected: CallBackSelectedPatch = None,
+                                                    location_member_id: str = None, elin_enabled: bool = None,
+                                                    org_id: str = None) -> None:
         """
         Update a Workspace Emergency Callback Number
 

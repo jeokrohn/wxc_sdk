@@ -236,8 +236,8 @@ class LocationCallSettingsSchedulesApi(ApiChild, base='telephony/config/location
         url = self.ep(f'{location_id}/schedules')
         return self.session.follow_pagination(url=url, model=ListScheduleObject, item_key='schedules', params=params)
 
-    def create_a_schedule(self, location_id: str, type: GetScheduleObjectType, name: str,
-                          events: list[ModifyScheduleEventObject] = None, org_id: str = None) -> str:
+    def create_aschedule(self, location_id: str, type: GetScheduleObjectType, name: str,
+                         events: list[ModifyScheduleEventObject] = None, org_id: str = None) -> str:
         """
         Create a Schedule
 
@@ -274,8 +274,8 @@ class LocationCallSettingsSchedulesApi(ApiChild, base='telephony/config/location
         r = data['id']
         return r
 
-    def delete_a_schedule(self, location_id: str, type: GetScheduleObjectType, schedule_id: str,
-                          org_id: str = None) -> None:
+    def delete_aschedule(self, location_id: str, type: GetScheduleObjectType, schedule_id: str,
+                         org_id: str = None) -> None:
         """
         Delete a Schedule
 
@@ -303,8 +303,8 @@ class LocationCallSettingsSchedulesApi(ApiChild, base='telephony/config/location
         url = self.ep(f'{location_id}/schedules/{enum_str(type)}/{schedule_id}')
         super().delete(url, params=params)
 
-    def get_details_for_a_schedule(self, location_id: str, type: GetScheduleObjectType, schedule_id: str,
-                                   org_id: str = None) -> GetScheduleObject:
+    def get_details_for_aschedule(self, location_id: str, type: GetScheduleObjectType, schedule_id: str,
+                                  org_id: str = None) -> GetScheduleObject:
         """
         Get Details for a Schedule
 
@@ -334,8 +334,8 @@ class LocationCallSettingsSchedulesApi(ApiChild, base='telephony/config/location
         r = GetScheduleObject.model_validate(data)
         return r
 
-    def update_a_schedule(self, location_id: str, type: GetScheduleObjectType, schedule_id: str, name: str,
-                          events: list[ModifyScheduleEventListObject] = None, org_id: str = None) -> str:
+    def update_aschedule(self, location_id: str, type: GetScheduleObjectType, schedule_id: str, name: str,
+                         events: list[ModifyScheduleEventListObject] = None, org_id: str = None) -> str:
         """
         Update a Schedule
 
@@ -375,10 +375,10 @@ class LocationCallSettingsSchedulesApi(ApiChild, base='telephony/config/location
         r = data['id']
         return r
 
-    def create_a_schedule_event(self, location_id: str, type: GetScheduleObjectType, schedule_id: str, name: str,
-                                start_date: Union[str, datetime], end_date: Union[str, datetime],
-                                start_time: str = None, end_time: str = None, all_day_enabled: bool = None,
-                                recurrence: RecurrenceObject = None, org_id: str = None) -> str:
+    def create_aschedule_event(self, location_id: str, type: GetScheduleObjectType, schedule_id: str, name: str,
+                               start_date: Union[str, datetime], end_date: Union[str, datetime],
+                               start_time: str = None, end_time: str = None, all_day_enabled: bool = None,
+                               recurrence: RecurrenceObject = None, org_id: str = None) -> str:
         """
         Create a Schedule Event
 
@@ -435,8 +435,8 @@ class LocationCallSettingsSchedulesApi(ApiChild, base='telephony/config/location
         r = data['id']
         return r
 
-    def delete_a_schedule_event(self, location_id: str, type: GetScheduleObjectType, schedule_id: str, event_id: str,
-                                org_id: str = None) -> None:
+    def delete_aschedule_event(self, location_id: str, type: GetScheduleObjectType, schedule_id: str, event_id: str,
+                               org_id: str = None) -> None:
         """
         Delete a Schedule Event
 
@@ -466,8 +466,8 @@ class LocationCallSettingsSchedulesApi(ApiChild, base='telephony/config/location
         url = self.ep(f'{location_id}/schedules/{enum_str(type)}/{schedule_id}/events/{event_id}')
         super().delete(url, params=params)
 
-    def get_details_for_a_schedule_event(self, location_id: str, type: GetScheduleObjectType, schedule_id: str,
-                                         event_id: str, org_id: str = None) -> GetScheduleEventObject:
+    def get_details_for_aschedule_event(self, location_id: str, type: GetScheduleObjectType, schedule_id: str,
+                                        event_id: str, org_id: str = None) -> GetScheduleEventObject:
         """
         Get Details for a Schedule Event
 
@@ -499,10 +499,10 @@ class LocationCallSettingsSchedulesApi(ApiChild, base='telephony/config/location
         r = GetScheduleEventObject.model_validate(data)
         return r
 
-    def update_a_schedule_event(self, location_id: str, type: str, schedule_id: str, event_id: str, name: str,
-                                start_date: Union[str, datetime], end_date: Union[str, datetime],
-                                start_time: str = None, end_time: str = None, all_day_enabled: bool = None,
-                                recurrence: RecurrenceObject = None, org_id: str = None) -> str:
+    def update_aschedule_event(self, location_id: str, type: str, schedule_id: str, event_id: str, name: str,
+                               start_date: Union[str, datetime], end_date: Union[str, datetime],
+                               start_time: str = None, end_time: str = None, all_day_enabled: bool = None,
+                               recurrence: RecurrenceObject = None, org_id: str = None) -> str:
         """
         Update a Schedule Event
 

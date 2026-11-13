@@ -136,8 +136,8 @@ class GroupsApi(ApiChild, base='groups'):
         r = GroupsCollectionResponse.model_validate(data)
         return r
 
-    def create_a_group(self, display_name: str, description: str = None, members: list[PostMember] = None,
-                       org_id: str = None) -> GroupResponse:
+    def create_agroup(self, display_name: str, description: str = None, members: list[PostMember] = None,
+                      org_id: str = None) -> GroupResponse:
         """
         Create a Group
 
@@ -169,7 +169,7 @@ class GroupsApi(ApiChild, base='groups'):
         r = GroupResponse.model_validate(data)
         return r
 
-    def delete_a_group(self, group_id: str) -> None:
+    def delete_agroup(self, group_id: str) -> None:
         """
         Delete a Group
 
@@ -206,8 +206,8 @@ class GroupsApi(ApiChild, base='groups'):
         r = GroupResponse.model_validate(data)
         return r
 
-    def update_a_group(self, group_id: str, display_name: str = None, description: str = None,
-                       members: list[PatchMemberWithOperation] = None) -> GroupResponse:
+    def update_agroup(self, group_id: str, display_name: str = None, description: str = None,
+                      members: list[PatchMemberWithOperation] = None) -> GroupResponse:
         """
         Update a Group
 

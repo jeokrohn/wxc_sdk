@@ -34,7 +34,7 @@ class FeaturesHotDeskingSigninViaVoicePortalApi(ApiChild, base='telephony/config
     query parameter.
     """
 
-    def voice_portal_hot_desking_sign_in_details_for_a_location(self, location_id: str, org_id: str = None) -> bool:
+    def voice_portal_hot_desking_sign_in_details_for_alocation(self, location_id: str, org_id: str = None) -> bool:
         """
         Voice Portal Hot desking sign in details for a location
 
@@ -57,9 +57,9 @@ class FeaturesHotDeskingSigninViaVoicePortalApi(ApiChild, base='telephony/config
         r = data['voicePortalHotDeskSignInEnabled']
         return r
 
-    def update_voice_portal_hot_desking_sign_in_details_for_a_location(self, location_id: str,
-                                                                       voice_portal_hot_desk_sign_in_enabled: bool = None,
-                                                                       org_id: str = None) -> None:
+    def update_voice_portal_hot_desking_sign_in_details_for_alocation(self, location_id: str,
+                                                                      voice_portal_hot_desk_sign_in_enabled: bool = None,
+                                                                      org_id: str = None) -> None:
         """
         Update Voice Portal Hot desking sign in details for a location
 
@@ -85,7 +85,7 @@ class FeaturesHotDeskingSigninViaVoicePortalApi(ApiChild, base='telephony/config
         url = self.ep(f'locations/{location_id}/features/hotDesking')
         super().put(url, params=params, json=body)
 
-    def voice_portal_hot_desking_sign_in_details_for_a_user(self, person_id: str, org_id: str = None) -> bool:
+    def voice_portal_hot_desking_sign_in_details_for_auser(self, person_id: str, org_id: str = None) -> bool:
         """
         Voice Portal Hot desking sign in details for a user
 
@@ -108,9 +108,9 @@ class FeaturesHotDeskingSigninViaVoicePortalApi(ApiChild, base='telephony/config
         r = data['voicePortalHotDeskSignInEnabled']
         return r
 
-    def update_voice_portal_hot_desking_sign_in_details_for_a_user(self, person_id: str,
-                                                                   voice_portal_hot_desk_sign_in_enabled: bool = None,
-                                                                   org_id: str = None) -> None:
+    def update_voice_portal_hot_desking_sign_in_details_for_auser(self, person_id: str,
+                                                                  voice_portal_hot_desk_sign_in_enabled: bool = None,
+                                                                  org_id: str = None) -> None:
         """
         Update Voice Portal Hot desking sign in details for a user
 

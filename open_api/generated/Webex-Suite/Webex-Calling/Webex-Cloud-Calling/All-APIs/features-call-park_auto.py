@@ -247,7 +247,7 @@ class FeaturesCallParkApi(ApiChild, base='telephony/config'):
         url = self.ep('callParkExtensions')
         return self.session.follow_pagination(url=url, model=ListCallParkExtensionObject, item_key='callParkExtensions', params=params)
 
-    def create_a_call_park_extension(self, location_id: str, name: str, extension: str, org_id: str = None) -> str:
+    def create_acall_park_extension(self, location_id: str, name: str, extension: str, org_id: str = None) -> str:
         """
         Create a Call Park Extension
 
@@ -283,7 +283,7 @@ class FeaturesCallParkApi(ApiChild, base='telephony/config'):
         r = data['id']
         return r
 
-    def delete_a_call_park_extension(self, location_id: str, call_park_extension_id: str, org_id: str = None) -> None:
+    def delete_acall_park_extension(self, location_id: str, call_park_extension_id: str, org_id: str = None) -> None:
         """
         Delete a Call Park Extension
 
@@ -311,8 +311,8 @@ class FeaturesCallParkApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/callParkExtensions/{call_park_extension_id}')
         super().delete(url, params=params)
 
-    def get_details_for_a_call_park_extension(self, location_id: str, call_park_extension_id: str,
-                                              org_id: str = None) -> GetCallParkExtensionObject:
+    def get_details_for_acall_park_extension(self, location_id: str, call_park_extension_id: str,
+                                             org_id: str = None) -> GetCallParkExtensionObject:
         """
         Get Details for a Call Park Extension
 
@@ -341,8 +341,8 @@ class FeaturesCallParkApi(ApiChild, base='telephony/config'):
         r = GetCallParkExtensionObject.model_validate(data)
         return r
 
-    def update_a_call_park_extension(self, location_id: str, call_park_extension_id: str, name: str = None,
-                                     extension: str = None, org_id: str = None) -> None:
+    def update_acall_park_extension(self, location_id: str, call_park_extension_id: str, name: str = None,
+                                    extension: str = None, org_id: str = None) -> None:
         """
         Update a Call Park Extension
 
@@ -413,9 +413,9 @@ class FeaturesCallParkApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/callParks')
         return self.session.follow_pagination(url=url, model=ListCallParkObject, item_key='callParks', params=params)
 
-    def create_a_call_park(self, location_id: str, name: str, recall: PutRecallHuntGroupObject,
-                           agents: list[str] = None, park_on_agents_enabled: bool = None,
-                           call_park_extensions: list[str] = None, org_id: str = None) -> str:
+    def create_acall_park(self, location_id: str, name: str, recall: PutRecallHuntGroupObject,
+                          agents: list[str] = None, park_on_agents_enabled: bool = None,
+                          call_park_extensions: list[str] = None, org_id: str = None) -> str:
         """
         Create a Call Park
 
@@ -594,7 +594,7 @@ class FeaturesCallParkApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/callParks/settings')
         super().put(url, params=params, json=body)
 
-    def delete_a_call_park(self, location_id: str, call_park_id: str, org_id: str = None) -> None:
+    def delete_acall_park(self, location_id: str, call_park_id: str, org_id: str = None) -> None:
         """
         Delete a Call Park
 
@@ -621,8 +621,7 @@ class FeaturesCallParkApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/callParks/{call_park_id}')
         super().delete(url, params=params)
 
-    def get_details_for_a_call_park(self, location_id: str, call_park_id: str,
-                                    org_id: str = None) -> GetCallParkObject:
+    def get_details_for_acall_park(self, location_id: str, call_park_id: str, org_id: str = None) -> GetCallParkObject:
         """
         Get Details for a Call Park
 
@@ -651,10 +650,10 @@ class FeaturesCallParkApi(ApiChild, base='telephony/config'):
         r = GetCallParkObject.model_validate(data)
         return r
 
-    def update_a_call_park(self, location_id: str, call_park_id: str, name: str = None,
-                           recall: PutRecallHuntGroupObject = None, agents: list[str] = None,
-                           park_on_agents_enabled: bool = None, call_park_extensions: list[str] = None,
-                           org_id: str = None) -> str:
+    def update_acall_park(self, location_id: str, call_park_id: str, name: str = None,
+                          recall: PutRecallHuntGroupObject = None, agents: list[str] = None,
+                          park_on_agents_enabled: bool = None, call_park_extensions: list[str] = None,
+                          org_id: str = None) -> str:
         """
         Update a Call Park
 

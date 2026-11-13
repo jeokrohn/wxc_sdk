@@ -301,8 +301,8 @@ class DevicesApi(ApiChild, base='devices'):
         url = self.ep()
         return self.session.follow_pagination(url=url, model=Device, item_key='items', params=params)
 
-    def create_a_device_by_mac_address(self, mac: str, model: str, workspace_id: str = None, person_id: str = None,
-                                       password: str = None, org_id: str = None) -> Device:
+    def create_adevice_by_macaddress(self, mac: str, model: str, workspace_id: str = None, person_id: str = None,
+                                     password: str = None, org_id: str = None) -> Device:
         """
         Create a Device by MAC Address
 
@@ -359,8 +359,8 @@ class DevicesApi(ApiChild, base='devices'):
         r = Device.model_validate(data)
         return r
 
-    def create_a_device_activation_code(self, workspace_id: str = None, person_id: str = None, model: str = None,
-                                        org_id: str = None) -> ActivationCode:
+    def create_adevice_activation_code(self, workspace_id: str = None, person_id: str = None, model: str = None,
+                                       org_id: str = None) -> ActivationCode:
         """
         Create a Device Activation Code
 
@@ -414,7 +414,7 @@ class DevicesApi(ApiChild, base='devices'):
         r = ActivationCode.model_validate(data)
         return r
 
-    def delete_a_device(self, device_id: str, org_id: str = None) -> None:
+    def delete_adevice(self, device_id: str, org_id: str = None) -> None:
         """
         Delete a Device
 

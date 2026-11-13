@@ -167,12 +167,12 @@ class FeaturesPagingGroupApi(ApiChild, base='telephony/config'):
     query parameter.
     """
 
-    def create_a_new_paging_group(self, location_id: str, name: str, phone_number: str = None, extension: str = None,
-                                  language_code: str = None, first_name: str = None, last_name: str = None,
-                                  originator_caller_id_enabled: bool = None, originators: list[str] = None,
-                                  targets: list[str] = None,
-                                  direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
-                                  dial_by_name: str = None, org_id: str = None) -> str:
+    def create_anew_paging_group(self, location_id: str, name: str, phone_number: str = None, extension: str = None,
+                                 language_code: str = None, first_name: str = None, last_name: str = None,
+                                 originator_caller_id_enabled: bool = None, originators: list[str] = None,
+                                 targets: list[str] = None,
+                                 direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
+                                 dial_by_name: str = None, org_id: str = None) -> str:
         """
         Create a new Paging Group
 
@@ -286,7 +286,7 @@ class FeaturesPagingGroupApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/paging/availableNumbers')
         return self.session.follow_pagination(url=url, model=PagingGroupPrimaryAvailableNumberObject, item_key='phoneNumbers', params=params)
 
-    def delete_a_paging_group(self, location_id: str, paging_id: str, org_id: str = None) -> None:
+    def delete_apaging_group(self, location_id: str, paging_id: str, org_id: str = None) -> None:
         """
         Delete a Paging Group
 
@@ -313,8 +313,8 @@ class FeaturesPagingGroupApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/paging/{paging_id}')
         super().delete(url, params=params)
 
-    def get_details_for_a_paging_group(self, location_id: str, paging_id: str,
-                                       org_id: str = None) -> GetPagingGroupObject:
+    def get_details_for_apaging_group(self, location_id: str, paging_id: str,
+                                      org_id: str = None) -> GetPagingGroupObject:
         """
         Get Details for a Paging Group
 
@@ -344,13 +344,12 @@ class FeaturesPagingGroupApi(ApiChild, base='telephony/config'):
         r = GetPagingGroupObject.model_validate(data)
         return r
 
-    def update_a_paging_group(self, location_id: str, paging_id: str, enabled: bool = None, name: str = None,
-                              phone_number: str = None, extension: str = None, language_code: str = None,
-                              first_name: str = None, last_name: str = None,
-                              originator_caller_id_enabled: bool = None, originators: list[str] = None,
-                              targets: list[str] = None,
-                              direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
-                              dial_by_name: str = None, org_id: str = None) -> None:
+    def update_apaging_group(self, location_id: str, paging_id: str, enabled: bool = None, name: str = None,
+                             phone_number: str = None, extension: str = None, language_code: str = None,
+                             first_name: str = None, last_name: str = None, originator_caller_id_enabled: bool = None,
+                             originators: list[str] = None, targets: list[str] = None,
+                             direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
+                             dial_by_name: str = None, org_id: str = None) -> None:
         """
         Update a Paging Group
 

@@ -686,7 +686,7 @@ class ConvergedRecordingsApi(ApiChild, base=''):
         url = self.ep('convergedRecordings/softDelete')
         super().post(url, json=body)
 
-    def delete_a_recording(self, recording_id: str, reason: str = None, comment: str = None) -> None:
+    def delete_arecording(self, recording_id: str, reason: str = None, comment: str = None) -> None:
         """
         Delete a Recording
 

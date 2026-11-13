@@ -320,8 +320,8 @@ class FeaturesOperatingModesApi(ApiChild, base='telephony/config'):
     query parameter.
     """
 
-    def retrieve_the_list_of_available_operating_modes_in_a_location(self, location_id: str,
-                                                                     org_id: str = None) -> builtins.list[LocationObject]:
+    def retrieve_the_list_of_available_operating_modes_in_alocation(self, location_id: str,
+                                                                    org_id: str = None) -> builtins.list[LocationObject]:
         """
         Retrieve the List of Available Operating Modes in a Location
 

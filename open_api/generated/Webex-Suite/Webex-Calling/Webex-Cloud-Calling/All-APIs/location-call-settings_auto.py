@@ -963,7 +963,7 @@ class LocationCallSettingsApi(ApiChild, base='telephony/config'):
         r = TypeAdapter(list[ErrorBean]).validate_python(data['items'])
         return r
 
-    def get_a_list_of_update_routing_prefix_jobs(self, org_id: str = None) -> builtins.list[BatchResponse]:
+    def get_alist_of_update_routing_prefix_jobs(self, org_id: str = None) -> builtins.list[BatchResponse]:
         """
         Get a List of Update Routing Prefix jobs
 
@@ -1067,9 +1067,9 @@ class LocationCallSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep('locations')
         return self.session.follow_pagination(url=url, model=ListLocationObject, item_key='locations', params=params)
 
-    def enable_a_location_for_webex_calling(self, id: str, name: str, time_zone: str, preferred_language: str,
-                                            announcement_language: str, address: PostLocationCallingRequestAddress,
-                                            org_id: str = None) -> str:
+    def enable_alocation_for_webex_calling(self, id: str, name: str, time_zone: str, preferred_language: str,
+                                           announcement_language: str, address: PostLocationCallingRequestAddress,
+                                           org_id: str = None) -> str:
         """
         Enable a Location for Webex Calling
 
@@ -1307,10 +1307,10 @@ class LocationCallSettingsApi(ApiChild, base='telephony/config'):
         r = PostValidateExtensionResponse.model_validate(data)
         return r
 
-    def get_available_phone_numbers_for_a_location_with_given_criteria(self, location_id: str,
-                                                                       phone_number: list[str] = None,
-                                                                       owner_name: str = None, org_id: str = None,
-                                                                       **params: Any) -> Generator[LocationAvailableNumberObject, None, None]:
+    def get_available_phone_numbers_for_alocation_with_given_criteria(self, location_id: str,
+                                                                      phone_number: list[str] = None,
+                                                                      owner_name: str = None, org_id: str = None,
+                                                                      **params: Any) -> Generator[LocationAvailableNumberObject, None, None]:
         """
         Get Available Phone Numbers for a Location with Given Criteria
 
@@ -1497,9 +1497,9 @@ class LocationCallSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/chargeNumber/availableNumbers')
         return self.session.follow_pagination(url=url, model=LocationAvailableChargeNumberObject, item_key='phoneNumbers', params=params)
 
-    def get_location_ecbn_available_phone_numbers(self, location_id: str, phone_number: list[str] = None,
-                                                  owner_name: str = None, org_id: str = None,
-                                                  **params: Any) -> Generator[LocationECBNAvailableNumberObject, None, None]:
+    def get_location_ecbnavailable_phone_numbers(self, location_id: str, phone_number: list[str] = None,
+                                                 owner_name: str = None, org_id: str = None,
+                                                 **params: Any) -> Generator[LocationECBNAvailableNumberObject, None, None]:
         """
         Get Location ECBN Available Phone Numbers
 
@@ -1584,8 +1584,8 @@ class LocationCallSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/externalCallerId/availableNumbers')
         return self.session.follow_pagination(url=url, model=NumberObject, item_key='phoneNumbers', params=params)
 
-    def get_a_location_emergency_callback_number(self, location_id: str,
-                                                 org_id: str = None) -> GetLocationCallBackNumberObject:
+    def get_alocation_emergency_callback_number(self, location_id: str,
+                                                org_id: str = None) -> GetLocationCallBackNumberObject:
         """
         Get a Location Emergency callback number
 
@@ -1608,9 +1608,9 @@ class LocationCallSettingsApi(ApiChild, base='telephony/config'):
         r = GetLocationCallBackNumberObject.model_validate(data)
         return r
 
-    def update_a_location_emergency_callback_number(self, location_id: str, selected: CallBackSelected,
-                                                    location_member_id: str, elin_expiry_time_minutes: int = None,
-                                                    org_id: str = None) -> None:
+    def update_alocation_emergency_callback_number(self, location_id: str, selected: CallBackSelected,
+                                                   location_member_id: str, elin_expiry_time_minutes: int = None,
+                                                   org_id: str = None) -> None:
         """
         Update a Location Emergency callback number
 
@@ -1797,8 +1797,8 @@ class LocationCallSettingsApi(ApiChild, base='telephony/config'):
         r = TypeAdapter(list[LocationObject]).validate_python(data['directories'])
         return r
 
-    def create_a_receptionist_contact_directory(self, location_id: str, name: str, contacts: list[PersonId],
-                                                org_id: str = None) -> str:
+    def create_areceptionist_contact_directory(self, location_id: str, name: str, contacts: list[PersonId],
+                                               org_id: str = None) -> str:
         """
         Create a Receptionist Contact Directory
 
@@ -1832,7 +1832,7 @@ class LocationCallSettingsApi(ApiChild, base='telephony/config'):
         r = data['id']
         return r
 
-    def delete_a_receptionist_contact_directory(self, location_id: str, directory_id: str, org_id: str = None) -> None:
+    def delete_areceptionist_contact_directory(self, location_id: str, directory_id: str, org_id: str = None) -> None:
         """
         Delete a Receptionist Contact Directory
 
@@ -1857,11 +1857,11 @@ class LocationCallSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/receptionistContacts/directories/{directory_id}')
         super().delete(url, params=params)
 
-    def get_details_for_a_receptionist_contact_directory(self, location_id: str, directory_id: str,
-                                                         search_criteria_mode_or: bool = None, first_name: str = None,
-                                                         last_name: str = None, phone_number: str = None,
-                                                         extension: str = None, person_id: str = None,
-                                                         org_id: str = None) -> builtins.list[ContactDetails]:
+    def get_details_for_areceptionist_contact_directory(self, location_id: str, directory_id: str,
+                                                        search_criteria_mode_or: bool = None, first_name: str = None,
+                                                        last_name: str = None, phone_number: str = None,
+                                                        extension: str = None, person_id: str = None,
+                                                        org_id: str = None) -> builtins.list[ContactDetails]:
         """
         Get details for a Receptionist Contact Directory
 
@@ -1920,8 +1920,8 @@ class LocationCallSettingsApi(ApiChild, base='telephony/config'):
         r = TypeAdapter(list[ContactDetails]).validate_python(data['contacts'])
         return r
 
-    def modify_a_receptionist_contact_directory(self, location_id: str, directory_id: str, name: str,
-                                                contacts: list[str], org_id: str = None) -> str:
+    def modify_areceptionist_contact_directory(self, location_id: str, directory_id: str, name: str,
+                                               contacts: list[str], org_id: str = None) -> str:
         """
         Modify a Receptionist Contact Directory
 

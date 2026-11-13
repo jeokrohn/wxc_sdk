@@ -52,7 +52,7 @@ class UCMProfileApi(ApiChild, base='telephony/config/callingProfiles'):
     query parameter.
     """
 
-    def read_the_list_of_uc_manager_profiles(self, org_id: str = None) -> builtins.list[GetManagerProfileObject]:
+    def read_the_list_of_ucmanager_profiles(self, org_id: str = None) -> builtins.list[GetManagerProfileObject]:
         """
         Read the List of UC Manager Profiles
 

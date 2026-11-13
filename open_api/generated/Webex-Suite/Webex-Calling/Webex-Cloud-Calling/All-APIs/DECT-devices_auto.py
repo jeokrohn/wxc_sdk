@@ -313,8 +313,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
     
     """
 
-    def get_the_list_of_dect_networks_for_an_organization(self, name: str = None, location_id: str = None,
-                                                          org_id: str = None) -> builtins.list[DECTNetworkDetail]:
+    def get_the_list_of_dectnetworks_for_an_organization(self, name: str = None, location_id: str = None,
+                                                         org_id: str = None) -> builtins.list[DECTNetworkDetail]:
         """
         Get the List of DECT Networks for an Organization
 
@@ -399,9 +399,9 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep('devices/availableMembers')
         return self.session.follow_pagination(url=url, model=AvailableMember, item_key='members', params=params)
 
-    def create_a_dect_network(self, location_id: str, name: str, model: CreateDECTNetworkModel,
-                              default_access_code_enabled: bool, default_access_code: str, display_name: str = None,
-                              org_id: str = None) -> str:
+    def create_adectnetwork(self, location_id: str, name: str, model: CreateDECTNetworkModel,
+                            default_access_code_enabled: bool, default_access_code: str, display_name: str = None,
+                            org_id: str = None) -> str:
         """
         Create a DECT Network
 
@@ -452,7 +452,7 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         r = data['dectNetworkId']
         return r
 
-    def delete_dect_network(self, location_id: str, dect_network_id: str, org_id: str = None) -> None:
+    def delete_dectnetwork(self, location_id: str, dect_network_id: str, org_id: str = None) -> None:
         """
         Delete DECT Network
 
@@ -478,8 +478,7 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/dectNetworks/{dect_network_id}')
         super().delete(url, params=params)
 
-    def get_dect_network_details(self, location_id: str, dect_network_id: str,
-                                 org_id: str = None) -> DECTNetworkDetail:
+    def get_dectnetwork_details(self, location_id: str, dect_network_id: str, org_id: str = None) -> DECTNetworkDetail:
         """
         Get DECT Network Details
 
@@ -507,8 +506,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         r = DECTNetworkDetail.model_validate(data)
         return r
 
-    def update_dect_network(self, location_id: str, dect_network_id: str, name: str, default_access_code_enabled: bool,
-                            default_access_code: str, display_name: str = None, org_id: str = None) -> None:
+    def update_dectnetwork(self, location_id: str, dect_network_id: str, name: str, default_access_code_enabled: bool,
+                           default_access_code: str, display_name: str = None, org_id: str = None) -> None:
         """
         Update DECT Network
 
@@ -552,8 +551,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/dectNetworks/{dect_network_id}')
         super().put(url, params=params, json=body)
 
-    def delete_bulk_dect_network_base_stations(self, location_id: str, dect_network_id: str,
-                                               org_id: str = None) -> None:
+    def delete_bulk_dectnetwork_base_stations(self, location_id: str, dect_network_id: str,
+                                              org_id: str = None) -> None:
         """
         Delete Bulk DECT Network Base Stations
 
@@ -580,8 +579,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/dectNetworks/{dect_network_id}/baseStations')
         super().delete(url, params=params)
 
-    def get_a_list_of_dect_network_base_stations(self, location_id: str, dect_network_id: str,
-                                                 org_id: str = None) -> builtins.list[BaseStationsResponse]:
+    def get_alist_of_dectnetwork_base_stations(self, location_id: str, dect_network_id: str,
+                                               org_id: str = None) -> builtins.list[BaseStationsResponse]:
         """
         Get a List of DECT Network Base Stations
 
@@ -643,8 +642,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         r = TypeAdapter(list[BaseStationResponse]).validate_python(data['baseStations'])
         return r
 
-    def delete_a_specific_dect_network_base_station(self, location_id: str, dect_network_id: str, base_station_id: str,
-                                                    org_id: str = None) -> None:
+    def delete_aspecific_dectnetwork_base_station(self, location_id: str, dect_network_id: str, base_station_id: str,
+                                                  org_id: str = None) -> None:
         """
         Delete a Specific DECT Network Base Station
 
@@ -673,9 +672,9 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/dectNetworks/{dect_network_id}/baseStations/{base_station_id}')
         super().delete(url, params=params)
 
-    def get_the_details_of_a_specific_dect_network_base_station(self, location_id: str, dect_network_id: str,
-                                                                base_station_id: str,
-                                                                org_id: str = None) -> BaseStationDetailResponse:
+    def get_the_details_of_aspecific_dectnetwork_base_station(self, location_id: str, dect_network_id: str,
+                                                              base_station_id: str,
+                                                              org_id: str = None) -> BaseStationDetailResponse:
         """
         Get the Details of a Specific DECT Network Base Station
 
@@ -706,8 +705,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         r = BaseStationDetailResponse.model_validate(data)
         return r
 
-    def update_dect_network_debug_level(self, location_id: str, dect_network_id: str, debug_level: DebugLevel,
-                                        org_id: str = None) -> None:
+    def update_dectnetwork_debug_level(self, location_id: str, dect_network_id: str, debug_level: DebugLevel,
+                                       org_id: str = None) -> None:
         """
         Update DECT Network Debug Level
 
@@ -738,9 +737,9 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/dectNetworks/{dect_network_id}/debugLevel')
         super().put(url, params=params, json=body)
 
-    def get_list_of_handsets_for_a_dect_network_id(self, location_id: str, dect_network_id: str,
-                                                   basestation_id: str = None, member_id: str = None,
-                                                   org_id: str = None) -> DECTHandsetList:
+    def get_list_of_handsets_for_adectnetwork_id(self, location_id: str, dect_network_id: str,
+                                                 basestation_id: str = None, member_id: str = None,
+                                                 org_id: str = None) -> DECTHandsetList:
         """
         Get List of Handsets for a DECT Network ID
 
@@ -777,9 +776,9 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         r = DECTHandsetList.model_validate(data)
         return r
 
-    def add_a_handset_to_a_dect_network(self, location_id: str, dect_network_id: str, line1_member_id: str,
-                                        custom_display_name: str, line2_member_id: str = None,
-                                        org_id: str = None) -> None:
+    def add_ahandset_to_adectnetwork(self, location_id: str, dect_network_id: str, line1_member_id: str,
+                                     custom_display_name: str, line2_member_id: str = None,
+                                     org_id: str = None) -> None:
         """
         Add a Handset to a DECT Network
 
@@ -863,9 +862,9 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/dectNetworks/{dect_network_id}/handsets')
         super().delete(url, params=params, json=body)
 
-    def add_a_list_of_handsets_to_a_dect_network(self, location_id: str, dect_network_id: str,
-                                                 items: list[AddDECTHandset],
-                                                 org_id: str = None) -> builtins.list[AddDECTHandsetBulkSuccessResponse]:
+    def add_alist_of_handsets_to_adectnetwork(self, location_id: str, dect_network_id: str,
+                                              items: list[AddDECTHandset],
+                                              org_id: str = None) -> builtins.list[AddDECTHandsetBulkSuccessResponse]:
         """
         Add a List of Handsets to a DECT Network
 
@@ -906,8 +905,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         r = TypeAdapter(list[AddDECTHandsetBulkSuccessResponse]).validate_python(data['items'])
         return r
 
-    def delete_specific_dect_network_handset_details(self, location_id: str, dect_network_id: str, handset_id: str,
-                                                     org_id: str = None) -> None:
+    def delete_specific_dectnetwork_handset_details(self, location_id: str, dect_network_id: str, handset_id: str,
+                                                    org_id: str = None) -> None:
         """
         Delete Specific DECT Network Handset Details
 
@@ -942,8 +941,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/dectNetworks/{dect_network_id}/handsets/{handset_id}')
         super().delete(url, params=params)
 
-    def get_specific_dect_network_handset_details(self, location_id: str, dect_network_id: str, handset_id: str,
-                                                  org_id: str = None) -> DECTHandsetGet:
+    def get_specific_dectnetwork_handset_details(self, location_id: str, dect_network_id: str, handset_id: str,
+                                                 org_id: str = None) -> DECTHandsetGet:
         """
         Get Specific DECT Network Handset Details
 
@@ -974,9 +973,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         r = DECTHandsetGet.model_validate(data)
         return r
 
-    def update_dect_network_handset(self, location_id: str, dect_network_id: str, handset_id: str,
-                                    line1_member_id: str, custom_display_name: str, line2_member_id: str = None,
-                                    org_id: str = None) -> None:
+    def update_dectnetwork_handset(self, location_id: str, dect_network_id: str, handset_id: str, line1_member_id: str,
+                                   custom_display_name: str, line2_member_id: str = None, org_id: str = None) -> None:
         """
         Update DECT Network Handset
 
@@ -1025,8 +1023,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/dectNetworks/{dect_network_id}/handsets/{handset_id}')
         super().put(url, params=params, json=body)
 
-    def get_dect_serviceability_password_status(self, location_id: str, dect_network_id: str,
-                                                org_id: str = None) -> bool:
+    def get_dectserviceability_password_status(self, location_id: str, dect_network_id: str,
+                                               org_id: str = None) -> bool:
         """
         Get DECT Serviceability Password Status
 
@@ -1058,8 +1056,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         r = data['enabled']
         return r
 
-    def update_dect_serviceability_password_status(self, location_id: str, dect_network_id: str, enabled: bool,
-                                                   org_id: str = None) -> None:
+    def update_dectserviceability_password_status(self, location_id: str, dect_network_id: str, enabled: bool,
+                                                  org_id: str = None) -> None:
         """
         Update DECT Serviceability Password Status
 
@@ -1099,8 +1097,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/dectNetworks/{dect_network_id}/serviceabilityPassword')
         super().put(url, params=params, json=body)
 
-    def generate_and_enable_dect_serviceability_password(self, location_id: str, dect_network_id: str,
-                                                         org_id: str = None) -> str:
+    def generate_and_enable_dectserviceability_password(self, location_id: str, dect_network_id: str,
+                                                        org_id: str = None) -> str:
         """
         Generate and Enable DECT Serviceability Password
 
@@ -1132,8 +1130,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         r = data['password']
         return r
 
-    def get_list_of_dect_networks_associated_with_a_person(self, person_id: str,
-                                                           org_id: str = None) -> builtins.list[DECTNetworkItem]:
+    def get_list_of_dectnetworks_associated_with_aperson(self, person_id: str,
+                                                         org_id: str = None) -> builtins.list[DECTNetworkItem]:
         """
         GET List of DECT Networks Associated with a Person
 
@@ -1159,8 +1157,8 @@ class DECTDevicesSettingsApi(ApiChild, base='telephony/config'):
         r = TypeAdapter(list[DECTNetworkItem]).validate_python(data['dectNetworks'])
         return r
 
-    def get_list_of_dect_networks_associated_with_a_workspace(self, workspace_id: str,
-                                                              org_id: str = None) -> builtins.list[DECTNetworkItem]:
+    def get_list_of_dectnetworks_associated_with_aworkspace(self, workspace_id: str,
+                                                            org_id: str = None) -> builtins.list[DECTNetworkItem]:
         """
         GET List of DECT Networks Associated with a Workspace
 

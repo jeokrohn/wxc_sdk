@@ -596,15 +596,15 @@ class SCIM2UsersApi(ApiChild, base='identity/scim'):
         r = SearchUserResponse.model_validate(data)
         return r
 
-    def create_a_user(self, org_id: str, schemas: list[str], user_name: str, user_type: UserTypeObject,
-                      title: str = None, active: bool = None, roles: list[RoleObject] = None,
-                      preferred_language: str = None, locale: str = None, timezone: str = None,
-                      profile_url: str = None, external_id: str = None, display_name: str = None,
-                      nick_name: str = None, name: NameObject = None,
-                      phone_numbers: list[PutUserPhoneNumbersItem] = None, photos: list[PhotoObject] = None,
-                      addresses: list[PutUserAddressesItem] = None, emails: list[EmailObject] = None,
-                      urn_ietf_params_scim_schemas_extension_enterprise_2_0_user: PostUserUrnietfparamsscimschemasextensionenterprise20User = None,
-                      urn_scim_schemas_extension_cisco_webexidentity_2_0_user: PostUserUrnscimschemasextensionciscowebexidentity20User = None) -> GetUserResponse:
+    def create_auser(self, org_id: str, schemas: list[str], user_name: str, user_type: UserTypeObject,
+                     title: str = None, active: bool = None, roles: list[RoleObject] = None,
+                     preferred_language: str = None, locale: str = None, timezone: str = None,
+                     profile_url: str = None, external_id: str = None, display_name: str = None,
+                     nick_name: str = None, name: NameObject = None,
+                     phone_numbers: list[PutUserPhoneNumbersItem] = None, photos: list[PhotoObject] = None,
+                     addresses: list[PutUserAddressesItem] = None, emails: list[EmailObject] = None,
+                     urn_ietf_params_scim_schemas_extension_enterprise_2_0_user: PostUserUrnietfparamsscimschemasextensionenterprise20User = None,
+                     urn_scim_schemas_extension_cisco_webexidentity_2_0_user: PostUserUrnscimschemasextensionciscowebexidentity20User = None) -> GetUserResponse:
         """
         Create a user
 
@@ -764,7 +764,7 @@ class SCIM2UsersApi(ApiChild, base='identity/scim'):
         r = GetUserResponse.model_validate(data)
         return r
 
-    def delete_a_user(self, org_id: str, user_id: str) -> None:
+    def delete_auser(self, org_id: str, user_id: str) -> None:
         """
         Delete a user
 
@@ -799,7 +799,7 @@ class SCIM2UsersApi(ApiChild, base='identity/scim'):
         url = self.ep(f'{org_id}/v2/Users/{user_id}')
         super().delete(url)
 
-    def get_a_user(self, org_id: str, user_id: str) -> GetUserResponse:
+    def get_auser(self, org_id: str, user_id: str) -> GetUserResponse:
         """
         Get a user
 
@@ -842,8 +842,8 @@ class SCIM2UsersApi(ApiChild, base='identity/scim'):
         r = GetUserResponse.model_validate(data)
         return r
 
-    def update_a_user_with_patch(self, org_id: str, user_id: str, schemas: list[str],
-                                 operations: list[PatchUserOperationsItem]) -> GetUserResponse:
+    def update_auser_with_patch(self, org_id: str, user_id: str, schemas: list[str],
+                                operations: list[PatchUserOperationsItem]) -> GetUserResponse:
         """
         Update a user with PATCH
 
@@ -1009,15 +1009,15 @@ class SCIM2UsersApi(ApiChild, base='identity/scim'):
         r = GetUserResponse.model_validate(data)
         return r
 
-    def update_a_user_with_put(self, org_id: str, user_id: str, schemas: list[str], user_name: str,
-                               user_type: UserTypeObject, title: str = None, active: bool = None,
-                               roles: list[RoleObject] = None, preferred_language: str = None, locale: str = None,
-                               timezone: str = None, profile_url: str = None, external_id: str = None,
-                               display_name: str = None, nick_name: str = None,
-                               phone_numbers: list[PutUserPhoneNumbersItem] = None, photos: list[PhotoObject] = None,
-                               addresses: list[PutUserAddressesItem] = None, emails: list[EmailObject] = None,
-                               urn_ietf_params_scim_schemas_extension_enterprise_2_0_user: PostUserUrnietfparamsscimschemasextensionenterprise20User = None,
-                               urn_scim_schemas_extension_cisco_webexidentity_2_0_user: PostUserUrnscimschemasextensionciscowebexidentity20User = None) -> GetUserResponse:
+    def update_auser_with_put(self, org_id: str, user_id: str, schemas: list[str], user_name: str,
+                              user_type: UserTypeObject, title: str = None, active: bool = None,
+                              roles: list[RoleObject] = None, preferred_language: str = None, locale: str = None,
+                              timezone: str = None, profile_url: str = None, external_id: str = None,
+                              display_name: str = None, nick_name: str = None,
+                              phone_numbers: list[PutUserPhoneNumbersItem] = None, photos: list[PhotoObject] = None,
+                              addresses: list[PutUserAddressesItem] = None, emails: list[EmailObject] = None,
+                              urn_ietf_params_scim_schemas_extension_enterprise_2_0_user: PostUserUrnietfparamsscimschemasextensionenterprise20User = None,
+                              urn_scim_schemas_extension_cisco_webexidentity_2_0_user: PostUserUrnscimschemasextensionciscowebexidentity20User = None) -> GetUserResponse:
         """
         Update a user with PUT
 

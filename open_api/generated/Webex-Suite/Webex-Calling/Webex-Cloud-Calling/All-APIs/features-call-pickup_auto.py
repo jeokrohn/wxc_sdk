@@ -149,10 +149,10 @@ class FeaturesCallPickupApi(ApiChild, base='telephony/config/locations'):
         url = self.ep(f'{location_id}/callPickups')
         return self.session.follow_pagination(url=url, model=ListCallPickupObject, item_key='callPickups', params=params)
 
-    def create_a_call_pickup(self, location_id: str, name: str,
-                             notification_type: GetCallPickupObjectNotificationType = None,
-                             notification_delay_timer_seconds: int = None, agents: list[str] = None,
-                             org_id: str = None) -> str:
+    def create_acall_pickup(self, location_id: str, name: str,
+                            notification_type: GetCallPickupObjectNotificationType = None,
+                            notification_delay_timer_seconds: int = None, agents: list[str] = None,
+                            org_id: str = None) -> str:
         """
         Create a Call Pickup
 
@@ -240,7 +240,7 @@ class FeaturesCallPickupApi(ApiChild, base='telephony/config/locations'):
         url = self.ep(f'{location_id}/callPickups/availableUsers')
         return self.session.follow_pagination(url=url, model=GetPersonPlaceVirtualLineCallPickupObject, item_key='agents', params=params)
 
-    def delete_a_call_pickup(self, location_id: str, call_pickup_id: str, org_id: str = None) -> None:
+    def delete_acall_pickup(self, location_id: str, call_pickup_id: str, org_id: str = None) -> None:
         """
         Delete a Call Pickup
 
@@ -267,8 +267,8 @@ class FeaturesCallPickupApi(ApiChild, base='telephony/config/locations'):
         url = self.ep(f'{location_id}/callPickups/{call_pickup_id}')
         super().delete(url, params=params)
 
-    def get_details_for_a_call_pickup(self, location_id: str, call_pickup_id: str,
-                                      org_id: str = None) -> GetCallPickupObject:
+    def get_details_for_acall_pickup(self, location_id: str, call_pickup_id: str,
+                                     org_id: str = None) -> GetCallPickupObject:
         """
         Get Details for a Call Pickup
 
@@ -297,10 +297,10 @@ class FeaturesCallPickupApi(ApiChild, base='telephony/config/locations'):
         r = GetCallPickupObject.model_validate(data)
         return r
 
-    def update_a_call_pickup(self, location_id: str, call_pickup_id: str, name: str = None,
-                             notification_type: GetCallPickupObjectNotificationType = None,
-                             notification_delay_timer_seconds: int = None, agents: list[str] = None,
-                             org_id: str = None) -> str:
+    def update_acall_pickup(self, location_id: str, call_pickup_id: str, name: str = None,
+                            notification_type: GetCallPickupObjectNotificationType = None,
+                            notification_delay_timer_seconds: int = None, agents: list[str] = None,
+                            org_id: str = None) -> str:
         """
         Update a Call Pickup
 

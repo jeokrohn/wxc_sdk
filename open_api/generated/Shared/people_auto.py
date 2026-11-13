@@ -297,13 +297,13 @@ class PeopleApi(ApiChild, base='people'):
         url = self.ep()
         return self.session.follow_pagination(url=url, model=Person, item_key='items', params=params)
 
-    def create_a_person(self, emails: list[str], calling_data: bool = None, min_response: bool = None,
-                        phone_numbers: list[PhoneNumbersItem] = None, extension: str = None, location_id: str = None,
-                        display_name: str = None, first_name: str = None, last_name: str = None, avatar: str = None,
-                        roles: list[str] = None, licenses: list[str] = None, department: str = None,
-                        manager: str = None, manager_id: str = None, title: str = None,
-                        addresses: list[PersonAddressesItem] = None, site_urls: list[str] = None,
-                        org_id: str = None) -> Person:
+    def create_aperson(self, emails: list[str], calling_data: bool = None, min_response: bool = None,
+                       phone_numbers: list[PhoneNumbersItem] = None, extension: str = None, location_id: str = None,
+                       display_name: str = None, first_name: str = None, last_name: str = None, avatar: str = None,
+                       roles: list[str] = None, licenses: list[str] = None, department: str = None,
+                       manager: str = None, manager_id: str = None, title: str = None,
+                       addresses: list[PersonAddressesItem] = None, site_urls: list[str] = None,
+                       org_id: str = None) -> Person:
         """
         Create a Person
 
@@ -448,7 +448,7 @@ class PeopleApi(ApiChild, base='people'):
         r = Person.model_validate(data)
         return r
 
-    def delete_a_person(self, person_id: str) -> None:
+    def delete_aperson(self, person_id: str) -> None:
         """
         Delete a Person
 
@@ -507,14 +507,14 @@ class PeopleApi(ApiChild, base='people'):
         r = Person.model_validate(data)
         return r
 
-    def update_a_person(self, person_id: str, display_name: str, calling_data: bool = None,
-                        show_all_types: bool = None, min_response: bool = None, emails: list[str] = None,
-                        phone_numbers: list[PhoneNumbersItem] = None, extension: str = None, location_id: str = None,
-                        first_name: str = None, last_name: str = None, nick_name: str = None, avatar: str = None,
-                        roles: list[str] = None, licenses: list[str] = None, department: str = None,
-                        manager: str = None, manager_id: str = None, title: str = None,
-                        addresses: list[PersonAddressesItem] = None, site_urls: list[str] = None,
-                        login_enabled: bool = None, org_id: str = None) -> Person:
+    def update_aperson(self, person_id: str, display_name: str, calling_data: bool = None, show_all_types: bool = None,
+                       min_response: bool = None, emails: list[str] = None,
+                       phone_numbers: list[PhoneNumbersItem] = None, extension: str = None, location_id: str = None,
+                       first_name: str = None, last_name: str = None, nick_name: str = None, avatar: str = None,
+                       roles: list[str] = None, licenses: list[str] = None, department: str = None,
+                       manager: str = None, manager_id: str = None, title: str = None,
+                       addresses: list[PersonAddressesItem] = None, site_urls: list[str] = None,
+                       login_enabled: bool = None, org_id: str = None) -> Person:
         """
         Update a Person
 

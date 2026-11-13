@@ -54,7 +54,7 @@ class TeamsApi(ApiChild, base='teams'):
         url = self.ep()
         return self.session.follow_pagination(url=url, model=Team, item_key='items', params=params)
 
-    def create_a_team(self, name: str, description: str = None) -> Team:
+    def create_ateam(self, name: str, description: str = None) -> Team:
         """
         Create a Team
 
@@ -79,7 +79,7 @@ class TeamsApi(ApiChild, base='teams'):
         r = Team.model_validate(data)
         return r
 
-    def delete_a_team(self, team_id: str) -> None:
+    def delete_ateam(self, team_id: str) -> None:
         """
         Delete a Team
 
@@ -116,7 +116,7 @@ class TeamsApi(ApiChild, base='teams'):
         r = Team.model_validate(data)
         return r
 
-    def update_a_team(self, team_id: str, name: str, description: str = None) -> Team:
+    def update_ateam(self, team_id: str, name: str, description: str = None) -> Team:
         """
         Update a Team
 

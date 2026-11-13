@@ -338,8 +338,8 @@ class LocationCallSettingsCallHandlingApi(ApiChild, base='telephony/config/locat
         url = self.ep(f'{location_id}/intercept')
         super().put(url, params=params, json=body)
 
-    def read_the_internal_dialing_configuration_for_a_location(self, location_id: str,
-                                                               org_id: str = None) -> InternalDialingGet:
+    def read_the_internal_dialing_configuration_for_alocation(self, location_id: str,
+                                                              org_id: str = None) -> InternalDialingGet:
         """
         Read the Internal Dialing configuration for a location
 
@@ -365,10 +365,10 @@ class LocationCallSettingsCallHandlingApi(ApiChild, base='telephony/config/locat
         r = InternalDialingGet.model_validate(data)
         return r
 
-    def modify_the_internal_dialing_configuration_for_a_location(self, location_id: str,
-                                                                 enable_unknown_extension_route_policy: bool = None,
-                                                                 unknown_extension_route_identity: UnknownExtensionRouteIdentity = None,
-                                                                 org_id: str = None) -> None:
+    def modify_the_internal_dialing_configuration_for_alocation(self, location_id: str,
+                                                                enable_unknown_extension_route_policy: bool = None,
+                                                                unknown_extension_route_identity: UnknownExtensionRouteIdentity = None,
+                                                                org_id: str = None) -> None:
         """
         Modify the Internal Dialing configuration for a location
 
@@ -461,7 +461,7 @@ class LocationCallSettingsCallHandlingApi(ApiChild, base='telephony/config/locat
         url = self.ep(f'{location_id}/outgoingPermission')
         super().put(url, params=params, json=body)
 
-    def delete_all_outgoing_permission_access_code_for_a_location(self, location_id: str, org_id: str = None) -> None:
+    def delete_all_outgoing_permission_access_code_for_alocation(self, location_id: str, org_id: str = None) -> None:
         """
         Delete all Outgoing Permission Access Code for a Location
 
@@ -510,9 +510,9 @@ class LocationCallSettingsCallHandlingApi(ApiChild, base='telephony/config/locat
         r = GetLocationAccessCodeObjectAccessCodes.model_validate(data['accessCodes'])
         return r
 
-    def create_outgoing_permission_a_new_access_code_for_a_customer_location(self, location_id: str,
-                                                                             access_codes: GetLocationAccessCodeObjectAccessCodes = None,
-                                                                             org_id: str = None) -> None:
+    def create_outgoing_permission_anew_access_code_for_acustomer_location(self, location_id: str,
+                                                                           access_codes: GetLocationAccessCodeObjectAccessCodes = None,
+                                                                           org_id: str = None) -> None:
         """
         Create Outgoing Permission a new access code for a customer location
 
@@ -637,8 +637,8 @@ class LocationCallSettingsCallHandlingApi(ApiChild, base='telephony/config/locat
         url = self.ep(f'{location_id}/outgoingPermission/autoTransferNumbers')
         super().put(url, params=params, json=body)
 
-    def delete_all_outgoing_permission_digit_patterns_for_a_location(self, location_id: str,
-                                                                     org_id: str = None) -> None:
+    def delete_all_outgoing_permission_digit_patterns_for_alocation(self, location_id: str,
+                                                                    org_id: str = None) -> None:
         """
         Delete all Outgoing Permission Digit Patterns for a Location
 
@@ -661,8 +661,8 @@ class LocationCallSettingsCallHandlingApi(ApiChild, base='telephony/config/locat
         url = self.ep(f'{location_id}/outgoingPermission/digitPatterns')
         super().delete(url, params=params)
 
-    def get_outgoing_permission_digit_pattern_for_a_location(self, location_id: str,
-                                                             org_id: str = None) -> builtins.list[LocationDigitPatternObject]:
+    def get_outgoing_permission_digit_pattern_for_alocation(self, location_id: str,
+                                                            org_id: str = None) -> builtins.list[LocationDigitPatternObject]:
         """
         Get Outgoing Permission Digit Pattern for a Location
 
@@ -687,10 +687,10 @@ class LocationCallSettingsCallHandlingApi(ApiChild, base='telephony/config/locat
         r = TypeAdapter(list[LocationDigitPatternObject]).validate_python(data['digitPatterns'])
         return r
 
-    def create_outgoing_permission_a_new_digit_pattern_for_a_location(self, location_id: str, name: str, pattern: str,
-                                                                      action: CallingPermissionObjectAction,
-                                                                      transfer_enabled: bool,
-                                                                      org_id: str = None) -> str:
+    def create_outgoing_permission_anew_digit_pattern_for_alocation(self, location_id: str, name: str, pattern: str,
+                                                                    action: CallingPermissionObjectAction,
+                                                                    transfer_enabled: bool,
+                                                                    org_id: str = None) -> str:
         """
         Create Outgoing Permission a new Digit Pattern for a location
 
@@ -728,8 +728,8 @@ class LocationCallSettingsCallHandlingApi(ApiChild, base='telephony/config/locat
         r = data['id']
         return r
 
-    def delete_a_outgoing_permission_digit_pattern_for_a_location(self, location_id: str, digit_pattern_id: str,
-                                                                  org_id: str = None) -> None:
+    def delete_aoutgoing_permission_digit_pattern_for_alocation(self, location_id: str, digit_pattern_id: str,
+                                                                org_id: str = None) -> None:
         """
         Delete a Outgoing Permission Digit Pattern for a Location
 
@@ -754,9 +754,8 @@ class LocationCallSettingsCallHandlingApi(ApiChild, base='telephony/config/locat
         url = self.ep(f'{location_id}/outgoingPermission/digitPatterns/{digit_pattern_id}')
         super().delete(url, params=params)
 
-    def get_details_for_a_outgoing_permission_digit_pattern_for_a_location(self, location_id: str,
-                                                                           digit_pattern_id: str,
-                                                                           org_id: str = None) -> LocationDigitPatternObject:
+    def get_details_for_aoutgoing_permission_digit_pattern_for_alocation(self, location_id: str, digit_pattern_id: str,
+                                                                         org_id: str = None) -> LocationDigitPatternObject:
         """
         Get Details for a Outgoing Permission Digit Pattern for a Location
 
@@ -783,11 +782,11 @@ class LocationCallSettingsCallHandlingApi(ApiChild, base='telephony/config/locat
         r = LocationDigitPatternObject.model_validate(data)
         return r
 
-    def update_a_outgoing_permission_digit_pattern_for_a_location(self, location_id: str, digit_pattern_id: str,
-                                                                  name: str = None, pattern: str = None,
-                                                                  action: CallingPermissionObjectAction = None,
-                                                                  transfer_enabled: bool = None,
-                                                                  org_id: str = None) -> None:
+    def update_aoutgoing_permission_digit_pattern_for_alocation(self, location_id: str, digit_pattern_id: str,
+                                                                name: str = None, pattern: str = None,
+                                                                action: CallingPermissionObjectAction = None,
+                                                                transfer_enabled: bool = None,
+                                                                org_id: str = None) -> None:
         """
         Update a Outgoing Permission Digit Pattern for a Location
 

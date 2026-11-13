@@ -1044,7 +1044,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep('availableNumbers')
         return self.session.follow_pagination(url=url, model=WorkspaceAvailableNumberObject, item_key='phoneNumbers', params=params)
 
-    def modify_voicemail_passcode_for_a_workspace(self, place_id: str, passcode: str, org_id: str = None) -> None:
+    def modify_voicemail_passcode_for_aworkspace(self, place_id: str, passcode: str, org_id: str = None) -> None:
         """
         Modify voicemail passcode for a workspace.
 
@@ -1068,7 +1068,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{place_id}/voicemail/passcode')
         super().put(url, params=params, json=body)
 
-    def retrieve_anonymous_call_settings_for_a_workspace(self, workspace_id: str, org_id: str = None) -> bool:
+    def retrieve_anonymous_call_settings_for_aworkspace(self, workspace_id: str, org_id: str = None) -> bool:
         """
         Retrieve Anonymous Call Settings for a Workspace.
 
@@ -1096,8 +1096,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = data['enabled']
         return r
 
-    def modify_anonymous_call_settings_for_a_workspace(self, workspace_id: str, enabled: bool,
-                                                       org_id: str = None) -> None:
+    def modify_anonymous_call_settings_for_aworkspace(self, workspace_id: str, enabled: bool,
+                                                      org_id: str = None) -> None:
         """
         Modify Anonymous Call Settings for a Workspace.
 
@@ -1221,7 +1221,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = TypeAdapter(list[WorkspaceEndpointObject]).validate_python(data['endpoints'])
         return r
 
-    def retrieve_barge_in_call_settings_for_a_workspace(self, workspace_id: str, org_id: str = None) -> UserBargeInGet:
+    def retrieve_barge_in_call_settings_for_aworkspace(self, workspace_id: str, org_id: str = None) -> UserBargeInGet:
         """
         Retrieve Barge In Call Settings for a Workspace.
 
@@ -1250,8 +1250,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = UserBargeInGet.model_validate(data)
         return r
 
-    def modify_barge_in_call_settings_for_a_workspace(self, workspace_id: str, enabled: bool,
-                                                      tone_enabled: bool = None, org_id: str = None) -> None:
+    def modify_barge_in_call_settings_for_aworkspace(self, workspace_id: str, enabled: bool, tone_enabled: bool = None,
+                                                     org_id: str = None) -> None:
         """
         Modify Barge In Call Settings for a Workspace.
 
@@ -1285,8 +1285,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/bargeIn')
         super().put(url, params=params, json=body)
 
-    def retrieve_call_bridge_warning_tone_settings_for_a_workspace(self, workspace_id: str,
-                                                                   org_id: str = None) -> bool:
+    def retrieve_call_bridge_warning_tone_settings_for_aworkspace(self, workspace_id: str, org_id: str = None) -> bool:
         """
         Retrieve Call Bridge Warning Tone Settings for a Workspace.
 
@@ -1315,8 +1314,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = data['warningToneEnabled']
         return r
 
-    def modify_call_bridge_warning_tone_settings_for_a_workspace(self, workspace_id: str, warning_tone_enabled: bool,
-                                                                 org_id: str = None) -> None:
+    def modify_call_bridge_warning_tone_settings_for_aworkspace(self, workspace_id: str, warning_tone_enabled: bool,
+                                                                org_id: str = None) -> None:
         """
         Modify Call Bridge Warning Tone Settings for a Workspace.
 
@@ -1432,8 +1431,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/callIntercept/availableNumbers')
         return self.session.follow_pagination(url=url, model=WorkspaceCallForwardAvailableNumberObject, item_key='phoneNumbers', params=params)
 
-    def read_call_policy_settings_for_a_workspace(self, workspace_id: str,
-                                                  org_id: str = None) -> UserCallPoliciesGetConnectedLineIdPrivacyOnRedirectedCalls:
+    def read_call_policy_settings_for_aworkspace(self, workspace_id: str,
+                                                 org_id: str = None) -> UserCallPoliciesGetConnectedLineIdPrivacyOnRedirectedCalls:
         """
         Read Call Policy Settings for a Workspace
 
@@ -1463,9 +1462,9 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = UserCallPoliciesGetConnectedLineIdPrivacyOnRedirectedCalls(data['connectedLineIdPrivacyOnRedirectedCalls'])
         return r
 
-    def configure_call_policy_settings_for_a_workspace(self, workspace_id: str,
-                                                       connected_line_id_privacy_on_redirected_calls: UserCallPoliciesGetConnectedLineIdPrivacyOnRedirectedCalls,
-                                                       org_id: str = None) -> None:
+    def configure_call_policy_settings_for_aworkspace(self, workspace_id: str,
+                                                      connected_line_id_privacy_on_redirected_calls: UserCallPoliciesGetConnectedLineIdPrivacyOnRedirectedCalls,
+                                                      org_id: str = None) -> None:
         """
         Configure Call Policy Settings for a Workspace
 
@@ -1497,8 +1496,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/callPolicies')
         super().put(url, params=params, json=body)
 
-    def retrieve_do_not_disturb_settings_for_a_workspace(self, workspace_id: str,
-                                                         org_id: str = None) -> PlaceDoNotDisturbGet:
+    def retrieve_do_not_disturb_settings_for_aworkspace(self, workspace_id: str,
+                                                        org_id: str = None) -> PlaceDoNotDisturbGet:
         """
         Retrieve DoNotDisturb Settings for a Workspace.
 
@@ -1527,8 +1526,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = PlaceDoNotDisturbGet.model_validate(data)
         return r
 
-    def modify_do_not_disturb_settings_for_a_workspace(self, workspace_id: str, enabled: bool = None,
-                                                       ring_splash_enabled: bool = None, org_id: str = None) -> None:
+    def modify_do_not_disturb_settings_for_aworkspace(self, workspace_id: str, enabled: bool = None,
+                                                      ring_splash_enabled: bool = None, org_id: str = None) -> None:
         """
         Modify DoNotDisturb Settings for a Workspace.
 
@@ -1564,9 +1563,9 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/doNotDisturb')
         super().put(url, params=params, json=body)
 
-    def get_workspace_ecbn_available_phone_numbers(self, workspace_id: str, phone_number: list[str] = None,
-                                                   owner_name: str = None, org_id: str = None,
-                                                   **params: Any) -> Generator[WorkspaceECBNAvailableNumberObject, None, None]:
+    def get_workspace_ecbnavailable_phone_numbers(self, workspace_id: str, phone_number: list[str] = None,
+                                                  owner_name: str = None, org_id: str = None,
+                                                  **params: Any) -> Generator[WorkspaceECBNAvailableNumberObject, None, None]:
         """
         Get Workspace ECBN Available Phone Numbers
 
@@ -1636,8 +1635,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/faxMessage/availableNumbers')
         return self.session.follow_pagination(url=url, model=WorkspaceAvailableNumberObject, item_key='phoneNumbers', params=params)
 
-    def delete_a_specific_access_code_for_a_workspace(self, workspace_id: str, access_code: str,
-                                                      org_id: str = None) -> None:
+    def delete_aspecific_access_code_for_aworkspace(self, workspace_id: str, access_code: str,
+                                                    org_id: str = None) -> None:
         """
         Delete a Specific Access Code for a Workspace
 
@@ -1664,8 +1663,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/features/accessCodes/{access_code}')
         super().delete(url, params=params)
 
-    def retrieve_call_recording_settings_for_a_workspace(self, workspace_id: str,
-                                                         org_id: str = None) -> CallRecordingInfo:
+    def retrieve_call_recording_settings_for_aworkspace(self, workspace_id: str,
+                                                        org_id: str = None) -> CallRecordingInfo:
         """
         Retrieve call recording settings for a workspace.
 
@@ -1691,14 +1690,14 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = CallRecordingInfo.model_validate(data)
         return r
 
-    def modify_call_recording_settings_for_a_workspace(self, workspace_id: str, enabled: bool = None,
-                                                       record: CallRecordingInfoRecord = None,
-                                                       record_voicemail_enabled: bool = None,
-                                                       notification: CallRecordingPutNotification = None,
-                                                       repeat: CallRecordingInfoRepeat = None,
-                                                       start_stop_announcement: CallRecordingInfoStartStopAnnouncement = None,
-                                                       selective_call_recording_settings: CallRecordingInfoSelectiveCallRecordingSettings = None,
-                                                       org_id: str = None) -> None:
+    def modify_call_recording_settings_for_aworkspace(self, workspace_id: str, enabled: bool = None,
+                                                      record: CallRecordingInfoRecord = None,
+                                                      record_voicemail_enabled: bool = None,
+                                                      notification: CallRecordingPutNotification = None,
+                                                      repeat: CallRecordingInfoRepeat = None,
+                                                      start_stop_announcement: CallRecordingInfoStartStopAnnouncement = None,
+                                                      selective_call_recording_settings: CallRecordingInfoSelectiveCallRecordingSettings = None,
+                                                      org_id: str = None) -> None:
         """
         Modify Call Recording Settings for a Workspace
 
@@ -1757,7 +1756,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/features/callRecordings')
         super().put(url, params=params, json=body)
 
-    def upload_call_intercept_announcement_file_for_a_workspace(self, workspace_id: str, org_id: str = None) -> None:
+    def upload_call_intercept_announcement_file_for_aworkspace(self, workspace_id: str, org_id: str = None) -> None:
         """
         Upload call intercept announcement file for a workspace.
 
@@ -1781,8 +1780,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/features/intercept/actions/announcementUpload/invoke')
         super().post(url, params=params)
 
-    def retrieve_music_on_hold_settings_for_a_workspace(self, workspace_id: str,
-                                                        org_id: str = None) -> GetMusicOnHoldObject:
+    def retrieve_music_on_hold_settings_for_aworkspace(self, workspace_id: str,
+                                                       org_id: str = None) -> GetMusicOnHoldObject:
         """
         Retrieve Music On Hold Settings for a Workspace.
 
@@ -1807,10 +1806,10 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = GetMusicOnHoldObject.model_validate(data)
         return r
 
-    def modify_music_on_hold_settings_for_a_workspace(self, workspace_id: str, moh_enabled: bool = None,
-                                                      greeting: GetMusicOnHoldObjectGreeting = None,
-                                                      audio_announcement_file: AudioAnnouncementFileGetObject = None,
-                                                      org_id: str = None) -> None:
+    def modify_music_on_hold_settings_for_aworkspace(self, workspace_id: str, moh_enabled: bool = None,
+                                                     greeting: GetMusicOnHoldObjectGreeting = None,
+                                                     audio_announcement_file: AudioAnnouncementFileGetObject = None,
+                                                     org_id: str = None) -> None:
         """
         Modify music on hold settings for a Workspace.
 
@@ -1848,10 +1847,10 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/musicOnHold')
         super().put(url, params=params, json=body)
 
-    def assign_or_unassign_numbers_associated_with_a_specific_workspace(self, workspace_id: str,
-                                                                        phone_numbers: list[PhoneNumber],
-                                                                        distinctive_ring_enabled: bool = None,
-                                                                        org_id: str = None) -> None:
+    def assign_or_unassign_numbers_associated_with_aspecific_workspace(self, workspace_id: str,
+                                                                       phone_numbers: list[PhoneNumber],
+                                                                       distinctive_ring_enabled: bool = None,
+                                                                       org_id: str = None) -> None:
         """
         Assign or Unassign numbers associated with a specific workspace
 
@@ -1956,7 +1955,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/outboundBillingPlan')
         super().put(url, params=params, json=body)
 
-    def delete_all_digit_patterns_for_a_workspace(self, workspace_id: str, org_id: str = None) -> None:
+    def delete_all_digit_patterns_for_aworkspace(self, workspace_id: str, org_id: str = None) -> None:
         """
         Delete all digit patterns for a Workspace.
 
@@ -1979,8 +1978,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/outgoingPermission/digitPatterns')
         super().delete(url, params=params)
 
-    def retrieve_all_digit_patterns_for_a_workspace(self, workspace_id: str,
-                                                    org_id: str = None) -> WorkspaceOutgoingPermissionDigitPatternGetListObject:
+    def retrieve_all_digit_patterns_for_aworkspace(self, workspace_id: str,
+                                                   org_id: str = None) -> WorkspaceOutgoingPermissionDigitPatternGetListObject:
         """
         Retrieve all digit patterns for a Workspace.
 
@@ -2005,8 +2004,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = WorkspaceOutgoingPermissionDigitPatternGetListObject.model_validate(data)
         return r
 
-    def create_digit_pattern_for_a_workspace(self, workspace_id: str, name: str, pattern: str, action: Action,
-                                             transfer_enabled: bool, org_id: str = None) -> str:
+    def create_digit_pattern_for_aworkspace(self, workspace_id: str, name: str, pattern: str, action: Action,
+                                            transfer_enabled: bool, org_id: str = None) -> str:
         """
         Create Digit Pattern for a Workspace
 
@@ -2077,8 +2076,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/outgoingPermission/digitPatterns')
         super().put(url, params=params, json=body)
 
-    def delete_a_digit_pattern_for_the_workspace(self, workspace_id: str, digit_pattern_id: str,
-                                                 org_id: str = None) -> None:
+    def delete_adigit_pattern_for_the_workspace(self, workspace_id: str, digit_pattern_id: str,
+                                                org_id: str = None) -> None:
         """
         Delete a Digit Pattern for the Workspace
 
@@ -2105,8 +2104,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/outgoingPermission/digitPatterns/{digit_pattern_id}')
         super().delete(url, params=params)
 
-    def retrieve_a_digit_pattern_details_for_the_workspace(self, workspace_id: str, digit_pattern_id: str,
-                                                           org_id: str = None) -> WorkspaceDigitPatternObject:
+    def retrieve_adigit_pattern_details_for_the_workspace(self, workspace_id: str, digit_pattern_id: str,
+                                                          org_id: str = None) -> WorkspaceDigitPatternObject:
         """
         Retrieve a Digit Pattern details for the Workspace
 
@@ -2135,9 +2134,9 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = WorkspaceDigitPatternObject.model_validate(data)
         return r
 
-    def modify_a_digit_pattern_for_the_workspace(self, workspace_id: str, digit_pattern_id: str, name: str = None,
-                                                 pattern: str = None, action: Action = None,
-                                                 transfer_enabled: bool = None, org_id: str = None) -> None:
+    def modify_adigit_pattern_for_the_workspace(self, workspace_id: str, digit_pattern_id: str, name: str = None,
+                                                pattern: str = None, action: Action = None,
+                                                transfer_enabled: bool = None, org_id: str = None) -> None:
         """
         Modify a Digit Pattern for the Workspace
 
@@ -2181,8 +2180,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/outgoingPermission/digitPatterns/{digit_pattern_id}')
         super().put(url, params=params, json=body)
 
-    def retrieve_priority_alert_settings_for_a_workspace(self, workspace_id: str,
-                                                         org_id: str = None) -> PriorityAlertGet:
+    def retrieve_priority_alert_settings_for_aworkspace(self, workspace_id: str,
+                                                        org_id: str = None) -> PriorityAlertGet:
         """
         Retrieve Priority Alert Settings for a Workspace.
 
@@ -2211,8 +2210,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = PriorityAlertGet.model_validate(data)
         return r
 
-    def configure_priority_alert_settings_for_a_workspace(self, workspace_id: str, enabled: bool,
-                                                          org_id: str = None) -> None:
+    def configure_priority_alert_settings_for_aworkspace(self, workspace_id: str, enabled: bool,
+                                                         org_id: str = None) -> None:
         """
         Configure Priority Alert Settings for a Workspace
 
@@ -2244,14 +2243,14 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/priorityAlert')
         super().put(url, params=params, json=body)
 
-    def create_priority_alert_criteria_for_a_workspace(self, workspace_id: str, schedule_name: str,
-                                                       schedule_type: SequentialRingCriteriaGetScheduleType,
-                                                       schedule_level: SequentialRingCriteriaGetScheduleLevel,
-                                                       calls_from: SequentialRingCriteriaGetCallsFrom,
-                                                       notification_enabled: bool,
-                                                       anonymous_callers_enabled: bool = None,
-                                                       unavailable_callers_enabled: bool = None,
-                                                       phone_numbers: list[str] = None, org_id: str = None) -> str:
+    def create_priority_alert_criteria_for_aworkspace(self, workspace_id: str, schedule_name: str,
+                                                      schedule_type: SequentialRingCriteriaGetScheduleType,
+                                                      schedule_level: SequentialRingCriteriaGetScheduleLevel,
+                                                      calls_from: SequentialRingCriteriaGetCallsFrom,
+                                                      notification_enabled: bool,
+                                                      anonymous_callers_enabled: bool = None,
+                                                      unavailable_callers_enabled: bool = None,
+                                                      phone_numbers: list[str] = None, org_id: str = None) -> str:
         """
         Create Priority Alert Criteria for a Workspace
 
@@ -2316,7 +2315,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = data['id']
         return r
 
-    def delete_priority_alert_criteria_for_a_workspace(self, workspace_id: str, id: str, org_id: str = None) -> None:
+    def delete_priority_alert_criteria_for_aworkspace(self, workspace_id: str, id: str, org_id: str = None) -> None:
         """
         Delete Priority Alert Criteria for a Workspace
 
@@ -2348,8 +2347,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/priorityAlert/criteria/{id}')
         super().delete(url, params=params)
 
-    def retrieve_priority_alert_criteria_for_a_workspace(self, workspace_id: str, id: str,
-                                                         org_id: str = None) -> PlacePriorityAlertCriteriaGet:
+    def retrieve_priority_alert_criteria_for_aworkspace(self, workspace_id: str, id: str,
+                                                        org_id: str = None) -> PlacePriorityAlertCriteriaGet:
         """
         Retrieve Priority Alert Criteria for a Workspace
 
@@ -2384,14 +2383,14 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = PlacePriorityAlertCriteriaGet.model_validate(data)
         return r
 
-    def modify_priority_alert_criteria_for_a_workspace(self, workspace_id: str, id: str, schedule_name: str = None,
-                                                       schedule_type: SequentialRingCriteriaGetScheduleType = None,
-                                                       schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
-                                                       calls_from: SequentialRingCriteriaGetCallsFrom = None,
-                                                       anonymous_callers_enabled: bool = None,
-                                                       unavailable_callers_enabled: bool = None,
-                                                       phone_numbers: list[str] = None,
-                                                       notification_enabled: bool = None, org_id: str = None) -> None:
+    def modify_priority_alert_criteria_for_aworkspace(self, workspace_id: str, id: str, schedule_name: str = None,
+                                                      schedule_type: SequentialRingCriteriaGetScheduleType = None,
+                                                      schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
+                                                      calls_from: SequentialRingCriteriaGetCallsFrom = None,
+                                                      anonymous_callers_enabled: bool = None,
+                                                      unavailable_callers_enabled: bool = None,
+                                                      phone_numbers: list[str] = None,
+                                                      notification_enabled: bool = None, org_id: str = None) -> None:
         """
         Modify Priority Alert Criteria for a Workspace
 
@@ -2458,7 +2457,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/priorityAlert/criteria/{id}')
         super().put(url, params=params, json=body)
 
-    def retrieve_privacy_settings_for_a_workspace(self, workspace_id: str, org_id: str = None) -> PrivacyGet:
+    def retrieve_privacy_settings_for_aworkspace(self, workspace_id: str, org_id: str = None) -> PrivacyGet:
         """
         Retrieve Privacy Settings for a Workspace.
 
@@ -2486,11 +2485,11 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = PrivacyGet.model_validate(data)
         return r
 
-    def modify_privacy_settings_for_a_workspace(self, workspace_id: str, aa_extension_dialing_enabled: bool = None,
-                                                aa_naming_dialing_enabled: bool = None,
-                                                enable_phone_status_directory_privacy: bool = None,
-                                                enable_phone_status_pickup_barge_in_privacy: bool = None,
-                                                monitoring_agents: list[str] = None, org_id: str = None) -> None:
+    def modify_privacy_settings_for_aworkspace(self, workspace_id: str, aa_extension_dialing_enabled: bool = None,
+                                               aa_naming_dialing_enabled: bool = None,
+                                               enable_phone_status_directory_privacy: bool = None,
+                                               enable_phone_status_pickup_barge_in_privacy: bool = None,
+                                               monitoring_agents: list[str] = None, org_id: str = None) -> None:
         """
         Modify Privacy Settings for a Workspace.
 
@@ -2538,7 +2537,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/privacy')
         super().put(url, params=params, json=body)
 
-    def read_push_to_talk_settings_for_a_workspace(self, workspace_id: str, org_id: str = None) -> PushToTalkInfo:
+    def read_push_to_talk_settings_for_aworkspace(self, workspace_id: str, org_id: str = None) -> PushToTalkInfo:
         """
         Read Push-to-Talk Settings for a Workspace
 
@@ -2568,10 +2567,10 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = PushToTalkInfo.model_validate(data)
         return r
 
-    def configure_push_to_talk_settings_for_a_workspace(self, workspace_id: str, allow_auto_answer: bool = None,
-                                                        connection_type: PushToTalkConnectionType = None,
-                                                        access_type: PushToTalkAccessType = None,
-                                                        members: list[str] = None, org_id: str = None) -> None:
+    def configure_push_to_talk_settings_for_aworkspace(self, workspace_id: str, allow_auto_answer: bool = None,
+                                                       connection_type: PushToTalkConnectionType = None,
+                                                       access_type: PushToTalkAccessType = None,
+                                                       members: list[str] = None, org_id: str = None) -> None:
         """
         Configure Push-to-Talk settings for a workspace.
 
@@ -2649,8 +2648,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/secondary/availableNumbers')
         return self.session.follow_pagination(url=url, model=WorkspaceAvailableNumberObject, item_key='phoneNumbers', params=params)
 
-    def retrieve_selective_accept_settings_for_a_workspace(self, workspace_id: str,
-                                                           org_id: str = None) -> SelectiveAcceptCallGet:
+    def retrieve_selective_accept_settings_for_aworkspace(self, workspace_id: str,
+                                                          org_id: str = None) -> SelectiveAcceptCallGet:
         """
         Retrieve Selective Accept Settings for a Workspace.
 
@@ -2679,8 +2678,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = SelectiveAcceptCallGet.model_validate(data)
         return r
 
-    def modify_selective_accept_settings_for_a_workspace(self, workspace_id: str, enabled: bool,
-                                                         org_id: str = None) -> None:
+    def modify_selective_accept_settings_for_aworkspace(self, workspace_id: str, enabled: bool,
+                                                        org_id: str = None) -> None:
         """
         Modify Selective Accept Settings for a Workspace.
 
@@ -2710,13 +2709,13 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/selectiveAccept')
         super().put(url, params=params, json=body)
 
-    def create_selective_accept_criteria_for_a_workspace(self, workspace_id: str, schedule_name: str,
-                                                         schedule_type: SequentialRingCriteriaGetScheduleType,
-                                                         schedule_level: SequentialRingCriteriaGetScheduleLevel,
-                                                         calls_from: SelectiveRejectCallCallsFromType,
-                                                         accept_enabled: bool, anonymous_callers_enabled: bool = None,
-                                                         unavailable_callers_enabled: bool = None,
-                                                         phone_numbers: list[str] = None, org_id: str = None) -> str:
+    def create_selective_accept_criteria_for_aworkspace(self, workspace_id: str, schedule_name: str,
+                                                        schedule_type: SequentialRingCriteriaGetScheduleType,
+                                                        schedule_level: SequentialRingCriteriaGetScheduleLevel,
+                                                        calls_from: SelectiveRejectCallCallsFromType,
+                                                        accept_enabled: bool, anonymous_callers_enabled: bool = None,
+                                                        unavailable_callers_enabled: bool = None,
+                                                        phone_numbers: list[str] = None, org_id: str = None) -> str:
         """
         Create Selective Accept Criteria for a Workspace
 
@@ -2780,7 +2779,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = data['id']
         return r
 
-    def delete_selective_accept_criteria_for_a_workspace(self, workspace_id: str, id: str, org_id: str = None) -> None:
+    def delete_selective_accept_criteria_for_aworkspace(self, workspace_id: str, id: str, org_id: str = None) -> None:
         """
         Delete Selective Accept Criteria for a Workspace
 
@@ -2810,8 +2809,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/selectiveAccept/criteria/{id}')
         super().delete(url, params=params)
 
-    def retrieve_selective_accept_criteria_for_a_workspace(self, workspace_id: str, id: str,
-                                                           org_id: str = None) -> PlaceSelectiveAcceptCallCriteriaGet:
+    def retrieve_selective_accept_criteria_for_aworkspace(self, workspace_id: str, id: str,
+                                                          org_id: str = None) -> PlaceSelectiveAcceptCallCriteriaGet:
         """
         Retrieve Selective Accept Criteria for a Workspace
 
@@ -2844,14 +2843,14 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = PlaceSelectiveAcceptCallCriteriaGet.model_validate(data)
         return r
 
-    def modify_selective_accept_criteria_for_a_workspace(self, workspace_id: str, id: str, schedule_name: str = None,
-                                                         schedule_type: SequentialRingCriteriaGetScheduleType = None,
-                                                         schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
-                                                         calls_from: SelectiveRejectCallCallsFromType = None,
-                                                         anonymous_callers_enabled: bool = None,
-                                                         unavailable_callers_enabled: bool = None,
-                                                         phone_numbers: list[str] = None, accept_enabled: bool = None,
-                                                         org_id: str = None) -> None:
+    def modify_selective_accept_criteria_for_aworkspace(self, workspace_id: str, id: str, schedule_name: str = None,
+                                                        schedule_type: SequentialRingCriteriaGetScheduleType = None,
+                                                        schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
+                                                        calls_from: SelectiveRejectCallCallsFromType = None,
+                                                        anonymous_callers_enabled: bool = None,
+                                                        unavailable_callers_enabled: bool = None,
+                                                        phone_numbers: list[str] = None, accept_enabled: bool = None,
+                                                        org_id: str = None) -> None:
         """
         Modify Selective Accept Criteria for a Workspace
 
@@ -2916,8 +2915,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/selectiveAccept/criteria/{id}')
         super().put(url, params=params, json=body)
 
-    def retrieve_selective_forward_settings_for_a_workspace(self, workspace_id: str,
-                                                            org_id: str = None) -> SelectiveForwardCallGet:
+    def retrieve_selective_forward_settings_for_aworkspace(self, workspace_id: str,
+                                                           org_id: str = None) -> SelectiveForwardCallGet:
         """
         Retrieve Selective Forward Settings for a Workspace
 
@@ -2949,11 +2948,11 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = SelectiveForwardCallGet.model_validate(data)
         return r
 
-    def modify_selective_forward_settings_for_a_workspace(self, workspace_id: str, enabled: bool = None,
-                                                          default_phone_number_to_forward: str = None,
-                                                          ring_reminder_enabled: bool = None,
-                                                          destination_voicemail_enabled: bool = None,
-                                                          org_id: str = None) -> None:
+    def modify_selective_forward_settings_for_aworkspace(self, workspace_id: str, enabled: bool = None,
+                                                         default_phone_number_to_forward: str = None,
+                                                         ring_reminder_enabled: bool = None,
+                                                         destination_voicemail_enabled: bool = None,
+                                                         org_id: str = None) -> None:
         """
         Modify Selective Forward Settings for a Workspace
 
@@ -3000,17 +2999,17 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/selectiveForward')
         super().put(url, params=params, json=body)
 
-    def create_selective_forward_criteria_for_a_workspace(self, workspace_id: str,
-                                                          calls_from: CallsFromTypeForSelectiveForward,
-                                                          forward_to_phone_number: str = None,
-                                                          destination_voicemail_enabled: bool = None,
-                                                          schedule_name: str = None,
-                                                          schedule_type: SequentialRingCriteriaGetScheduleType = None,
-                                                          schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
-                                                          anonymous_callers_enabled: bool = None,
-                                                          unavailable_callers_enabled: bool = None,
-                                                          numbers: list[str] = None, forward_enabled: bool = None,
-                                                          org_id: str = None) -> str:
+    def create_selective_forward_criteria_for_aworkspace(self, workspace_id: str,
+                                                         calls_from: CallsFromTypeForSelectiveForward,
+                                                         forward_to_phone_number: str = None,
+                                                         destination_voicemail_enabled: bool = None,
+                                                         schedule_name: str = None,
+                                                         schedule_type: SequentialRingCriteriaGetScheduleType = None,
+                                                         schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
+                                                         anonymous_callers_enabled: bool = None,
+                                                         unavailable_callers_enabled: bool = None,
+                                                         numbers: list[str] = None, forward_enabled: bool = None,
+                                                         org_id: str = None) -> str:
         """
         Create Selective Forward Criteria for a Workspace
 
@@ -3085,8 +3084,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = data['id']
         return r
 
-    def delete_selective_forward_criteria_for_a_workspace(self, workspace_id: str, id: str,
-                                                          org_id: str = None) -> None:
+    def delete_selective_forward_criteria_for_aworkspace(self, workspace_id: str, id: str, org_id: str = None) -> None:
         """
         Delete Selective Forward Criteria for a Workspace
 
@@ -3117,8 +3115,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/selectiveForward/criteria/{id}')
         super().delete(url, params=params)
 
-    def retrieve_selective_forward_criteria_for_a_workspace(self, workspace_id: str, id: str,
-                                                            org_id: str = None) -> PlaceSelectiveForwardCallCriteriaGet:
+    def retrieve_selective_forward_criteria_for_aworkspace(self, workspace_id: str, id: str,
+                                                           org_id: str = None) -> PlaceSelectiveForwardCallCriteriaGet:
         """
         Retrieve Selective Forward Criteria for a Workspace
 
@@ -3152,17 +3150,17 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = PlaceSelectiveForwardCallCriteriaGet.model_validate(data)
         return r
 
-    def modify_selective_forward_criteria_for_a_workspace(self, workspace_id: str, id: str,
-                                                          calls_from: CallsFromTypeForSelectiveForward,
-                                                          forward_to_phone_number: str = None,
-                                                          destination_voicemail_enabled: bool = None,
-                                                          schedule_name: str = None,
-                                                          schedule_type: SequentialRingCriteriaGetScheduleType = None,
-                                                          schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
-                                                          anonymous_callers_enabled: bool = None,
-                                                          unavailable_callers_enabled: bool = None,
-                                                          numbers: list[str] = None, forward_enabled: bool = None,
-                                                          org_id: str = None) -> None:
+    def modify_selective_forward_criteria_for_aworkspace(self, workspace_id: str, id: str,
+                                                         calls_from: CallsFromTypeForSelectiveForward,
+                                                         forward_to_phone_number: str = None,
+                                                         destination_voicemail_enabled: bool = None,
+                                                         schedule_name: str = None,
+                                                         schedule_type: SequentialRingCriteriaGetScheduleType = None,
+                                                         schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
+                                                         anonymous_callers_enabled: bool = None,
+                                                         unavailable_callers_enabled: bool = None,
+                                                         numbers: list[str] = None, forward_enabled: bool = None,
+                                                         org_id: str = None) -> None:
         """
         Modify Selective Forward Criteria for a Workspace
 
@@ -3237,8 +3235,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/selectiveForward/criteria/{id}')
         super().put(url, params=params, json=body)
 
-    def retrieve_selective_reject_settings_for_a_workspace(self, workspace_id: str,
-                                                           org_id: str = None) -> SelectiveRejectCallGet:
+    def retrieve_selective_reject_settings_for_aworkspace(self, workspace_id: str,
+                                                          org_id: str = None) -> SelectiveRejectCallGet:
         """
         Retrieve Selective Reject Settings for a Workspace.
 
@@ -3268,8 +3266,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = SelectiveRejectCallGet.model_validate(data)
         return r
 
-    def modify_selective_reject_settings_for_a_workspace(self, workspace_id: str, enabled: bool,
-                                                         org_id: str = None) -> None:
+    def modify_selective_reject_settings_for_aworkspace(self, workspace_id: str, enabled: bool,
+                                                        org_id: str = None) -> None:
         """
         Modify Selective Reject Settings for a Workspace.
 
@@ -3300,13 +3298,13 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/selectiveReject')
         super().put(url, params=params, json=body)
 
-    def create_selective_reject_criteria_for_a_workspace(self, workspace_id: str, schedule_name: str,
-                                                         schedule_type: SequentialRingCriteriaGetScheduleType,
-                                                         schedule_level: SequentialRingCriteriaGetScheduleLevel,
-                                                         calls_from: SelectiveRejectCallCallsFromType,
-                                                         reject_enabled: bool, anonymous_callers_enabled: bool = None,
-                                                         unavailable_callers_enabled: bool = None,
-                                                         phone_numbers: list[str] = None, org_id: str = None) -> str:
+    def create_selective_reject_criteria_for_aworkspace(self, workspace_id: str, schedule_name: str,
+                                                        schedule_type: SequentialRingCriteriaGetScheduleType,
+                                                        schedule_level: SequentialRingCriteriaGetScheduleLevel,
+                                                        calls_from: SelectiveRejectCallCallsFromType,
+                                                        reject_enabled: bool, anonymous_callers_enabled: bool = None,
+                                                        unavailable_callers_enabled: bool = None,
+                                                        phone_numbers: list[str] = None, org_id: str = None) -> str:
         """
         Create Selective Reject Criteria for a Workspace
 
@@ -3370,7 +3368,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = data['id']
         return r
 
-    def delete_selective_reject_criteria_for_a_workspace(self, workspace_id: str, id: str, org_id: str = None) -> None:
+    def delete_selective_reject_criteria_for_aworkspace(self, workspace_id: str, id: str, org_id: str = None) -> None:
         """
         Delete Selective Reject Criteria for a Workspace
 
@@ -3401,8 +3399,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/selectiveReject/criteria/{id}')
         super().delete(url, params=params)
 
-    def retrieve_selective_reject_criteria_for_a_workspace(self, workspace_id: str, id: str,
-                                                           org_id: str = None) -> PlaceSelectiveRejectCallCriteriaGet:
+    def retrieve_selective_reject_criteria_for_aworkspace(self, workspace_id: str, id: str,
+                                                          org_id: str = None) -> PlaceSelectiveRejectCallCriteriaGet:
         """
         Retrieve Selective Reject Criteria for a Workspace
 
@@ -3436,14 +3434,14 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = PlaceSelectiveRejectCallCriteriaGet.model_validate(data)
         return r
 
-    def modify_selective_reject_criteria_for_a_workspace(self, workspace_id: str, id: str, schedule_name: str = None,
-                                                         schedule_type: SequentialRingCriteriaGetScheduleType = None,
-                                                         schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
-                                                         calls_from: SelectiveRejectCallCallsFromType = None,
-                                                         anonymous_callers_enabled: bool = None,
-                                                         unavailable_callers_enabled: bool = None,
-                                                         phone_numbers: list[str] = None, reject_enabled: bool = None,
-                                                         org_id: str = None) -> None:
+    def modify_selective_reject_criteria_for_aworkspace(self, workspace_id: str, id: str, schedule_name: str = None,
+                                                        schedule_type: SequentialRingCriteriaGetScheduleType = None,
+                                                        schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
+                                                        calls_from: SelectiveRejectCallCallsFromType = None,
+                                                        anonymous_callers_enabled: bool = None,
+                                                        unavailable_callers_enabled: bool = None,
+                                                        phone_numbers: list[str] = None, reject_enabled: bool = None,
+                                                        org_id: str = None) -> None:
         """
         Modify Selective Reject Criteria for a Workspace
 
@@ -3509,8 +3507,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/selectiveReject/criteria/{id}')
         super().put(url, params=params, json=body)
 
-    def retrieve_sequential_ring_settings_for_a_workspace(self, workspace_id: str,
-                                                          org_id: str = None) -> SequentialRingGet:
+    def retrieve_sequential_ring_settings_for_aworkspace(self, workspace_id: str,
+                                                         org_id: str = None) -> SequentialRingGet:
         """
         Retrieve sequential ring settings for a workspace.
 
@@ -3538,13 +3536,13 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = SequentialRingGet.model_validate(data)
         return r
 
-    def modify_sequential_ring_settings_for_a_workspace(self, workspace_id: str, enabled: bool = None,
-                                                        ring_base_location_first_enabled: bool = None,
-                                                        base_location_number_of_rings: int = None,
-                                                        continue_if_base_location_is_busy_enabled: bool = None,
-                                                        calls_to_voicemail_enabled: bool = None,
-                                                        phone_numbers: list[SequentialRingNumber] = None,
-                                                        org_id: str = None) -> None:
+    def modify_sequential_ring_settings_for_aworkspace(self, workspace_id: str, enabled: bool = None,
+                                                       ring_base_location_first_enabled: bool = None,
+                                                       base_location_number_of_rings: int = None,
+                                                       continue_if_base_location_is_busy_enabled: bool = None,
+                                                       calls_to_voicemail_enabled: bool = None,
+                                                       phone_numbers: list[SequentialRingNumber] = None,
+                                                       org_id: str = None) -> None:
         """
         Modify sequential ring settings for a workspace.
 
@@ -3597,14 +3595,14 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/sequentialRing')
         super().put(url, params=params, json=body)
 
-    def create_sequential_ring_criteria_for_a_workspace(self, workspace_id: str,
-                                                        calls_from: SequentialRingCriteriaGetCallsFrom,
-                                                        ring_enabled: bool, schedule_name: str = None,
-                                                        schedule_type: SequentialRingCriteriaGetScheduleType = None,
-                                                        schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
-                                                        anonymous_callers_enabled: bool = None,
-                                                        unavailable_callers_enabled: bool = None,
-                                                        phone_numbers: list[str] = None, org_id: str = None) -> str:
+    def create_sequential_ring_criteria_for_aworkspace(self, workspace_id: str,
+                                                       calls_from: SequentialRingCriteriaGetCallsFrom,
+                                                       ring_enabled: bool, schedule_name: str = None,
+                                                       schedule_type: SequentialRingCriteriaGetScheduleType = None,
+                                                       schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
+                                                       anonymous_callers_enabled: bool = None,
+                                                       unavailable_callers_enabled: bool = None,
+                                                       phone_numbers: list[str] = None, org_id: str = None) -> str:
         """
         Create sequential ring criteria for a workspace.
 
@@ -3670,7 +3668,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = data['id']
         return r
 
-    def delete_sequential_ring_criteria_for_a_workspace(self, workspace_id: str, id: str, org_id: str = None) -> None:
+    def delete_sequential_ring_criteria_for_aworkspace(self, workspace_id: str, id: str, org_id: str = None) -> None:
         """
         Delete sequential ring criteria for a workspace.
 
@@ -3700,8 +3698,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/sequentialRing/criteria/{id}')
         super().delete(url, params=params)
 
-    def retrieve_sequential_ring_criteria_for_a_workspace(self, workspace_id: str, id: str,
-                                                          org_id: str = None) -> SequentialRingCriteriaGet:
+    def retrieve_sequential_ring_criteria_for_aworkspace(self, workspace_id: str, id: str,
+                                                         org_id: str = None) -> SequentialRingCriteriaGet:
         """
         Retrieve sequential ring criteria for a workspace.
 
@@ -3733,14 +3731,14 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = SequentialRingCriteriaGet.model_validate(data)
         return r
 
-    def modify_sequential_ring_criteria_for_a_workspace(self, workspace_id: str, id: str, schedule_name: str = None,
-                                                        schedule_type: SequentialRingCriteriaGetScheduleType = None,
-                                                        schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
-                                                        calls_from: SequentialRingCriteriaGetCallsFrom = None,
-                                                        anonymous_callers_enabled: bool = None,
-                                                        unavailable_callers_enabled: bool = None,
-                                                        phone_numbers: list[str] = None, ring_enabled: bool = None,
-                                                        org_id: str = None) -> None:
+    def modify_sequential_ring_criteria_for_aworkspace(self, workspace_id: str, id: str, schedule_name: str = None,
+                                                       schedule_type: SequentialRingCriteriaGetScheduleType = None,
+                                                       schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
+                                                       calls_from: SequentialRingCriteriaGetCallsFrom = None,
+                                                       anonymous_callers_enabled: bool = None,
+                                                       unavailable_callers_enabled: bool = None,
+                                                       phone_numbers: list[str] = None, ring_enabled: bool = None,
+                                                       org_id: str = None) -> None:
         """
         Modify sequential ring criteria for a workspace.
 
@@ -3808,8 +3806,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/sequentialRing/criteria/{id}')
         super().put(url, params=params, json=body)
 
-    def retrieve_simultaneous_ring_settings_for_a_workspace(self, workspace_id: str,
-                                                            org_id: str = None) -> SimultaneousRingGet:
+    def retrieve_simultaneous_ring_settings_for_aworkspace(self, workspace_id: str,
+                                                           org_id: str = None) -> SimultaneousRingGet:
         """
         Retrieve Simultaneous Ring Settings for a Workspace.
 
@@ -3839,11 +3837,11 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = SimultaneousRingGet.model_validate(data)
         return r
 
-    def modify_simultaneous_ring_settings_for_a_workspace(self, workspace_id: str, criterias_enabled: bool,
-                                                          enabled: bool = None,
-                                                          do_not_ring_if_on_call_enabled: bool = None,
-                                                          phone_numbers: list[SimultaneousRingNumberGet] = None,
-                                                          org_id: str = None) -> None:
+    def modify_simultaneous_ring_settings_for_aworkspace(self, workspace_id: str, criterias_enabled: bool,
+                                                         enabled: bool = None,
+                                                         do_not_ring_if_on_call_enabled: bool = None,
+                                                         phone_numbers: list[SimultaneousRingNumberGet] = None,
+                                                         org_id: str = None) -> None:
         """
         Modify Simultaneous Ring Settings for a Workspace.
 
@@ -3888,13 +3886,13 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/simultaneousRing')
         super().put(url, params=params, json=body)
 
-    def create_simultaneous_ring_criteria_for_a_workspace(self, workspace_id: str, schedule_name: str,
-                                                          schedule_type: SequentialRingCriteriaGetScheduleType,
-                                                          schedule_level: SequentialRingCriteriaGetScheduleLevel,
-                                                          calls_from: SequentialRingCriteriaGetCallsFrom,
-                                                          ring_enabled: bool, anonymous_callers_enabled: bool = None,
-                                                          unavailable_callers_enabled: bool = None,
-                                                          phone_numbers: list[str] = None, org_id: str = None) -> str:
+    def create_simultaneous_ring_criteria_for_aworkspace(self, workspace_id: str, schedule_name: str,
+                                                         schedule_type: SequentialRingCriteriaGetScheduleType,
+                                                         schedule_level: SequentialRingCriteriaGetScheduleLevel,
+                                                         calls_from: SequentialRingCriteriaGetCallsFrom,
+                                                         ring_enabled: bool, anonymous_callers_enabled: bool = None,
+                                                         unavailable_callers_enabled: bool = None,
+                                                         phone_numbers: list[str] = None, org_id: str = None) -> str:
         """
         Create Simultaneous Ring Criteria for a Workspace
 
@@ -3959,8 +3957,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = data['id']
         return r
 
-    def delete_simultaneous_ring_criteria_for_a_workspace(self, workspace_id: str, id: str,
-                                                          org_id: str = None) -> None:
+    def delete_simultaneous_ring_criteria_for_aworkspace(self, workspace_id: str, id: str, org_id: str = None) -> None:
         """
         Delete Simultaneous Ring Criteria for a Workspace
 
@@ -3992,8 +3989,8 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/simultaneousRing/criteria/{id}')
         super().delete(url, params=params)
 
-    def retrieve_simultaneous_ring_criteria_for_a_workspace(self, workspace_id: str, id: str,
-                                                            org_id: str = None) -> SequentialRingCriteriaGet:
+    def retrieve_simultaneous_ring_criteria_for_aworkspace(self, workspace_id: str, id: str,
+                                                           org_id: str = None) -> SequentialRingCriteriaGet:
         """
         Retrieve Simultaneous Ring Criteria for a Workspace
 
@@ -4028,14 +4025,14 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = SequentialRingCriteriaGet.model_validate(data)
         return r
 
-    def modify_simultaneous_ring_criteria_for_a_workspace(self, workspace_id: str, id: str, schedule_name: str = None,
-                                                          schedule_type: SequentialRingCriteriaGetScheduleType = None,
-                                                          schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
-                                                          calls_from: SequentialRingCriteriaGetCallsFrom = None,
-                                                          anonymous_callers_enabled: bool = None,
-                                                          unavailable_callers_enabled: bool = None,
-                                                          phone_numbers: list[str] = None, ring_enabled: bool = None,
-                                                          org_id: str = None) -> None:
+    def modify_simultaneous_ring_criteria_for_aworkspace(self, workspace_id: str, id: str, schedule_name: str = None,
+                                                         schedule_type: SequentialRingCriteriaGetScheduleType = None,
+                                                         schedule_level: SequentialRingCriteriaGetScheduleLevel = None,
+                                                         calls_from: SequentialRingCriteriaGetCallsFrom = None,
+                                                         anonymous_callers_enabled: bool = None,
+                                                         unavailable_callers_enabled: bool = None,
+                                                         phone_numbers: list[str] = None, ring_enabled: bool = None,
+                                                         org_id: str = None) -> None:
         """
         Modify Simultaneous Ring Criteria for a Workspace
 
@@ -4102,7 +4099,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/simultaneousRing/criteria/{id}')
         super().put(url, params=params, json=body)
 
-    def read_voicemail_settings_for_a_workspace(self, workspace_id: str, org_id: str = None) -> VoicemailInfo:
+    def read_voicemail_settings_for_aworkspace(self, workspace_id: str, org_id: str = None) -> VoicemailInfo:
         """
         Read Voicemail Settings for a Workspace
 
@@ -4135,17 +4132,16 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         r = VoicemailInfo.model_validate(data)
         return r
 
-    def configure_voicemail_settings_for_a_workspace(self, workspace_id: str,
-                                                     notifications: VoicemailInfoNotifications,
-                                                     transfer_to_number: VoicemailInfoTransferToNumber,
-                                                     enabled: bool = None,
-                                                     send_all_calls: AnonymousCallRejectionGet = None,
-                                                     send_busy_calls: VoicemailPutSendBusyCalls = None,
-                                                     send_unanswered_calls: VoicemailPutSendUnansweredCalls = None,
-                                                     email_copy_of_message: VoicemailInfoEmailCopyOfMessage = None,
-                                                     message_storage: VoicemailInfoMessageStorage = None,
-                                                     fax_message: VoicemailInfoFaxMessage = None,
-                                                     org_id: str = None) -> None:
+    def configure_voicemail_settings_for_aworkspace(self, workspace_id: str, notifications: VoicemailInfoNotifications,
+                                                    transfer_to_number: VoicemailInfoTransferToNumber,
+                                                    enabled: bool = None,
+                                                    send_all_calls: AnonymousCallRejectionGet = None,
+                                                    send_busy_calls: VoicemailPutSendBusyCalls = None,
+                                                    send_unanswered_calls: VoicemailPutSendUnansweredCalls = None,
+                                                    email_copy_of_message: VoicemailInfoEmailCopyOfMessage = None,
+                                                    message_storage: VoicemailInfoMessageStorage = None,
+                                                    fax_message: VoicemailInfoFaxMessage = None,
+                                                    org_id: str = None) -> None:
         """
         Configure Voicemail Settings for a Workspace
 
@@ -4212,7 +4208,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/voicemail')
         super().put(url, params=params, json=body)
 
-    def configure_busy_voicemail_greeting_for_a_place(self, workspace_id: str, org_id: str = None) -> None:
+    def configure_busy_voicemail_greeting_for_aplace(self, workspace_id: str, org_id: str = None) -> None:
         """
         Configure Busy Voicemail Greeting for a Place
 
@@ -4241,7 +4237,7 @@ class WorkspaceCallSettings22Api(ApiChild, base='telephony/config/workspaces'):
         url = self.ep(f'{workspace_id}/voicemail/actions/uploadBusyGreeting/invoke')
         super().post(url, params=params)
 
-    def configure_no_answer_voicemail_greeting_for_a_place(self, workspace_id: str, org_id: str = None) -> None:
+    def configure_no_answer_voicemail_greeting_for_aplace(self, workspace_id: str, org_id: str = None) -> None:
         """
         Configure No Answer Voicemail Greeting for a Place
 

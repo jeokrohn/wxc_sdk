@@ -691,8 +691,8 @@ class NumbersApi(ApiChild, base='telephony/config'):
         url = self.ep(f'jobs/numbers/manageNumbers/{job_id}/errors')
         return self.session.follow_pagination(url=url, model=ItemObject, item_key='items', params=params)
 
-    def remove_phone_numbers_from_a_location(self, location_id: str, phone_numbers: list[str],
-                                             org_id: str = None) -> None:
+    def remove_phone_numbers_from_alocation(self, location_id: str, phone_numbers: list[str],
+                                            org_id: str = None) -> None:
         """
         Remove Phone Numbers from a Location
 
@@ -729,11 +729,11 @@ class NumbersApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/numbers')
         super().delete(url, params=params, json=body)
 
-    def add_phone_numbers_to_a_location(self, location_id: str, phone_numbers: list[str],
-                                        number_type: NumberTypeOptions = None,
-                                        number_usage_type: NumberUsageTypeOptions = None,
-                                        state: NumberStateOptions = None, subscription_id: str = None,
-                                        carrier_id: str = None, org_id: str = None) -> None:
+    def add_phone_numbers_to_alocation(self, location_id: str, phone_numbers: list[str],
+                                       number_type: NumberTypeOptions = None,
+                                       number_usage_type: NumberUsageTypeOptions = None,
+                                       state: NumberStateOptions = None, subscription_id: str = None,
+                                       carrier_id: str = None, org_id: str = None) -> None:
         """
         Add Phone Numbers to a Location
 
@@ -796,8 +796,8 @@ class NumbersApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/numbers')
         super().post(url, params=params, json=body)
 
-    def manage_number_state_in_a_location(self, location_id: str, phone_numbers: list[str],
-                                          action: NumbersRequestAction = None, org_id: str = None) -> None:
+    def manage_number_state_in_alocation(self, location_id: str, phone_numbers: list[str],
+                                         action: NumbersRequestAction = None, org_id: str = None) -> None:
         """
         Manage Number State in a Location
 

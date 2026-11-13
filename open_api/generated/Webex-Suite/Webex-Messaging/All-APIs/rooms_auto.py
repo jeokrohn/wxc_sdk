@@ -159,8 +159,8 @@ class RoomsApi(ApiChild, base='rooms'):
         url = self.ep()
         return self.session.follow_pagination(url=url, model=Room, item_key='items', params=params)
 
-    def create_a_room(self, title: str, team_id: str = None, classification_id: str = None, is_locked: bool = None,
-                      is_public: bool = None, description: str = None, is_announcement_only: bool = None) -> Room:
+    def create_aroom(self, title: str, team_id: str = None, classification_id: str = None, is_locked: bool = None,
+                     is_public: bool = None, description: str = None, is_announcement_only: bool = None) -> Room:
         """
         Create a Room
 
@@ -212,7 +212,7 @@ class RoomsApi(ApiChild, base='rooms'):
         r = Room.model_validate(data)
         return r
 
-    def delete_a_room(self, room_id: str) -> None:
+    def delete_aroom(self, room_id: str) -> None:
         """
         Delete a Room
 
@@ -255,9 +255,9 @@ class RoomsApi(ApiChild, base='rooms'):
         r = Room.model_validate(data)
         return r
 
-    def update_a_room(self, room_id: str, title: str, classification_id: str = None, team_id: str = None,
-                      is_locked: bool = None, is_public: bool = None, description: str = None,
-                      is_announcement_only: bool = None, is_read_only: bool = None) -> Room:
+    def update_aroom(self, room_id: str, title: str, classification_id: str = None, team_id: str = None,
+                     is_locked: bool = None, is_public: bool = None, description: str = None,
+                     is_announcement_only: bool = None, is_read_only: bool = None) -> Room:
         """
         Update a Room
 

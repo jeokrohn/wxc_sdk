@@ -104,8 +104,8 @@ class MembershipsApi(ApiChild, base='memberships'):
         url = self.ep()
         return self.session.follow_pagination(url=url, model=Membership, item_key='items', params=params)
 
-    def create_a_membership(self, room_id: str, person_id: str = None, person_email: str = None,
-                            is_moderator: bool = None) -> Membership:
+    def create_amembership(self, room_id: str, person_id: str = None, person_email: str = None,
+                           is_moderator: bool = None) -> Membership:
         """
         Create a Membership
 
@@ -135,7 +135,7 @@ class MembershipsApi(ApiChild, base='memberships'):
         r = Membership.model_validate(data)
         return r
 
-    def delete_a_membership(self, membership_id: str) -> None:
+    def delete_amembership(self, membership_id: str) -> None:
         """
         Delete a Membership
 
@@ -171,7 +171,7 @@ class MembershipsApi(ApiChild, base='memberships'):
         r = Membership.model_validate(data)
         return r
 
-    def update_a_membership(self, membership_id: str, is_moderator: bool, is_room_hidden: bool) -> Membership:
+    def update_amembership(self, membership_id: str, is_moderator: bool, is_room_hidden: bool) -> Membership:
         """
         Update a Membership
 

@@ -101,7 +101,7 @@ class TeamMembershipsApi(ApiChild, base='team/memberships'):
         r = TeamMembership.model_validate(data)
         return r
 
-    def delete_a_team_membership(self, membership_id: str) -> None:
+    def delete_ateam_membership(self, membership_id: str) -> None:
         """
         Delete a Team Membership
 
@@ -137,7 +137,7 @@ class TeamMembershipsApi(ApiChild, base='team/memberships'):
         r = TeamMembership.model_validate(data)
         return r
 
-    def update_a_team_membership(self, membership_id: str, is_moderator: bool) -> TeamMembership:
+    def update_ateam_membership(self, membership_id: str, is_moderator: bool) -> TeamMembership:
         """
         Update a Team Membership
 

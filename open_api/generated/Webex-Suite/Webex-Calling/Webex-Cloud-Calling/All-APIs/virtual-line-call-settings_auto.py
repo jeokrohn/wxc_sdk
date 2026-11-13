@@ -1302,10 +1302,10 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep()
         return self.session.follow_pagination(url=url, model=ListVirtualLineObject, item_key='virtualLines', params=params)
 
-    def create_a_virtual_line(self, first_name: str, last_name: str, location_id: str, display_name: str = None,
-                              phone_number: str = None, extension: str = None, caller_id_last_name: str = None,
-                              caller_id_first_name: str = None, caller_id_number: str = None,
-                              org_id: str = None) -> str:
+    def create_avirtual_line(self, first_name: str, last_name: str, location_id: str, display_name: str = None,
+                             phone_number: str = None, extension: str = None, caller_id_last_name: str = None,
+                             caller_id_first_name: str = None, caller_id_number: str = None,
+                             org_id: str = None) -> str:
         """
         Create a Virtual Line
 
@@ -1403,7 +1403,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep('availableNumbers')
         return self.session.follow_pagination(url=url, model=VirtualLineFaxMessageAvailableNumberObject, item_key='phoneNumbers', params=params)
 
-    def delete_a_virtual_line(self, virtual_line_id: str, org_id: str = None) -> None:
+    def delete_avirtual_line(self, virtual_line_id: str, org_id: str = None) -> None:
         """
         Delete a Virtual Line
 
@@ -1427,7 +1427,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}')
         super().delete(url, params=params)
 
-    def get_details_for_a_virtual_line(self, virtual_line_id: str, org_id: str = None) -> GetVirtualLineObject:
+    def get_details_for_avirtual_line(self, virtual_line_id: str, org_id: str = None) -> GetVirtualLineObject:
         """
         Get Details for a Virtual Line
 
@@ -1453,11 +1453,11 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = GetVirtualLineObject.model_validate(data)
         return r
 
-    def update_a_virtual_line(self, virtual_line_id: str, first_name: str = None, last_name: str = None,
-                              display_name: str = None, phone_number: str = None, extension: str = None,
-                              announcement_language: str = None, caller_id_last_name: str = None,
-                              caller_id_first_name: str = None, caller_id_number: str = None, time_zone: str = None,
-                              org_id: str = None) -> None:
+    def update_avirtual_line(self, virtual_line_id: str, first_name: str = None, last_name: str = None,
+                             display_name: str = None, phone_number: str = None, extension: str = None,
+                             announcement_language: str = None, caller_id_last_name: str = None,
+                             caller_id_first_name: str = None, caller_id_number: str = None, time_zone: str = None,
+                             org_id: str = None) -> None:
         """
         Update a Virtual Line
 
@@ -1527,8 +1527,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}')
         super().put(url, params=params, json=body)
 
-    def retrieve_agent_s_list_of_available_caller_ids(self, virtual_line_id: str,
-                                                      org_id: str = None) -> builtins.list[AvailableCallerIdObject]:
+    def retrieve_agent_slist_of_available_caller_ids(self, virtual_line_id: str,
+                                                     org_id: str = None) -> builtins.list[AvailableCallerIdObject]:
         """
         Retrieve Agent's List of Available Caller IDs
 
@@ -1556,8 +1556,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = TypeAdapter(list[AvailableCallerIdObject]).validate_python(data['availableCallerIds'])
         return r
 
-    def retrieve_agent_s_caller_id_information(self, virtual_line_id: str,
-                                               org_id: str = None) -> AvailableCallerIdObject:
+    def retrieve_agent_scaller_idinformation(self, virtual_line_id: str,
+                                             org_id: str = None) -> AvailableCallerIdObject:
         """
         Retrieve Agent's Caller ID Information
 
@@ -1585,8 +1585,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = AvailableCallerIdObject.model_validate(data['selectedCallerId'])
         return r
 
-    def modify_agent_s_caller_id_information(self, virtual_line_id: str, selected_caller_id: str,
-                                             org_id: str = None) -> None:
+    def modify_agent_scaller_idinformation(self, virtual_line_id: str, selected_caller_id: str,
+                                           org_id: str = None) -> None:
         """
         Modify Agent's Caller ID Information.
 
@@ -1717,7 +1717,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = TypeAdapter(list[VirtualLineEndpointObject]).validate_python(data['endpoints'])
         return r
 
-    def read_barge_in_settings_for_a_virtual_line(self, virtual_line_id: str, org_id: str = None) -> BargeInInfo:
+    def read_barge_in_settings_for_avirtual_line(self, virtual_line_id: str, org_id: str = None) -> BargeInInfo:
         """
         Read Barge in Settings for a Virtual Line
 
@@ -1745,8 +1745,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = BargeInInfo.model_validate(data)
         return r
 
-    def configure_barge_in_settings_for_a_virtual_line(self, virtual_line_id: str, enabled: bool = None,
-                                                       tone_enabled: bool = None, org_id: str = None) -> None:
+    def configure_barge_in_settings_for_avirtual_line(self, virtual_line_id: str, enabled: bool = None,
+                                                      tone_enabled: bool = None, org_id: str = None) -> None:
         """
         Configure Barge in Settings for a Virtual Line
 
@@ -1782,7 +1782,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/bargeIn')
         super().put(url, params=params, json=body)
 
-    def read_call_bridge_settings_for_a_virtual_line(self, virtual_line_id: str, org_id: str = None) -> bool:
+    def read_call_bridge_settings_for_avirtual_line(self, virtual_line_id: str, org_id: str = None) -> bool:
         """
         Read Call Bridge Settings for a Virtual Line
 
@@ -1810,9 +1810,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = data['warningToneEnabled']
         return r
 
-    def configure_call_bridge_settings_for_a_virtual_line(self, virtual_line_id: str,
-                                                          warning_tone_enabled: bool = None,
-                                                          org_id: str = None) -> None:
+    def configure_call_bridge_settings_for_avirtual_line(self, virtual_line_id: str, warning_tone_enabled: bool = None,
+                                                         org_id: str = None) -> None:
         """
         Configure Call Bridge Settings for a Virtual Line
 
@@ -1844,8 +1843,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/callBridge')
         super().put(url, params=params, json=body)
 
-    def read_call_forwarding_settings_for_a_virtual_line(self, virtual_line_id: str,
-                                                         org_id: str = None) -> CallForwardingInfo:
+    def read_call_forwarding_settings_for_avirtual_line(self, virtual_line_id: str,
+                                                        org_id: str = None) -> CallForwardingInfo:
         """
         Read Call Forwarding Settings for a Virtual Line
 
@@ -1883,10 +1882,10 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = CallForwardingInfo.model_validate(data)
         return r
 
-    def configure_call_forwarding_settings_for_a_virtual_line(self, virtual_line_id: str,
-                                                              call_forwarding: CallForwardingPutCallForwarding = None,
-                                                              business_continuity: CallForwardingInfoCallForwardingBusy = None,
-                                                              org_id: str = None) -> None:
+    def configure_call_forwarding_settings_for_avirtual_line(self, virtual_line_id: str,
+                                                             call_forwarding: CallForwardingPutCallForwarding = None,
+                                                             business_continuity: CallForwardingInfoCallForwardingBusy = None,
+                                                             org_id: str = None) -> None:
         """
         Configure Call Forwarding Settings for a Virtual Line
 
@@ -2020,8 +2019,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/callIntercept/availableNumbers')
         return self.session.follow_pagination(url=url, model=VirtualLineCallForwardAvailableNumberObject, item_key='phoneNumbers', params=params)
 
-    def read_call_recording_settings_for_a_virtual_line(self, virtual_line_id: str,
-                                                        org_id: str = None) -> CallRecordingInfo:
+    def read_call_recording_settings_for_avirtual_line(self, virtual_line_id: str,
+                                                       org_id: str = None) -> CallRecordingInfo:
         """
         Read Call Recording Settings for a Virtual Line
 
@@ -2049,14 +2048,14 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = CallRecordingInfo.model_validate(data)
         return r
 
-    def configure_call_recording_settings_for_a_virtual_line(self, virtual_line_id: str, enabled: bool = None,
-                                                             record: CallRecordingInfoRecord = None,
-                                                             record_voicemail_enabled: bool = None,
-                                                             notification: CallRecordingPutNotification = None,
-                                                             repeat: CallRecordingInfoRepeat = None,
-                                                             start_stop_announcement: CallRecordingInfoStartStopAnnouncement = None,
-                                                             selective_call_recording_settings: CallRecordingInfoSelectiveCallRecordingSettings = None,
-                                                             org_id: str = None) -> None:
+    def configure_call_recording_settings_for_avirtual_line(self, virtual_line_id: str, enabled: bool = None,
+                                                            record: CallRecordingInfoRecord = None,
+                                                            record_voicemail_enabled: bool = None,
+                                                            notification: CallRecordingPutNotification = None,
+                                                            repeat: CallRecordingInfoRepeat = None,
+                                                            start_stop_announcement: CallRecordingInfoStartStopAnnouncement = None,
+                                                            selective_call_recording_settings: CallRecordingInfoSelectiveCallRecordingSettings = None,
+                                                            org_id: str = None) -> None:
         """
         Configure Call Recording Settings for a Virtual Line
 
@@ -2112,7 +2111,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/callRecording')
         super().put(url, params=params, json=body)
 
-    def read_call_waiting_settings_for_a_virtual_line(self, virtual_line_id: str, org_id: str = None) -> bool:
+    def read_call_waiting_settings_for_avirtual_line(self, virtual_line_id: str, org_id: str = None) -> bool:
         """
         Read Call Waiting Settings for a Virtual Line
 
@@ -2141,8 +2140,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = data['enabled']
         return r
 
-    def configure_call_waiting_settings_for_a_virtual_line(self, virtual_line_id: str, enabled: bool,
-                                                           org_id: str = None) -> None:
+    def configure_call_waiting_settings_for_avirtual_line(self, virtual_line_id: str, enabled: bool,
+                                                          org_id: str = None) -> None:
         """
         Configure Call Waiting Settings for a Virtual Line
 
@@ -2173,7 +2172,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/callWaiting')
         super().put(url, params=params, json=body)
 
-    def read_caller_id_settings_for_a_virtual_line(self, virtual_line_id: str, org_id: str = None) -> CallerIdInfo:
+    def read_caller_idsettings_for_avirtual_line(self, virtual_line_id: str, org_id: str = None) -> CallerIdInfo:
         """
         Read Caller ID Settings for a Virtual Line
 
@@ -2200,18 +2199,18 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = CallerIdInfo.model_validate(data)
         return r
 
-    def configure_caller_id_settings_for_a_virtual_line(self, virtual_line_id: str, selected: CallerIdInfoSelected,
-                                                        custom_number: str = None, first_name: str = None,
-                                                        last_name: str = None,
-                                                        block_in_forward_calls_enabled: bool = None,
-                                                        external_caller_id_name_policy: ListVirtualLineObjectExternalCallerIdNamePolicy = None,
-                                                        custom_external_caller_id_name: str = None,
-                                                        additional_external_caller_id_direct_line_enabled: bool = None,
-                                                        additional_external_caller_id_location_number_enabled: bool = None,
-                                                        additional_external_caller_id_custom_number: str = None,
-                                                        direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
-                                                        dial_by_first_name: str = None, dial_by_last_name: str = None,
-                                                        org_id: str = None) -> None:
+    def configure_caller_idsettings_for_avirtual_line(self, virtual_line_id: str, selected: CallerIdInfoSelected,
+                                                      custom_number: str = None, first_name: str = None,
+                                                      last_name: str = None,
+                                                      block_in_forward_calls_enabled: bool = None,
+                                                      external_caller_id_name_policy: ListVirtualLineObjectExternalCallerIdNamePolicy = None,
+                                                      custom_external_caller_id_name: str = None,
+                                                      additional_external_caller_id_direct_line_enabled: bool = None,
+                                                      additional_external_caller_id_location_number_enabled: bool = None,
+                                                      additional_external_caller_id_custom_number: str = None,
+                                                      direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
+                                                      dial_by_first_name: str = None, dial_by_last_name: str = None,
+                                                      org_id: str = None) -> None:
         """
         Configure Caller ID Settings for a Virtual Line
 
@@ -2309,8 +2308,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/callerId')
         super().put(url, params=params, json=body)
 
-    def get_list_of_dect_networks_handsets_for_a_virtual_line(self, virtual_line_id: str,
-                                                              org_id: str = None) -> builtins.list[DectNetwork]:
+    def get_list_of_dectnetworks_handsets_for_avirtual_line(self, virtual_line_id: str,
+                                                            org_id: str = None) -> builtins.list[DectNetwork]:
         """
         Get List of DECT Networks Handsets for a Virtual Line
 
@@ -2338,8 +2337,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = TypeAdapter(list[DectNetwork]).validate_python(data['dectNetworks'])
         return r
 
-    def get_list_of_devices_assigned_for_a_virtual_line(self, virtual_line_id: str,
-                                                        org_id: str = None) -> GetVirtualLineDevicesObject:
+    def get_list_of_devices_assigned_for_avirtual_line(self, virtual_line_id: str,
+                                                       org_id: str = None) -> GetVirtualLineDevicesObject:
         """
         Get List of Devices Assigned for a Virtual Line
 
@@ -2365,8 +2364,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = GetVirtualLineDevicesObject.model_validate(data)
         return r
 
-    def update_directory_search_for_a_virtual_line(self, virtual_line_id: str, enabled: bool,
-                                                   org_id: str = None) -> None:
+    def update_directory_search_for_avirtual_line(self, virtual_line_id: str, enabled: bool,
+                                                  org_id: str = None) -> None:
         """
         Update Directory Search for a Virtual Line
 
@@ -2451,9 +2450,9 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/doNotDisturb')
         super().put(url, params=params, json=body)
 
-    def get_virtual_line_ecbn_available_phone_numbers(self, virtual_line_id: str, phone_number: list[str] = None,
-                                                      owner_name: str = None, org_id: str = None,
-                                                      **params: Any) -> Generator[VirtualLineECBNAvailableNumberObject, None, None]:
+    def get_virtual_line_ecbnavailable_phone_numbers(self, virtual_line_id: str, phone_number: list[str] = None,
+                                                     owner_name: str = None, org_id: str = None,
+                                                     **params: Any) -> Generator[VirtualLineECBNAvailableNumberObject, None, None]:
         """
         Get Virtual Line ECBN Available Phone Numbers
 
@@ -2520,8 +2519,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/faxMessage/availableNumbers')
         return self.session.follow_pagination(url=url, model=VirtualLineFaxMessageAvailableNumberObject, item_key='phoneNumbers', params=params)
 
-    def read_incoming_permission_settings_for_a_virtual_line(self, virtual_line_id: str,
-                                                             org_id: str = None) -> IncomingPermissionSetting:
+    def read_incoming_permission_settings_for_avirtual_line(self, virtual_line_id: str,
+                                                            org_id: str = None) -> IncomingPermissionSetting:
         """
         Read Incoming Permission Settings for a Virtual Line
 
@@ -2549,11 +2548,11 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = IncomingPermissionSetting.model_validate(data)
         return r
 
-    def configure_incoming_permission_settings_for_a_virtual_line(self, virtual_line_id: str, use_custom_enabled: bool,
-                                                                  external_transfer: IncomingPermissionSettingExternalTransfer,
-                                                                  internal_calls_enabled: bool,
-                                                                  collect_calls_enabled: bool,
-                                                                  org_id: str = None) -> None:
+    def configure_incoming_permission_settings_for_avirtual_line(self, virtual_line_id: str, use_custom_enabled: bool,
+                                                                 external_transfer: IncomingPermissionSettingExternalTransfer,
+                                                                 internal_calls_enabled: bool,
+                                                                 collect_calls_enabled: bool,
+                                                                 org_id: str = None) -> None:
         """
         Configure Incoming Permission Settings for a Virtual Line
 
@@ -2593,8 +2592,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/incomingPermission')
         super().put(url, params=params, json=body)
 
-    def read_call_intercept_settings_for_a_virtual_line(self, virtual_line_id: str,
-                                                        org_id: str = None) -> CallInterceptInfo:
+    def read_call_intercept_settings_for_avirtual_line(self, virtual_line_id: str,
+                                                       org_id: str = None) -> CallInterceptInfo:
         """
         Read Call Intercept Settings for a Virtual Line
 
@@ -2624,10 +2623,10 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = CallInterceptInfo.model_validate(data)
         return r
 
-    def configure_call_intercept_settings_for_a_virtual_line(self, virtual_line_id: str, enabled: bool = None,
-                                                             incoming: CallInterceptPutIncoming = None,
-                                                             outgoing: CallInterceptInfoOutgoing = None,
-                                                             org_id: str = None) -> None:
+    def configure_call_intercept_settings_for_avirtual_line(self, virtual_line_id: str, enabled: bool = None,
+                                                            incoming: CallInterceptPutIncoming = None,
+                                                            outgoing: CallInterceptInfoOutgoing = None,
+                                                            org_id: str = None) -> None:
         """
         Configure Call Intercept Settings for a Virtual Line
 
@@ -2668,7 +2667,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/intercept')
         super().put(url, params=params, json=body)
 
-    def configure_call_intercept_greeting_for_a_virtual_line(self, virtual_line_id: str, org_id: str = None) -> None:
+    def configure_call_intercept_greeting_for_avirtual_line(self, virtual_line_id: str, org_id: str = None) -> None:
         """
         Configure Call Intercept Greeting for a Virtual Line
 
@@ -2698,8 +2697,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/intercept/actions/announcementUpload/invoke')
         super().post(url, params=params)
 
-    def retrieve_music_on_hold_settings_for_a_virtual_line(self, virtual_line_id: str,
-                                                           org_id: str = None) -> GetMusicOnHoldObject:
+    def retrieve_music_on_hold_settings_for_avirtual_line(self, virtual_line_id: str,
+                                                          org_id: str = None) -> GetMusicOnHoldObject:
         """
         Retrieve Music on Hold Settings for a Virtual Line
 
@@ -2726,10 +2725,10 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = GetMusicOnHoldObject.model_validate(data)
         return r
 
-    def configure_music_on_hold_settings_for_a_virtual_line(self, virtual_line_id: str, moh_enabled: bool = None,
-                                                            greeting: CallInterceptInfoIncomingAnnouncementsGreeting = None,
-                                                            audio_announcement_file: AudioAnnouncementFileGetObject = None,
-                                                            org_id: str = None) -> None:
+    def configure_music_on_hold_settings_for_avirtual_line(self, virtual_line_id: str, moh_enabled: bool = None,
+                                                           greeting: CallInterceptInfoIncomingAnnouncementsGreeting = None,
+                                                           audio_announcement_file: AudioAnnouncementFileGetObject = None,
+                                                           org_id: str = None) -> None:
         """
         Configure Music on Hold Settings for a Virtual Line
 
@@ -2770,8 +2769,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/musicOnHold')
         super().put(url, params=params, json=body)
 
-    def get_phone_number_assigned_for_a_virtual_line(self, virtual_line_id: str,
-                                                     org_id: str = None) -> GetVirtualLineNumberObjectPhoneNumber:
+    def get_phone_number_assigned_for_avirtual_line(self, virtual_line_id: str,
+                                                    org_id: str = None) -> GetVirtualLineNumberObjectPhoneNumber:
         """
         Get Phone Number Assigned for a Virtual Line
 
@@ -2866,8 +2865,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/outboundBillingPlan')
         super().put(url, params=params, json=body)
 
-    def retrieve_a_virtual_line_s_outgoing_calling_permissions_settings(self, virtual_line_id: str,
-                                                                        org_id: str = None) -> OutgoingCallingPermissionsSettingGet:
+    def retrieve_avirtual_line_soutgoing_calling_permissions_settings(self, virtual_line_id: str,
+                                                                      org_id: str = None) -> OutgoingCallingPermissionsSettingGet:
         """
         Retrieve a virtual line's Outgoing Calling Permissions settings.
 
@@ -2894,11 +2893,11 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = OutgoingCallingPermissionsSettingGet.model_validate(data)
         return r
 
-    def modify_a_virtual_line_s_outgoing_calling_permissions_settings(self, virtual_line_id: str,
-                                                                      calling_permissions: list[OutgoingCallingPermissionsSettingPutCallingPermissionsItem],
-                                                                      use_custom_enabled: bool = None,
-                                                                      use_custom_permissions: bool = None,
-                                                                      org_id: str = None) -> None:
+    def modify_avirtual_line_soutgoing_calling_permissions_settings(self, virtual_line_id: str,
+                                                                    calling_permissions: list[OutgoingCallingPermissionsSettingPutCallingPermissionsItem],
+                                                                    use_custom_enabled: bool = None,
+                                                                    use_custom_permissions: bool = None,
+                                                                    org_id: str = None) -> None:
         """
         Modify a virtual line's Outgoing Calling Permissions settings.
 
@@ -2937,7 +2936,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/outgoingPermission')
         super().put(url, params=params, json=body)
 
-    def delete_access_codes_for_a_virtual_line(self, virtual_line_id: str, org_id: str = None) -> None:
+    def delete_access_codes_for_avirtual_line(self, virtual_line_id: str, org_id: str = None) -> None:
         """
         Delete Access Codes for a Virtual Line
 
@@ -2962,8 +2961,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/outgoingPermission/accessCodes')
         super().delete(url, params=params)
 
-    def retrieve_access_codes_for_a_virtual_line(self, virtual_line_id: str,
-                                                 org_id: str = None) -> UserPlaceAuthorizationCodeListGet:
+    def retrieve_access_codes_for_avirtual_line(self, virtual_line_id: str,
+                                                org_id: str = None) -> UserPlaceAuthorizationCodeListGet:
         """
         Retrieve Access Codes for a Virtual Line
 
@@ -2990,8 +2989,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = UserPlaceAuthorizationCodeListGet.model_validate(data)
         return r
 
-    def create_access_codes_for_a_virtual_line(self, virtual_line_id: str, code: str, description: str,
-                                               org_id: str = None) -> None:
+    def create_access_codes_for_avirtual_line(self, virtual_line_id: str, code: str, description: str,
+                                              org_id: str = None) -> None:
         """
         Create Access Codes for a Virtual Line
 
@@ -3023,8 +3022,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/outgoingPermission/accessCodes')
         super().post(url, params=params, json=body)
 
-    def modify_access_codes_for_a_virtual_line(self, virtual_line_id: str, use_custom_access_codes: bool = None,
-                                               delete_codes: list[str] = None, org_id: str = None) -> None:
+    def modify_access_codes_for_avirtual_line(self, virtual_line_id: str, use_custom_access_codes: bool = None,
+                                              delete_codes: list[str] = None, org_id: str = None) -> None:
         """
         Modify Access Codes for a Virtual Line
 
@@ -3059,8 +3058,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/outgoingPermission/accessCodes')
         super().put(url, params=params, json=body)
 
-    def retrieve_transfer_numbers_for_a_virtual_line(self, virtual_line_id: str,
-                                                     org_id: str = None) -> TransferNumberGet:
+    def retrieve_transfer_numbers_for_avirtual_line(self, virtual_line_id: str,
+                                                    org_id: str = None) -> TransferNumberGet:
         """
         Retrieve Transfer Numbers for a Virtual Line
 
@@ -3089,10 +3088,10 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = TransferNumberGet.model_validate(data)
         return r
 
-    def modify_transfer_numbers_for_a_virtual_line(self, virtual_line_id: str, use_custom_transfer_numbers: bool,
-                                                   auto_transfer_number1: str = None,
-                                                   auto_transfer_number2: str = None,
-                                                   auto_transfer_number3: str = None, org_id: str = None) -> None:
+    def modify_transfer_numbers_for_avirtual_line(self, virtual_line_id: str, use_custom_transfer_numbers: bool,
+                                                  auto_transfer_number1: str = None,
+                                                  auto_transfer_number2: str = None,
+                                                  auto_transfer_number3: str = None, org_id: str = None) -> None:
         """
         Modify Transfer Numbers for a Virtual Line
 
@@ -3142,7 +3141,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/outgoingPermission/autoTransferNumbers')
         super().put(url, params=params, json=body)
 
-    def delete_all_digit_patterns_for_a_virtual_profile(self, virtual_line_id: str, org_id: str = None) -> None:
+    def delete_all_digit_patterns_for_avirtual_profile(self, virtual_line_id: str, org_id: str = None) -> None:
         """
         Delete all digit patterns for a virtual profile.
 
@@ -3165,8 +3164,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/outgoingPermission/digitPatterns')
         super().delete(url, params=params)
 
-    def retrieve_digit_patterns_for_a_virtual_profile(self, virtual_line_id: str,
-                                                      org_id: str = None) -> UserOutgoingPermissionDigitPatternGetListObject:
+    def retrieve_digit_patterns_for_avirtual_profile(self, virtual_line_id: str,
+                                                     org_id: str = None) -> UserOutgoingPermissionDigitPatternGetListObject:
         """
         Retrieve Digit Patterns for a Virtual Profile
 
@@ -3193,9 +3192,9 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = UserOutgoingPermissionDigitPatternGetListObject.model_validate(data)
         return r
 
-    def create_digit_pattern_for_a_virtual_profile(self, virtual_line_id: str, name: str, pattern: str,
-                                                   action: OutgoingCallingPermissionsSettingGetCallingPermissionsItemAction,
-                                                   transfer_enabled: bool, org_id: str = None) -> str:
+    def create_digit_pattern_for_avirtual_profile(self, virtual_line_id: str, name: str, pattern: str,
+                                                  action: OutgoingCallingPermissionsSettingGetCallingPermissionsItemAction,
+                                                  transfer_enabled: bool, org_id: str = None) -> str:
         """
         Create Digit Pattern for a Virtual Profile
 
@@ -3235,9 +3234,9 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = data['id']
         return r
 
-    def modify_the_digit_pattern_category_control_settings_for_a_virtual_profile(self, virtual_line_id: str,
-                                                                                 use_custom_digit_patterns: bool = None,
-                                                                                 org_id: str = None) -> None:
+    def modify_the_digit_pattern_category_control_settings_for_avirtual_profile(self, virtual_line_id: str,
+                                                                                use_custom_digit_patterns: bool = None,
+                                                                                org_id: str = None) -> None:
         """
         Modify the Digit Pattern Category Control Settings for a Virtual Profile
 
@@ -3270,8 +3269,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/outgoingPermission/digitPatterns')
         super().put(url, params=params, json=body)
 
-    def delete_a_digit_pattern_for_a_virtual_profile(self, virtual_line_id: str, digit_pattern_id: str,
-                                                     org_id: str = None) -> None:
+    def delete_adigit_pattern_for_avirtual_profile(self, virtual_line_id: str, digit_pattern_id: str,
+                                                   org_id: str = None) -> None:
         """
         Delete a digit pattern for a virtual profile.
 
@@ -3296,9 +3295,9 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/outgoingPermission/digitPatterns/{digit_pattern_id}')
         super().delete(url, params=params)
 
-    def retrieve_specified_digit_pattern_details_for_a_virtual_profile(self, virtual_line_id: str,
-                                                                       digit_pattern_id: str,
-                                                                       org_id: str = None) -> UserDigitPatternObject:
+    def retrieve_specified_digit_pattern_details_for_avirtual_profile(self, virtual_line_id: str,
+                                                                      digit_pattern_id: str,
+                                                                      org_id: str = None) -> UserDigitPatternObject:
         """
         Retrieve Specified Digit Pattern Details for a Virtual Profile
 
@@ -3327,10 +3326,10 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = UserDigitPatternObject.model_validate(data)
         return r
 
-    def modify_a_digit_pattern_for_a_virtual_profile(self, virtual_line_id: str, digit_pattern_id: str,
-                                                     name: str = None, pattern: str = None,
-                                                     action: OutgoingCallingPermissionsSettingGetCallingPermissionsItemAction = None,
-                                                     transfer_enabled: bool = None, org_id: str = None) -> None:
+    def modify_adigit_pattern_for_avirtual_profile(self, virtual_line_id: str, digit_pattern_id: str, name: str = None,
+                                                   pattern: str = None,
+                                                   action: OutgoingCallingPermissionsSettingGetCallingPermissionsItemAction = None,
+                                                   transfer_enabled: bool = None, org_id: str = None) -> None:
         """
         Modify a Digit Pattern for a Virtual Profile
 
@@ -3374,7 +3373,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/outgoingPermission/digitPatterns/{digit_pattern_id}')
         super().put(url, params=params, json=body)
 
-    def get_a_virtual_line_s_privacy_settings(self, virtual_line_id: str, org_id: str = None) -> PrivacyGet:
+    def get_avirtual_line_sprivacy_settings(self, virtual_line_id: str, org_id: str = None) -> PrivacyGet:
         """
         Get a Virtual Line's Privacy Settings
 
@@ -3402,12 +3401,12 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = PrivacyGet.model_validate(data)
         return r
 
-    def configure_a_virtual_line_s_privacy_settings(self, virtual_line_id: str,
-                                                    aa_extension_dialing_enabled: bool = None,
-                                                    aa_naming_dialing_enabled: bool = None,
-                                                    enable_phone_status_directory_privacy: bool = None,
-                                                    enable_phone_status_pickup_barge_in_privacy: bool = None,
-                                                    monitoring_agents: list[str] = None, org_id: str = None) -> None:
+    def configure_avirtual_line_sprivacy_settings(self, virtual_line_id: str,
+                                                  aa_extension_dialing_enabled: bool = None,
+                                                  aa_naming_dialing_enabled: bool = None,
+                                                  enable_phone_status_directory_privacy: bool = None,
+                                                  enable_phone_status_pickup_barge_in_privacy: bool = None,
+                                                  monitoring_agents: list[str] = None, org_id: str = None) -> None:
         """
         Configure a Virtual Line's Privacy Settings
 
@@ -3455,8 +3454,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/privacy')
         super().put(url, params=params, json=body)
 
-    def read_push_to_talk_settings_for_a_virtual_line(self, virtual_line_id: str,
-                                                      org_id: str = None) -> PushToTalkInfo:
+    def read_push_to_talk_settings_for_avirtual_line(self, virtual_line_id: str, org_id: str = None) -> PushToTalkInfo:
         """
         Read Push-to-Talk Settings for a Virtual Line
 
@@ -3484,10 +3482,10 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = PushToTalkInfo.model_validate(data)
         return r
 
-    def configure_push_to_talk_settings_for_a_virtual_line(self, virtual_line_id: str, allow_auto_answer: bool = None,
-                                                           connection_type: PushToTalkConnectionType = None,
-                                                           access_type: PushToTalkAccessType = None,
-                                                           members: list[str] = None, org_id: str = None) -> None:
+    def configure_push_to_talk_settings_for_avirtual_line(self, virtual_line_id: str, allow_auto_answer: bool = None,
+                                                          connection_type: PushToTalkConnectionType = None,
+                                                          access_type: PushToTalkAccessType = None,
+                                                          members: list[str] = None, org_id: str = None) -> None:
         """
         Configure Push-to-Talk Settings for a Virtual Line
 
@@ -3530,7 +3528,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/pushToTalk')
         super().put(url, params=params, json=body)
 
-    def read_voicemail_settings_for_a_virtual_line(self, virtual_line_id: str, org_id: str = None) -> VoicemailInfo:
+    def read_voicemail_settings_for_avirtual_line(self, virtual_line_id: str, org_id: str = None) -> VoicemailInfo:
         """
         Read Voicemail Settings for a Virtual Line
 
@@ -3561,17 +3559,17 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         r = VoicemailInfo.model_validate(data)
         return r
 
-    def configure_voicemail_settings_for_a_virtual_line(self, virtual_line_id: str,
-                                                        notifications: VoicemailInfoNotifications,
-                                                        transfer_to_number: CallInterceptInfoIncomingAnnouncementsNewNumber,
-                                                        announcement_language_code: str, enabled: bool = None,
-                                                        send_all_calls: DirectorySearchObject = None,
-                                                        send_busy_calls: VoicemailPutSendBusyCalls = None,
-                                                        send_unanswered_calls: VoicemailPutSendUnansweredCalls = None,
-                                                        email_copy_of_message: VoicemailInfoEmailCopyOfMessage = None,
-                                                        message_storage: VoicemailInfoMessageStorage = None,
-                                                        fax_message: VoicemailInfoFaxMessage = None,
-                                                        org_id: str = None) -> None:
+    def configure_voicemail_settings_for_avirtual_line(self, virtual_line_id: str,
+                                                       notifications: VoicemailInfoNotifications,
+                                                       transfer_to_number: CallInterceptInfoIncomingAnnouncementsNewNumber,
+                                                       announcement_language_code: str, enabled: bool = None,
+                                                       send_all_calls: DirectorySearchObject = None,
+                                                       send_busy_calls: VoicemailPutSendBusyCalls = None,
+                                                       send_unanswered_calls: VoicemailPutSendUnansweredCalls = None,
+                                                       email_copy_of_message: VoicemailInfoEmailCopyOfMessage = None,
+                                                       message_storage: VoicemailInfoMessageStorage = None,
+                                                       fax_message: VoicemailInfoFaxMessage = None,
+                                                       org_id: str = None) -> None:
         """
         Configure Voicemail Settings for a Virtual Line
 
@@ -3639,8 +3637,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/voicemail')
         super().put(url, params=params, json=body)
 
-    def reset_voicemail_pin_for_a_virtual_line(self, virtual_line_id: str, body: dict = None,
-                                               org_id: str = None) -> None:
+    def reset_voicemail_pinfor_avirtual_line(self, virtual_line_id: str, body: dict = None,
+                                             org_id: str = None) -> None:
         """
         Reset Voicemail PIN for a Virtual Line
 
@@ -3672,7 +3670,7 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/voicemail/actions/resetPin/invoke')
         super().post(url, params=params, json=body)
 
-    def configure_busy_voicemail_greeting_for_a_virtual_line(self, virtual_line_id: str, org_id: str = None) -> None:
+    def configure_busy_voicemail_greeting_for_avirtual_line(self, virtual_line_id: str, org_id: str = None) -> None:
         """
         Configure Busy Voicemail Greeting for a Virtual Line
 
@@ -3702,8 +3700,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/voicemail/actions/uploadBusyGreeting/invoke')
         super().post(url, params=params)
 
-    def configure_no_answer_voicemail_greeting_for_a_virtual_line(self, virtual_line_id: str,
-                                                                  org_id: str = None) -> None:
+    def configure_no_answer_voicemail_greeting_for_avirtual_line(self, virtual_line_id: str,
+                                                                 org_id: str = None) -> None:
         """
         Configure No Answer Voicemail Greeting for a Virtual Line
 
@@ -3733,8 +3731,8 @@ class VirtualLineCallSettingsApi(ApiChild, base='telephony/config/virtualLines')
         url = self.ep(f'{virtual_line_id}/voicemail/actions/uploadNoAnswerGreeting/invoke')
         super().post(url, params=params)
 
-    def modify_a_virtual_line_s_voicemail_passcode(self, virtual_line_id: str, passcode: str,
-                                                   org_id: str = None) -> None:
+    def modify_avirtual_line_svoicemail_passcode(self, virtual_line_id: str, passcode: str,
+                                                 org_id: str = None) -> None:
         """
         Modify a virtual line's voicemail passcode.
 

@@ -40,7 +40,7 @@ __all__ = ['ApplicationsSetting', 'AvailableMemberObject', 'BargeInInfo', 'CallF
            'OutgoingCallingPermissionsSettingGetCallingPermissionsItemCallType',
            'OutgoingCallingPermissionsSettingPutCallingPermissionsItem', 'PeopleOrPlaceOrVirtualLineType',
            'PrivacyGet', 'PushToTalkAccessType', 'PushToTalkConnectionType', 'PushToTalkInfo', 'ReceptionInfo',
-           'RetrieveExecutiveAssistantSettingsForAPersonResponseType', 'ScheduleLevel', 'ScheduleLongDetails',
+           'RetrieveExecutiveAssistantSettingsForApersonResponseType', 'ScheduleLevel', 'ScheduleLongDetails',
            'ScheduleShortDetails', 'ScheduleType', 'UserCallSettings13Api', 'UserSelectionObject', 'VoicemailInfo',
            'VoicemailInfoEmailCopyOfMessage', 'VoicemailInfoFaxMessage', 'VoicemailInfoMessageStorage',
            'VoicemailInfoMessageStorageStorageType', 'VoicemailInfoNotifications', 'VoicemailInfoSendBusyCalls',
@@ -1033,7 +1033,7 @@ class MonitoredElementItemPatch(ApiModel):
     phone_number: Optional[str] = None
 
 
-class RetrieveExecutiveAssistantSettingsForAPersonResponseType(str, Enum):
+class RetrieveExecutiveAssistantSettingsForApersonResponseType(str, Enum):
     #: The feature is not enabled.
     unassigned = 'UNASSIGNED'
     #: The feature is enabled and the person is an Executive.
@@ -1063,8 +1063,8 @@ class UserCallSettings13Api(ApiChild, base=''):
     <https://help.webex.com/en-us/article/n1qbbp7/Features-available-by-license-type-for-Webex-Calling>`_.
     """
 
-    def retrieve_application_services_settings_for_a_person(self, person_id: str,
-                                                            org_id: str = None) -> ApplicationsSetting:
+    def retrieve_application_services_settings_for_aperson(self, person_id: str,
+                                                           org_id: str = None) -> ApplicationsSetting:
         """
         Retrieve a person's Application Services Settings
 
@@ -1090,15 +1090,15 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = ApplicationsSetting.model_validate(data)
         return r
 
-    def modify_application_services_settings_of_a_person(self, person_id: str,
-                                                         ring_devices_for_click_to_dial_calls_enabled: bool = None,
-                                                         ring_devices_for_group_page_enabled: bool = None,
-                                                         ring_devices_for_call_park_enabled: bool = None,
-                                                         browser_client_enabled: bool = None,
-                                                         desktop_client_enabled: bool = None,
-                                                         tablet_client_enabled: bool = None,
-                                                         mobile_client_enabled: bool = None,
-                                                         org_id: str = None) -> None:
+    def modify_application_services_settings_of_aperson(self, person_id: str,
+                                                        ring_devices_for_click_to_dial_calls_enabled: bool = None,
+                                                        ring_devices_for_group_page_enabled: bool = None,
+                                                        ring_devices_for_call_park_enabled: bool = None,
+                                                        browser_client_enabled: bool = None,
+                                                        desktop_client_enabled: bool = None,
+                                                        tablet_client_enabled: bool = None,
+                                                        mobile_client_enabled: bool = None,
+                                                        org_id: str = None) -> None:
         """
         Modify a person's Application Services Settings
 
@@ -1152,7 +1152,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/applications')
         super().put(url, params=params, json=body)
 
-    def read_barge_in_settings_for_a_person(self, person_id: str, org_id: str = None) -> BargeInInfo:
+    def read_barge_in_settings_for_aperson(self, person_id: str, org_id: str = None) -> BargeInInfo:
         """
         Read Barge In Settings for a Person
 
@@ -1181,8 +1181,8 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = BargeInInfo.model_validate(data)
         return r
 
-    def configure_barge_in_settings_for_a_person(self, person_id: str, enabled: bool = None, tone_enabled: bool = None,
-                                                 org_id: str = None) -> None:
+    def configure_barge_in_settings_for_aperson(self, person_id: str, enabled: bool = None, tone_enabled: bool = None,
+                                                org_id: str = None) -> None:
         """
         Configure Barge In Settings for a Person
 
@@ -1219,7 +1219,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/bargeIn')
         super().put(url, params=params, json=body)
 
-    def read_forwarding_settings_for_a_person(self, person_id: str, org_id: str = None) -> CallForwardingInfo:
+    def read_forwarding_settings_for_aperson(self, person_id: str, org_id: str = None) -> CallForwardingInfo:
         """
         Read Forwarding Settings for a Person
 
@@ -1258,10 +1258,10 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = CallForwardingInfo.model_validate(data)
         return r
 
-    def configure_call_forwarding_settings_for_a_person(self, person_id: str,
-                                                        call_forwarding: CallForwardingPutCallForwarding = None,
-                                                        business_continuity: CallForwardingInfoCallForwardingBusy = None,
-                                                        org_id: str = None) -> None:
+    def configure_call_forwarding_settings_for_aperson(self, person_id: str,
+                                                       call_forwarding: CallForwardingPutCallForwarding = None,
+                                                       business_continuity: CallForwardingInfoCallForwardingBusy = None,
+                                                       org_id: str = None) -> None:
         """
         Configure Call Forwarding Settings for a Person
 
@@ -1309,7 +1309,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/callForwarding')
         super().put(url, params=params, json=body)
 
-    def read_call_recording_settings_for_a_person(self, person_id: str, org_id: str = None) -> CallRecordingInfo:
+    def read_call_recording_settings_for_aperson(self, person_id: str, org_id: str = None) -> CallRecordingInfo:
         """
         Read Call Recording Settings for a Person
 
@@ -1340,16 +1340,16 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = CallRecordingInfo.model_validate(data)
         return r
 
-    def configure_call_recording_settings_for_a_person(self, person_id: str, enabled: bool = None,
-                                                       record: CallRecordingInfoRecord = None,
-                                                       record_voicemail_enabled: bool = None,
-                                                       start_stop_announcement_enabled: bool = None,
-                                                       notification: CallRecordingPutNotification = None,
-                                                       repeat: CallRecordingInfoRepeat = None,
-                                                       start_stop_announcement: CallRecordingInfoStartStopAnnouncement = None,
-                                                       selective_call_recording_settings: CallRecordingInfoSelectiveCallRecordingSettings = None,
-                                                       call_recording_access_settings: CallRecordingInfoCallRecordingAccessSettings = None,
-                                                       org_id: str = None) -> None:
+    def configure_call_recording_settings_for_aperson(self, person_id: str, enabled: bool = None,
+                                                      record: CallRecordingInfoRecord = None,
+                                                      record_voicemail_enabled: bool = None,
+                                                      start_stop_announcement_enabled: bool = None,
+                                                      notification: CallRecordingPutNotification = None,
+                                                      repeat: CallRecordingInfoRepeat = None,
+                                                      start_stop_announcement: CallRecordingInfoStartStopAnnouncement = None,
+                                                      selective_call_recording_settings: CallRecordingInfoSelectiveCallRecordingSettings = None,
+                                                      call_recording_access_settings: CallRecordingInfoCallRecordingAccessSettings = None,
+                                                      org_id: str = None) -> None:
         """
         Configure Call Recording Settings for a Person
 
@@ -1417,7 +1417,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/callRecording')
         super().put(url, params=params, json=body)
 
-    def read_call_waiting_settings_for_a_person(self, person_id: str, org_id: str = None) -> bool:
+    def read_call_waiting_settings_for_aperson(self, person_id: str, org_id: str = None) -> bool:
         """
         Read Call Waiting Settings for a Person
 
@@ -1446,7 +1446,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = data['enabled']
         return r
 
-    def configure_call_waiting_settings_for_a_person(self, person_id: str, enabled: bool, org_id: str = None) -> None:
+    def configure_call_waiting_settings_for_aperson(self, person_id: str, enabled: bool, org_id: str = None) -> None:
         """
         Configure Call Waiting Settings for a Person
 
@@ -1477,7 +1477,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/callWaiting')
         super().put(url, params=params, json=body)
 
-    def read_caller_id_settings_for_a_person(self, person_id: str, org_id: str = None) -> CallerIdInfo:
+    def read_caller_idsettings_for_aperson(self, person_id: str, org_id: str = None) -> CallerIdInfo:
         """
         Read Caller ID Settings for a Person
 
@@ -1504,17 +1504,17 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = CallerIdInfo.model_validate(data)
         return r
 
-    def configure_caller_id_settings_for_a_person(self, person_id: str, selected: CallerIdInfoSelected,
-                                                  custom_number: str = None, first_name: str = None,
-                                                  last_name: str = None, block_in_forward_calls_enabled: bool = None,
-                                                  external_caller_id_name_policy: CallerIdInfoExternalCallerIdNamePolicy = None,
-                                                  custom_external_caller_id_name: str = None,
-                                                  additional_external_caller_id_direct_line_enabled: bool = None,
-                                                  additional_external_caller_id_location_number_enabled: bool = None,
-                                                  additional_external_caller_id_custom_number: str = None,
-                                                  direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
-                                                  dial_by_first_name: str = None, dial_by_last_name: str = None,
-                                                  org_id: str = None) -> None:
+    def configure_caller_idsettings_for_aperson(self, person_id: str, selected: CallerIdInfoSelected,
+                                                custom_number: str = None, first_name: str = None,
+                                                last_name: str = None, block_in_forward_calls_enabled: bool = None,
+                                                external_caller_id_name_policy: CallerIdInfoExternalCallerIdNamePolicy = None,
+                                                custom_external_caller_id_name: str = None,
+                                                additional_external_caller_id_direct_line_enabled: bool = None,
+                                                additional_external_caller_id_location_number_enabled: bool = None,
+                                                additional_external_caller_id_custom_number: str = None,
+                                                direct_line_caller_id_name: DirectLineCallerIdNameObject = None,
+                                                dial_by_first_name: str = None, dial_by_last_name: str = None,
+                                                org_id: str = None) -> None:
         """
         Configure Caller ID Settings for a Person
 
@@ -1609,7 +1609,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/callerId')
         super().put(url, params=params, json=body)
 
-    def read_calling_behavior_for_a_person(self, person_id: str, org_id: str = None) -> GetCallingBehaviorObject:
+    def read_calling_behavior_for_aperson(self, person_id: str, org_id: str = None) -> GetCallingBehaviorObject:
         """
         Read Person's Calling Behavior
 
@@ -1646,9 +1646,9 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = GetCallingBehaviorObject.model_validate(data)
         return r
 
-    def configure_calling_behavior_for_a_person(self, person_id: str,
-                                                behavior_type: GetCallingBehaviorObjectBehaviorType = None,
-                                                profile_id: str = None, org_id: str = None) -> None:
+    def configure_calling_behavior_for_aperson(self, person_id: str,
+                                               behavior_type: GetCallingBehaviorObjectBehaviorType = None,
+                                               profile_id: str = None, org_id: str = None) -> None:
         """
         Configure a person's Calling Behavior
 
@@ -1694,7 +1694,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/callingBehavior')
         super().put(url, params=params, json=body)
 
-    def read_do_not_disturb_settings_for_a_person(self, person_id: str, org_id: str = None) -> DoNotDisturbInfo:
+    def read_do_not_disturb_settings_for_aperson(self, person_id: str, org_id: str = None) -> DoNotDisturbInfo:
         """
         Read Do Not Disturb Settings for a Person
 
@@ -1723,9 +1723,9 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = DoNotDisturbInfo.model_validate(data)
         return r
 
-    def configure_do_not_disturb_settings_for_a_person(self, person_id: str, webex_go_override_enabled: bool,
-                                                       enabled: bool = None, ring_splash_enabled: bool = None,
-                                                       org_id: str = None) -> None:
+    def configure_do_not_disturb_settings_for_aperson(self, person_id: str, webex_go_override_enabled: bool,
+                                                      enabled: bool = None, ring_splash_enabled: bool = None,
+                                                      org_id: str = None) -> None:
         """
         Configure Do Not Disturb Settings for a Person
 
@@ -1764,8 +1764,8 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/doNotDisturb')
         super().put(url, params=params, json=body)
 
-    def retrieve_executive_assistant_settings_for_a_person(self, person_id: str,
-                                                           org_id: str = None) -> RetrieveExecutiveAssistantSettingsForAPersonResponseType:
+    def retrieve_executive_assistant_settings_for_aperson(self, person_id: str,
+                                                          org_id: str = None) -> RetrieveExecutiveAssistantSettingsForApersonResponseType:
         """
         Retrieve Executive Assistant Settings for a Person
 
@@ -1784,19 +1784,19 @@ class UserCallSettings13Api(ApiChild, base=''):
             (such as partners) may use this parameter as the default is the same organization as the token used to
             access API.
         :type org_id: str
-        :rtype: RetrieveExecutiveAssistantSettingsForAPersonResponseType
+        :rtype: RetrieveExecutiveAssistantSettingsForApersonResponseType
         """
         params: dict[str, Any] = dict()
         if org_id is not None:
             params['orgId'] = org_id
         url = self.ep(f'people/{person_id}/features/executiveAssistant')
         data = super().get(url, params=params)
-        r = RetrieveExecutiveAssistantSettingsForAPersonResponseType(data['type'])
+        r = RetrieveExecutiveAssistantSettingsForApersonResponseType(data['type'])
         return r
 
-    def modify_executive_assistant_settings_for_a_person(self, person_id: str,
-                                                         type: RetrieveExecutiveAssistantSettingsForAPersonResponseType = None,
-                                                         org_id: str = None) -> None:
+    def modify_executive_assistant_settings_for_aperson(self, person_id: str,
+                                                        type: RetrieveExecutiveAssistantSettingsForApersonResponseType = None,
+                                                        org_id: str = None) -> None:
         """
         Modify Executive Assistant Settings for a Person
 
@@ -1812,7 +1812,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         :param person_id: Unique identifier for the person.
         :type person_id: str
         :param type: executive assistant type
-        :type type: RetrieveExecutiveAssistantSettingsForAPersonResponseType
+        :type type: RetrieveExecutiveAssistantSettingsForApersonResponseType
         :param org_id: ID of the organization in which the person resides. Only admin users of another organization
             (such as partners) may use this parameter as the default is the same organization as the token used to
             access API.
@@ -1828,7 +1828,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/executiveAssistant')
         super().put(url, params=params, json=body)
 
-    def read_hoteling_settings_for_a_person(self, person_id: str, org_id: str = None) -> bool:
+    def read_hoteling_settings_for_aperson(self, person_id: str, org_id: str = None) -> bool:
         """
         Read Hoteling Settings for a Person
 
@@ -1856,7 +1856,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = data['enabled']
         return r
 
-    def configure_hoteling_settings_for_a_person(self, person_id: str, enabled: bool, org_id: str = None) -> None:
+    def configure_hoteling_settings_for_aperson(self, person_id: str, enabled: bool, org_id: str = None) -> None:
         """
         Configure Hoteling Settings for a Person
 
@@ -1886,8 +1886,8 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/hoteling')
         super().put(url, params=params, json=body)
 
-    def read_incoming_permission_settings_for_a_person(self, person_id: str,
-                                                       org_id: str = None) -> IncomingPermissionSetting:
+    def read_incoming_permission_settings_for_aperson(self, person_id: str,
+                                                      org_id: str = None) -> IncomingPermissionSetting:
         """
         Read Incoming Permission Settings for a Person
 
@@ -1915,10 +1915,10 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = IncomingPermissionSetting.model_validate(data)
         return r
 
-    def configure_incoming_permission_settings_for_a_person(self, person_id: str, use_custom_enabled: bool,
-                                                            external_transfer: IncomingPermissionSettingExternalTransfer,
-                                                            internal_calls_enabled: bool, collect_calls_enabled: bool,
-                                                            org_id: str = None) -> None:
+    def configure_incoming_permission_settings_for_aperson(self, person_id: str, use_custom_enabled: bool,
+                                                           external_transfer: IncomingPermissionSettingExternalTransfer,
+                                                           internal_calls_enabled: bool, collect_calls_enabled: bool,
+                                                           org_id: str = None) -> None:
         """
         Configure Incoming Permission Settings for a Person
 
@@ -1958,7 +1958,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/incomingPermission')
         super().put(url, params=params, json=body)
 
-    def read_call_intercept_settings_for_a_person(self, person_id: str, org_id: str = None) -> CallInterceptInfo:
+    def read_call_intercept_settings_for_aperson(self, person_id: str, org_id: str = None) -> CallInterceptInfo:
         """
         Read Call Intercept Settings for a Person
 
@@ -1988,10 +1988,10 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = CallInterceptInfo.model_validate(data)
         return r
 
-    def configure_call_intercept_settings_for_a_person(self, person_id: str, enabled: bool = None,
-                                                       incoming: CallInterceptInfoIncoming = None,
-                                                       outgoing: CallInterceptInfoOutgoing = None,
-                                                       org_id: str = None) -> None:
+    def configure_call_intercept_settings_for_aperson(self, person_id: str, enabled: bool = None,
+                                                      incoming: CallInterceptInfoIncoming = None,
+                                                      outgoing: CallInterceptInfoOutgoing = None,
+                                                      org_id: str = None) -> None:
         """
         Configure Call Intercept Settings for a Person
 
@@ -2032,7 +2032,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/intercept')
         super().put(url, params=params, json=body)
 
-    def configure_call_intercept_greeting_for_a_person(self, person_id: str, org_id: str = None) -> None:
+    def configure_call_intercept_greeting_for_aperson(self, person_id: str, org_id: str = None) -> None:
         """
         Configure Call Intercept Greeting for a Person
 
@@ -2125,8 +2125,8 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/monitoring')
         super().put(url, params=params, json=body)
 
-    def get_a_list_of_phone_numbers_for_a_person(self, person_id: str, prefer_e164_format: bool = None,
-                                                 org_id: str = None) -> GetNumbers:
+    def get_alist_of_phone_numbers_for_aperson(self, person_id: str, prefer_e164_format: bool = None,
+                                               org_id: str = None) -> GetNumbers:
         """
         Get a List of Phone Numbers for a Person
 
@@ -2163,8 +2163,8 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = GetNumbers.model_validate(data)
         return r
 
-    def retrieve_outgoing_calling_permissions_settings_for_a_person(self, person_id: str,
-                                                                    org_id: str = None) -> OutgoingCallingPermissionsSettingGet:
+    def retrieve_outgoing_calling_permissions_settings_for_aperson(self, person_id: str,
+                                                                   org_id: str = None) -> OutgoingCallingPermissionsSettingGet:
         """
         Retrieve a person's Outgoing Calling Permissions settings.
 
@@ -2191,11 +2191,11 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = OutgoingCallingPermissionsSettingGet.model_validate(data)
         return r
 
-    def modify_outgoing_calling_permissions_settings_for_a_person(self, person_id: str,
-                                                                  calling_permissions: list[OutgoingCallingPermissionsSettingPutCallingPermissionsItem],
-                                                                  use_custom_enabled: bool = None,
-                                                                  use_custom_permissions: bool = None,
-                                                                  org_id: str = None) -> None:
+    def modify_outgoing_calling_permissions_settings_for_aperson(self, person_id: str,
+                                                                 calling_permissions: list[OutgoingCallingPermissionsSettingPutCallingPermissionsItem],
+                                                                 use_custom_enabled: bool = None,
+                                                                 use_custom_permissions: bool = None,
+                                                                 org_id: str = None) -> None:
         """
         Modify a person's Outgoing Calling Permissions settings.
 
@@ -2234,7 +2234,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/outgoingPermission')
         super().put(url, params=params, json=body)
 
-    def get_privacy_settings_for_a_person(self, person_id: str, org_id: str = None) -> PrivacyGet:
+    def get_privacy_settings_for_aperson(self, person_id: str, org_id: str = None) -> PrivacyGet:
         """
         Get a person's Privacy Settings
 
@@ -2262,11 +2262,11 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = PrivacyGet.model_validate(data)
         return r
 
-    def configure_privacy_settings_for_a_person(self, person_id: str, aa_extension_dialing_enabled: bool = None,
-                                                aa_naming_dialing_enabled: bool = None,
-                                                enable_phone_status_directory_privacy: bool = None,
-                                                enable_phone_status_pickup_barge_in_privacy: bool = None,
-                                                monitoring_agents: list[str] = None, org_id: str = None) -> None:
+    def configure_privacy_settings_for_aperson(self, person_id: str, aa_extension_dialing_enabled: bool = None,
+                                               aa_naming_dialing_enabled: bool = None,
+                                               enable_phone_status_directory_privacy: bool = None,
+                                               enable_phone_status_pickup_barge_in_privacy: bool = None,
+                                               monitoring_agents: list[str] = None, org_id: str = None) -> None:
         """
         Configure a person's Privacy Settings
 
@@ -2314,7 +2314,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/privacy')
         super().put(url, params=params, json=body)
 
-    def read_push_to_talk_settings_for_a_person(self, person_id: str, org_id: str = None) -> PushToTalkInfo:
+    def read_push_to_talk_settings_for_aperson(self, person_id: str, org_id: str = None) -> PushToTalkInfo:
         """
         Read Push-to-Talk Settings for a Person
 
@@ -2342,10 +2342,10 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = PushToTalkInfo.model_validate(data)
         return r
 
-    def configure_push_to_talk_settings_for_a_person(self, person_id: str, allow_auto_answer: bool = None,
-                                                     connection_type: PushToTalkConnectionType = None,
-                                                     access_type: PushToTalkAccessType = None,
-                                                     members: list[str] = None, org_id: str = None) -> None:
+    def configure_push_to_talk_settings_for_aperson(self, person_id: str, allow_auto_answer: bool = None,
+                                                    connection_type: PushToTalkConnectionType = None,
+                                                    access_type: PushToTalkAccessType = None,
+                                                    members: list[str] = None, org_id: str = None) -> None:
         """
         Configure Push-to-Talk Settings for a Person
 
@@ -2388,7 +2388,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/pushToTalk')
         super().put(url, params=params, json=body)
 
-    def read_receptionist_client_settings_for_a_person(self, person_id: str, org_id: str = None) -> ReceptionInfo:
+    def read_receptionist_client_settings_for_aperson(self, person_id: str, org_id: str = None) -> ReceptionInfo:
         """
         Read Receptionist Client Settings for a Person
 
@@ -2416,9 +2416,9 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = ReceptionInfo.model_validate(data)
         return r
 
-    def configure_receptionist_client_settings_for_a_person(self, person_id: str, reception_enabled: bool,
-                                                            monitored_members: list[str] = None,
-                                                            org_id: str = None) -> None:
+    def configure_receptionist_client_settings_for_aperson(self, person_id: str, reception_enabled: bool,
+                                                           monitored_members: list[str] = None,
+                                                           org_id: str = None) -> None:
         """
         Configure Receptionist Client Settings for a Person
 
@@ -2452,8 +2452,8 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/reception')
         super().put(url, params=params, json=body)
 
-    def list_of_schedules_for_a_person(self, person_id: str, name: str = None, type: str = None, org_id: str = None,
-                                       **params: Any) -> Generator[ScheduleShortDetails, None, None]:
+    def list_of_schedules_for_aperson(self, person_id: str, name: str = None, type: str = None, org_id: str = None,
+                                      **params: Any) -> Generator[ScheduleShortDetails, None, None]:
         """
         List of Schedules for a Person
 
@@ -2489,8 +2489,8 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/schedules')
         return self.session.follow_pagination(url=url, model=ScheduleShortDetails, item_key='schedules', params=params)
 
-    def create_schedule_for_a_person(self, person_id: str, name: str, type: ScheduleType,
-                                     events: list[EventLongDetails] = None, org_id: str = None) -> str:
+    def create_schedule_for_aperson(self, person_id: str, name: str, type: ScheduleType,
+                                    events: list[EventLongDetails] = None, org_id: str = None) -> str:
         """
         Create Schedule for a Person
 
@@ -2530,7 +2530,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = data['id']
         return r
 
-    def delete_a_schedule(self, person_id: str, schedule_type: str, schedule_id: str, org_id: str = None) -> None:
+    def delete_aschedule(self, person_id: str, schedule_type: str, schedule_id: str, org_id: str = None) -> None:
         """
         Delete a Schedule
 
@@ -2561,8 +2561,8 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/schedules/{schedule_type}/{schedule_id}')
         super().delete(url, params=params)
 
-    def get_a_schedule_details(self, person_id: str, schedule_type: str, schedule_id: str,
-                               org_id: str = None) -> ScheduleLongDetails:
+    def get_aschedule_details(self, person_id: str, schedule_type: str, schedule_id: str,
+                              org_id: str = None) -> ScheduleLongDetails:
         """
         Get a Schedule Details
 
@@ -2596,8 +2596,8 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = ScheduleLongDetails.model_validate(data)
         return r
 
-    def update_a_schedule(self, person_id: str, schedule_type: str, schedule_id: str, new_name: str, name: str,
-                          type: ScheduleType, events: list[EventLongDetails] = None, org_id: str = None) -> str:
+    def update_aschedule(self, person_id: str, schedule_type: str, schedule_id: str, new_name: str, name: str,
+                         type: ScheduleType, events: list[EventLongDetails] = None, org_id: str = None) -> str:
         """
         Update a Schedule
 
@@ -2644,10 +2644,10 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = data['id']
         return r
 
-    def add_a_new_event_for_person_schedule(self, person_id: str, schedule_type: str, schedule_id: str, name: str,
-                                            start_date: Union[str, datetime], end_date: Union[str, datetime],
-                                            start_time: str, end_time: str, all_day_enabled: bool = None,
-                                            recurrence: EventLongDetailsRecurrence = None, org_id: str = None) -> str:
+    def add_anew_event_for_person_schedule(self, person_id: str, schedule_type: str, schedule_id: str, name: str,
+                                           start_date: Union[str, datetime], end_date: Union[str, datetime],
+                                           start_time: str, end_time: str, all_day_enabled: bool = None,
+                                           recurrence: EventLongDetailsRecurrence = None, org_id: str = None) -> str:
         """
         Add a New Event for Person's Schedule
 
@@ -2845,7 +2845,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = data['id']
         return r
 
-    def read_voicemail_settings_for_a_person(self, person_id: str, org_id: str = None) -> VoicemailInfo:
+    def read_voicemail_settings_for_aperson(self, person_id: str, org_id: str = None) -> VoicemailInfo:
         """
         Read Voicemail Settings for a Person
 
@@ -2877,15 +2877,15 @@ class UserCallSettings13Api(ApiChild, base=''):
         r = VoicemailInfo.model_validate(data)
         return r
 
-    def configure_voicemail_settings_for_a_person(self, person_id: str, notifications: VoicemailInfoNotifications,
-                                                  transfer_to_number: CallInterceptInfoIncomingAnnouncementsNewNumber,
-                                                  enabled: bool = None, send_all_calls: CallWaitingInfo = None,
-                                                  send_busy_calls: VoicemailPutSendBusyCalls = None,
-                                                  send_unanswered_calls: VoicemailPutSendUnansweredCalls = None,
-                                                  email_copy_of_message: VoicemailInfoEmailCopyOfMessage = None,
-                                                  message_storage: VoicemailInfoMessageStorage = None,
-                                                  fax_message: VoicemailInfoFaxMessage = None,
-                                                  org_id: str = None) -> None:
+    def configure_voicemail_settings_for_aperson(self, person_id: str, notifications: VoicemailInfoNotifications,
+                                                 transfer_to_number: CallInterceptInfoIncomingAnnouncementsNewNumber,
+                                                 enabled: bool = None, send_all_calls: CallWaitingInfo = None,
+                                                 send_busy_calls: VoicemailPutSendBusyCalls = None,
+                                                 send_unanswered_calls: VoicemailPutSendUnansweredCalls = None,
+                                                 email_copy_of_message: VoicemailInfoEmailCopyOfMessage = None,
+                                                 message_storage: VoicemailInfoMessageStorage = None,
+                                                 fax_message: VoicemailInfoFaxMessage = None,
+                                                 org_id: str = None) -> None:
         """
         Configure Voicemail Settings for a Person
 
@@ -2983,7 +2983,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/voicemail/actions/resetPin/invoke')
         super().post(url, params=params, json=body)
 
-    def configure_busy_voicemail_greeting_for_a_person(self, person_id: str, org_id: str = None) -> None:
+    def configure_busy_voicemail_greeting_for_aperson(self, person_id: str, org_id: str = None) -> None:
         """
         Configure Busy Voicemail Greeting for a Person
 
@@ -3011,7 +3011,7 @@ class UserCallSettings13Api(ApiChild, base=''):
         url = self.ep(f'people/{person_id}/features/voicemail/actions/uploadBusyGreeting/invoke')
         super().post(url, params=params)
 
-    def configure_no_answer_voicemail_greeting_for_a_person(self, person_id: str, org_id: str = None) -> None:
+    def configure_no_answer_voicemail_greeting_for_aperson(self, person_id: str, org_id: str = None) -> None:
         """
         Configure No Answer Voicemail Greeting for a Person
 

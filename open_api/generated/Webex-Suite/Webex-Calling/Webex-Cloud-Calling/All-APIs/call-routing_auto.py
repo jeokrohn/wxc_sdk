@@ -23,7 +23,7 @@ __all__ = ['ActionOnRouteList', 'AppliedServices', 'CallDestinationType', 'CallI
            'LocationTranslationPatternGet', 'NumberStatus', 'OriginatorType',
            'OutgoingCallingPlanPermissionsByDigitPattern', 'OutgoingCallingPlanPermissionsByType',
            'OutgoingCallingPlanPermissionsByTypeCallType', 'PChargeInfoSupportPolicyType', 'PbxUser', 'PstnNumber',
-           'ReadTheUsageOfARoutingGroupResponse', 'ResponseStatus', 'ResponseStatusType', 'RouteGroup',
+           'ReadTheUsageOfAroutingGroupResponse', 'ResponseStatus', 'ResponseStatusType', 'RouteGroup',
            'RouteGroupGet', 'RouteGroupUsageRouteListGet', 'RouteGroupUsageRouteListItem', 'RouteList',
            'RouteListGet', 'RouteListNumberPatch', 'RouteListNumberPatchResponse', 'RouteType', 'ServiceType',
            'TestCallRoutingPostResponse', 'TranslationPattern', 'TranslationPatternConfigurationLevel',
@@ -818,7 +818,7 @@ class TrunkTypeWithDeviceType(ApiModel):
     device_types: Optional[list[DeviceType]] = None
 
 
-class ReadTheUsageOfARoutingGroupResponse(ApiModel):
+class ReadTheUsageOfAroutingGroupResponse(ApiModel):
     #: Number of PSTN connection locations associated to this route group.
     pstn_connection_count: Optional[str] = None
     #: Number of call to extension locations associated to this route group.
@@ -944,8 +944,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep('callRouting/translationPatterns')
         return self.session.follow_pagination(url=url, model=TranslationPatternItem, item_key='translationPatterns', params=params)
 
-    def create_a_translation_pattern_for_an_organization(self, name: str, matching_pattern: str,
-                                                         replacement_pattern: str, org_id: str = None) -> str:
+    def create_atranslation_pattern_for_an_organization(self, name: str, matching_pattern: str,
+                                                        replacement_pattern: str, org_id: str = None) -> str:
         """
         Create a Translation Pattern for an Organization
 
@@ -979,7 +979,7 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = data['id']
         return r
 
-    def delete_a_specific_translation_pattern(self, translation_id: str, org_id: str = None) -> None:
+    def delete_aspecific_translation_pattern(self, translation_id: str, org_id: str = None) -> None:
         """
         Delete a specific Translation Pattern
 
@@ -1003,8 +1003,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'callRouting/translationPatterns/{translation_id}')
         super().delete(url, params=params)
 
-    def retrieve_a_specific_translation_pattern_for_an_organization(self, translation_id: str,
-                                                                    org_id: str = None) -> LocationTranslationPatternGet:
+    def retrieve_aspecific_translation_pattern_for_an_organization(self, translation_id: str,
+                                                                   org_id: str = None) -> LocationTranslationPatternGet:
         """
         Retrieve a specific Translation Pattern for an Organization
 
@@ -1030,10 +1030,10 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = LocationTranslationPatternGet.model_validate(data)
         return r
 
-    def modify_a_specific_translation_pattern_for_an_organization(self, translation_id: str, name: str = None,
-                                                                  matching_pattern: str = None,
-                                                                  replacement_pattern: str = None,
-                                                                  org_id: str = None) -> None:
+    def modify_aspecific_translation_pattern_for_an_organization(self, translation_id: str, name: str = None,
+                                                                 matching_pattern: str = None,
+                                                                 replacement_pattern: str = None,
+                                                                 org_id: str = None) -> None:
         """
         Modify a specific Translation Pattern for an Organization
 
@@ -1070,8 +1070,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'callRouting/translationPatterns/{translation_id}')
         super().put(url, params=params, json=body)
 
-    def create_a_translation_pattern_for_a_location(self, location_id: str, name: str, matching_pattern: str,
-                                                    replacement_pattern: str, org_id: str = None) -> str:
+    def create_atranslation_pattern_for_alocation(self, location_id: str, name: str, matching_pattern: str,
+                                                  replacement_pattern: str, org_id: str = None) -> str:
         """
         Create a Translation Pattern for a Location
 
@@ -1108,8 +1108,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = data['id']
         return r
 
-    def delete_a_specific_translation_pattern_for_a_location(self, location_id: str, translation_id: str,
-                                                             org_id: str = None) -> None:
+    def delete_aspecific_translation_pattern_for_alocation(self, location_id: str, translation_id: str,
+                                                           org_id: str = None) -> None:
         """
         Delete a specific Translation Pattern for a Location
 
@@ -1136,8 +1136,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/callRouting/translationPatterns/{translation_id}')
         super().delete(url, params=params)
 
-    def retrieve_a_specific_translation_pattern_for_a_location(self, location_id: str, translation_id: str,
-                                                               org_id: str = None) -> LocationTranslationPatternGet:
+    def retrieve_aspecific_translation_pattern_for_alocation(self, location_id: str, translation_id: str,
+                                                             org_id: str = None) -> LocationTranslationPatternGet:
         """
         Retrieve a specific Translation Pattern for a Location
 
@@ -1166,10 +1166,10 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = LocationTranslationPatternGet.model_validate(data)
         return r
 
-    def modify_a_specific_translation_pattern_for_a_location(self, location_id: str, translation_id: str,
-                                                             name: str = None, matching_pattern: str = None,
-                                                             replacement_pattern: str = None,
-                                                             org_id: str = None) -> None:
+    def modify_aspecific_translation_pattern_for_alocation(self, location_id: str, translation_id: str,
+                                                           name: str = None, matching_pattern: str = None,
+                                                           replacement_pattern: str = None,
+                                                           org_id: str = None) -> None:
         """
         Modify a specific Translation Pattern for a Location
 
@@ -1209,7 +1209,7 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'locations/{location_id}/callRouting/translationPatterns/{translation_id}')
         super().put(url, params=params, json=body)
 
-    def validate_a_dial_pattern(self, dial_patterns: list[str], org_id: str = None) -> DialPatternValidateResult:
+    def validate_adial_pattern(self, dial_patterns: list[str], org_id: str = None) -> DialPatternValidateResult:
         """
         Validate a Dial Pattern.
 
@@ -1279,8 +1279,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep('premisePstn/dialPlans')
         return self.session.follow_pagination(url=url, model=DialPlan, item_key='dialPlans', params=params)
 
-    def create_a_dial_plan(self, name: str, route_id: str, route_type: RouteType, dial_patterns: list[str] = None,
-                           org_id: str = None) -> str:
+    def create_adial_plan(self, name: str, route_id: str, route_type: RouteType, dial_patterns: list[str] = None,
+                          org_id: str = None) -> str:
         """
         Create a Dial Plan
 
@@ -1321,7 +1321,7 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = data['id']
         return r
 
-    def delete_a_dial_plan(self, dial_plan_id: str, org_id: str = None) -> None:
+    def delete_adial_plan(self, dial_plan_id: str, org_id: str = None) -> None:
         """
         Delete a Dial Plan
 
@@ -1348,7 +1348,7 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'premisePstn/dialPlans/{dial_plan_id}')
         super().delete(url, params=params)
 
-    def get_a_dial_plan(self, dial_plan_id: str, org_id: str = None) -> DialPlanGet:
+    def get_adial_plan(self, dial_plan_id: str, org_id: str = None) -> DialPlanGet:
         """
         Get a Dial Plan
 
@@ -1377,8 +1377,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = DialPlanGet.model_validate(data)
         return r
 
-    def modify_a_dial_plan(self, dial_plan_id: str, name: str, route_id: str, route_type: RouteType,
-                           org_id: str = None) -> None:
+    def modify_adial_plan(self, dial_plan_id: str, name: str, route_id: str, route_type: RouteType,
+                          org_id: str = None) -> None:
         """
         Modify a Dial Plan
 
@@ -1482,8 +1482,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep('premisePstn/routeGroups')
         return self.session.follow_pagination(url=url, model=RouteGroup, item_key='routeGroups', params=params)
 
-    def create_route_group_for_a_organization(self, name: str, local_gateways: list[LocalGateways],
-                                              org_id: str = None) -> str:
+    def create_route_group_for_aorganization(self, name: str, local_gateways: list[LocalGateways],
+                                             org_id: str = None) -> str:
         """
         Create Route Group for a Organization
 
@@ -1514,7 +1514,7 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = data['id']
         return r
 
-    def remove_a_route_group_from_an_organization(self, route_group_id: str, org_id: str = None) -> None:
+    def remove_aroute_group_from_an_organization(self, route_group_id: str, org_id: str = None) -> None:
         """
         Remove a Route Group from an Organization
 
@@ -1538,7 +1538,7 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'premisePstn/routeGroups/{route_group_id}')
         super().delete(url, params=params)
 
-    def read_a_route_group_for_a_organization(self, route_group_id: str, org_id: str = None) -> RouteGroupGet:
+    def read_aroute_group_for_aorganization(self, route_group_id: str, org_id: str = None) -> RouteGroupGet:
         """
         Read a Route Group for a Organization
 
@@ -1564,8 +1564,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = RouteGroupGet.model_validate(data)
         return r
 
-    def modify_a_route_group_for_a_organization(self, route_group_id: str, name: str,
-                                                local_gateways: list[LocalGateways], org_id: str = None) -> None:
+    def modify_aroute_group_for_aorganization(self, route_group_id: str, name: str,
+                                              local_gateways: list[LocalGateways], org_id: str = None) -> None:
         """
         Modify a Route Group for a Organization
 
@@ -1596,8 +1596,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'premisePstn/routeGroups/{route_group_id}')
         super().put(url, params=params, json=body)
 
-    def read_the_usage_of_a_routing_group(self, route_group_id: str,
-                                          org_id: str = None) -> ReadTheUsageOfARoutingGroupResponse:
+    def read_the_usage_of_arouting_group(self, route_group_id: str,
+                                         org_id: str = None) -> ReadTheUsageOfAroutingGroupResponse:
         """
         Read the Usage of a Routing Group
 
@@ -1617,19 +1617,19 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         :type route_group_id: str
         :param org_id: Organization associated with the specific route group.
         :type org_id: str
-        :rtype: :class:`ReadTheUsageOfARoutingGroupResponse`
+        :rtype: :class:`ReadTheUsageOfAroutingGroupResponse`
         """
         params: dict[str, Any] = dict()
         if org_id is not None:
             params['orgId'] = org_id
         url = self.ep(f'premisePstn/routeGroups/{route_group_id}/usage')
         data = super().get(url, params=params)
-        r = ReadTheUsageOfARoutingGroupResponse.model_validate(data)
+        r = ReadTheUsageOfAroutingGroupResponse.model_validate(data)
         return r
 
-    def read_the_call_to_extension_locations_of_a_routing_group(self, route_group_id: str, location_name: str = None,
-                                                                order: str = None, org_id: str = None,
-                                                                **params: Any) -> Generator[Customer, None, None]:
+    def read_the_call_to_extension_locations_of_arouting_group(self, route_group_id: str, location_name: str = None,
+                                                               order: str = None, org_id: str = None,
+                                                               **params: Any) -> Generator[Customer, None, None]:
         """
         Read the Call to Extension Locations of a Routing Group
 
@@ -1659,9 +1659,9 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'premisePstn/routeGroups/{route_group_id}/usageCallToExtension')
         return self.session.follow_pagination(url=url, model=Customer, item_key='locations', params=params)
 
-    def read_the_dial_plan_locations_of_a_routing_group(self, route_group_id: str, location_name: str = None,
-                                                        order: str = None, org_id: str = None,
-                                                        **params: Any) -> Generator[Customer, None, None]:
+    def read_the_dial_plan_locations_of_arouting_group(self, route_group_id: str, location_name: str = None,
+                                                       order: str = None, org_id: str = None,
+                                                       **params: Any) -> Generator[Customer, None, None]:
         """
         Read the Dial Plan Locations of a Routing Group
 
@@ -1694,9 +1694,9 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'premisePstn/routeGroups/{route_group_id}/usageDialPlan')
         return self.session.follow_pagination(url=url, model=Customer, item_key='locations', params=params)
 
-    def read_the_pstn_connection_locations_of_a_routing_group(self, route_group_id: str, location_name: str = None,
-                                                              order: str = None, org_id: str = None,
-                                                              **params: Any) -> Generator[Customer, None, None]:
+    def read_the_pstnconnection_locations_of_arouting_group(self, route_group_id: str, location_name: str = None,
+                                                            order: str = None, org_id: str = None,
+                                                            **params: Any) -> Generator[Customer, None, None]:
         """
         Read the PSTN Connection Locations of a Routing Group
 
@@ -1725,9 +1725,9 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'premisePstn/routeGroups/{route_group_id}/usagePstnConnection')
         return self.session.follow_pagination(url=url, model=Customer, item_key='locations', params=params)
 
-    def read_the_route_lists_of_a_routing_group(self, route_group_id: str, name: str = None, order: str = None,
-                                                org_id: str = None,
-                                                **params: Any) -> Generator[RouteGroupUsageRouteListGet, None, None]:
+    def read_the_route_lists_of_arouting_group(self, route_group_id: str, name: str = None, order: str = None,
+                                               org_id: str = None,
+                                               **params: Any) -> Generator[RouteGroupUsageRouteListGet, None, None]:
         """
         Read the Route Lists of a Routing Group
 
@@ -1791,7 +1791,7 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep('premisePstn/routeLists')
         return self.session.follow_pagination(url=url, model=RouteList, item_key='routeLists', params=params)
 
-    def create_a_route_list(self, name: str, location_id: str, route_group_id: str, org_id: str = None) -> str:
+    def create_aroute_list(self, name: str, location_id: str, route_group_id: str, org_id: str = None) -> str:
         """
         Create a Route List
 
@@ -1825,7 +1825,7 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = data['id']
         return r
 
-    def delete_a_route_list(self, route_list_id: str, org_id: str = None) -> None:
+    def delete_aroute_list(self, route_list_id: str, org_id: str = None) -> None:
         """
         Delete a Route List
 
@@ -1849,7 +1849,7 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'premisePstn/routeLists/{route_list_id}')
         super().delete(url, params=params)
 
-    def get_a_route_list(self, route_list_id: str, org_id: str = None) -> RouteListGet:
+    def get_aroute_list(self, route_list_id: str, org_id: str = None) -> RouteListGet:
         """
         Get a Route List
 
@@ -1875,8 +1875,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = RouteListGet.model_validate(data)
         return r
 
-    def modify_a_route_list(self, route_list_id: str, name: str = None, route_group_id: str = None,
-                            org_id: str = None) -> None:
+    def modify_aroute_list(self, route_list_id: str, name: str = None, route_group_id: str = None,
+                           org_id: str = None) -> None:
         """
         Modify a Route List
 
@@ -1909,8 +1909,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'premisePstn/routeLists/{route_list_id}')
         super().put(url, params=params, json=body)
 
-    def get_numbers_assigned_to_a_route_list(self, route_list_id: str, number: str = None, order: str = None,
-                                             org_id: str = None, **params: Any) -> Generator[str, None, None]:
+    def get_numbers_assigned_to_aroute_list(self, route_list_id: str, number: str = None, order: str = None,
+                                            org_id: str = None, **params: Any) -> Generator[str, None, None]:
         """
         Get numbers assigned to a Route List
 
@@ -2018,11 +2018,11 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep('premisePstn/trunks')
         return self.session.follow_pagination(url=url, model=Trunk, item_key='trunks', params=params)
 
-    def create_a_trunk(self, name: str, location_id: str, password: str, trunk_type: TrunkType,
-                       dual_identity_support_enabled: bool = None, device_type: str = None, address: str = None,
-                       domain: str = None, port: int = None, max_concurrent_calls: int = None,
-                       peer_identity: str = None, p_charge_info_support_policy: PChargeInfoSupportPolicyType = None,
-                       org_id: str = None) -> str:
+    def create_atrunk(self, name: str, location_id: str, password: str, trunk_type: TrunkType,
+                      dual_identity_support_enabled: bool = None, device_type: str = None, address: str = None,
+                      domain: str = None, port: int = None, max_concurrent_calls: int = None,
+                      peer_identity: str = None, p_charge_info_support_policy: PChargeInfoSupportPolicyType = None,
+                      org_id: str = None) -> str:
         """
         Create a Trunk
 
@@ -2093,8 +2093,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = data['id']
         return r
 
-    def validate_local_gateway_fqdn_and_domain_for_a_trunk(self, address: str = None, domain: str = None,
-                                                           port: int = None, org_id: str = None) -> None:
+    def validate_local_gateway_fqdnand_domain_for_atrunk(self, address: str = None, domain: str = None,
+                                                         port: int = None, org_id: str = None) -> None:
         """
         Validate Local Gateway FQDN and Domain for a Trunk
 
@@ -2134,9 +2134,9 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep('premisePstn/trunks/actions/fqdnValidation/invoke')
         super().post(url, params=params, json=body)
 
-    def validate_a_trunk(self, fqdn_address: str = None, fqdn_domain: str = None, fqdn_port: int = None,
-                         trunk_type: TrunkType = None, is_restricted_to_dedicated_instance: bool = None,
-                         peer_identity: str = None, org_id: str = None) -> None:
+    def validate_atrunk(self, fqdn_address: str = None, fqdn_domain: str = None, fqdn_port: int = None,
+                        trunk_type: TrunkType = None, is_restricted_to_dedicated_instance: bool = None,
+                        peer_identity: str = None, org_id: str = None) -> None:
         """
         Validate a Trunk
 
@@ -2214,7 +2214,7 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = TypeAdapter(list[TrunkTypeWithDeviceType]).validate_python(data['trunkTypes'])
         return r
 
-    def delete_a_trunk(self, trunk_id: str, org_id: str = None) -> None:
+    def delete_atrunk(self, trunk_id: str, org_id: str = None) -> None:
         """
         Delete a Trunk
 
@@ -2239,7 +2239,7 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'premisePstn/trunks/{trunk_id}')
         super().delete(url, params=params)
 
-    def get_a_trunk(self, trunk_id: str, org_id: str = None) -> TrunkGet:
+    def get_atrunk(self, trunk_id: str, org_id: str = None) -> TrunkGet:
         """
         Get a Trunk
 
@@ -2267,9 +2267,9 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = TrunkGet.model_validate(data)
         return r
 
-    def modify_a_trunk(self, trunk_id: str, name: str, password: str, dual_identity_support_enabled: bool = None,
-                       max_concurrent_calls: int = None,
-                       p_charge_info_support_policy: PChargeInfoSupportPolicyType = None, org_id: str = None) -> None:
+    def modify_atrunk(self, trunk_id: str, name: str, password: str, dual_identity_support_enabled: bool = None,
+                      max_concurrent_calls: int = None,
+                      p_charge_info_support_policy: PChargeInfoSupportPolicyType = None, org_id: str = None) -> None:
         """
         Modify a Trunk
 
@@ -2340,9 +2340,9 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         r = LocalGatewayUsageCount.model_validate(data)
         return r
 
-    def get_local_gateway_call_to_on_premises_extension_usage_for_a_trunk(self, trunk_id: str, order: str = None,
-                                                                          name: list[str] = None, org_id: str = None,
-                                                                          **params: Any) -> Generator[Customer, None, None]:
+    def get_local_gateway_call_to_on_premises_extension_usage_for_atrunk(self, trunk_id: str, order: str = None,
+                                                                         name: list[str] = None, org_id: str = None,
+                                                                         **params: Any) -> Generator[Customer, None, None]:
         """
         Get local gateway call to on-premises extension usage for a trunk.
 
@@ -2374,9 +2374,9 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'premisePstn/trunks/{trunk_id}/usageCallToExtension')
         return self.session.follow_pagination(url=url, model=Customer, item_key='locations', params=params)
 
-    def get_local_gateway_dial_plan_usage_for_a_trunk(self, trunk_id: str, order: str = None, name: list[str] = None,
-                                                      org_id: str = None,
-                                                      **params: Any) -> Generator[Customer, None, None]:
+    def get_local_gateway_dial_plan_usage_for_atrunk(self, trunk_id: str, order: str = None, name: list[str] = None,
+                                                     org_id: str = None,
+                                                     **params: Any) -> Generator[Customer, None, None]:
         """
         Get Local Gateway Dial Plan Usage for a Trunk.
 
@@ -2408,8 +2408,8 @@ class CallRoutingApi(ApiChild, base='telephony/config'):
         url = self.ep(f'premisePstn/trunks/{trunk_id}/usageDialPlan')
         return self.session.follow_pagination(url=url, model=Customer, item_key='dialPlans', params=params)
 
-    def get_locations_using_the_local_gateway_as_pstn_connection_routing(self, trunk_id: str,
-                                                                         org_id: str = None) -> builtins.list[Customer]:
+    def get_locations_using_the_local_gateway_as_pstnconnection_routing(self, trunk_id: str,
+                                                                        org_id: str = None) -> builtins.list[Customer]:
         """
         Get Locations Using the Local Gateway as PSTN Connection Routing.
 
