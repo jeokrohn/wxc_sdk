@@ -62,7 +62,7 @@ from wxc_sdk.all_types import *
 from wxc_sdk.as_mpe import MultipartEncoder
 from wxc_sdk.as_rest import AsRestSession
 from wxc_sdk.base import SafeEnum as Enum
-from wxc_sdk.base import to_camel, StrOrDict, dt_iso_str, enum_str
+from wxc_sdk.base import to_camel, StrOrDict, dt_iso_str, enum_str, _multipart_upload
 
 log = logging.getLogger(__name__)
 
@@ -434,7 +434,7 @@ class ClassDef:
             yield cd
 
 
-VISITED_FOR_CLASS_SOURCES = set()
+VISITED_FOR_CLASS_SOURCES = set()  # type: ignore[var-annotated]
 
 
 def class_sources(*, target: type) -> Generator[str, None, None]:

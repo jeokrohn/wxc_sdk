@@ -20,7 +20,7 @@ from wxc_sdk.all_types import *
 from wxc_sdk.as_mpe import MultipartEncoder
 from wxc_sdk.as_rest import AsRestSession
 from wxc_sdk.base import SafeEnum as Enum
-from wxc_sdk.base import to_camel, StrOrDict, dt_iso_str, enum_str
+from wxc_sdk.base import to_camel, StrOrDict, dt_iso_str, enum_str, _multipart_upload
 
 log = logging.getLogger(__name__)
 
@@ -8562,7 +8562,7 @@ class AsMeVoicemailApi(AsApiChild, base='telephony/config/people/me'):
         url = self.ep('settings/voicemail')
         await super().put(url, json=body)
 
-    async def _configure_greeting(self, *, content: Union[BufferedReader, str], upload_as: str = None, greeting_key: str):
+    async def _configure_greeting(self, *, content: BufferedReader | str, upload_as: str = None, greeting_key: str):
         """
         handle greeting upload
 
@@ -8574,24 +8574,16 @@ class AsMeVoicemailApi(AsApiChild, base='telephony/config/people/me'):
         :type upload_as: str
         :param greeting_key: 'busyGreetingUpload' or 'noAnswerGreetingUpload'
         """
-        if isinstance(content, str):
-            upload_as = os.path.basename(content)
-            content = open(content, mode='rb')
-            must_close = True
-        else:
-            must_close = False
-            # an existing reader
-            if not upload_as:
-                raise ValueError('upload_as is required')
-        encoder = MultipartEncoder({'file': (upload_as, content, 'audio/wav')})
         url = self.ep(f'settings/voicemail/actions/{greeting_key}/invoke')
-        try:
-            await self.post(url, data=encoder, headers={'Content-Type': encoder.content_type})
-        finally:
-            if must_close:
-                content.close()
+        with _multipart_upload(
+            content,
+            filename=upload_as,
+            content_type='audio/wav',
+            encoder_factory=MultipartEncoder,
+        ) as request_kwargs:
+            await self.post(url, **request_kwargs)
 
-    def upload_busy_greeting(self, content: Union[BufferedReader, str], upload_as: str = None):
+    def upload_busy_greeting(self, content: BufferedReader | str, upload_as: str = None):
         """
         Upload Voicemail Busy Greeting
 
@@ -8614,7 +8606,7 @@ class AsMeVoicemailApi(AsApiChild, base='telephony/config/people/me'):
         """
         return self._configure_greeting(content=content, upload_as=upload_as, greeting_key='busyGreetingUpload')
 
-    def upload_no_answer_greeting(self, content: Union[BufferedReader, str], upload_as: str = None):
+    def upload_no_answer_greeting(self, content: BufferedReader | str, upload_as: str = None):
         """
         Upload Voicemail No Answer Greeting
 
@@ -15293,23 +15285,16 @@ class AsCallInterceptApi(AsPersonSettingsApiChild):
             may use this parameter as the default is the same organization as the token used to access API.
         :type org_id: str
         """
-        if isinstance(content, str):
-            upload_as = os.path.basename(content)
-            content = open(content, mode='rb')
-            must_close = True
-        else:
-            must_close = False
-            # an existing reader
-            if not upload_as:
-                raise ValueError('upload_as is required')
-        encoder = MultipartEncoder({'file': (upload_as, content, 'audio/wav')})
         ep = self.f_ep(person_id=entity_id, path='actions/announcementUpload/invoke')
         params = org_id and {'orgId': org_id} or None
-        try:
-            await self.post(ep, data=encoder, headers={'Content-Type': encoder.content_type}, params=params)
-        finally:
-            if must_close:
-                content.close()
+        with _multipart_upload(
+            content,
+            filename=upload_as,
+            content_type='audio/wav',
+            params=params,
+            encoder_factory=MultipartEncoder,
+        ) as request_kwargs:
+            await self.post(ep, **request_kwargs)
         return
 
 
@@ -19716,23 +19701,16 @@ class AsVoicemailApi(AsPersonSettingsApiChild):
         :type org_id: str
         :param greeting_key: 'uploadBusyGreeting' or 'uploadNoAnswerGreeting'
         """
-        if isinstance(content, str):
-            upload_as = os.path.basename(content)
-            content = open(content, mode='rb')
-            must_close = True
-        else:
-            must_close = False
-            # an existing reader
-            if not upload_as:
-                raise ValueError('upload_as is required')
-        encoder = MultipartEncoder({'file': (upload_as, content, 'audio/wav')})
         ep = self.f_ep(entity_id, path=f'actions/{greeting_key}/invoke')
         params = org_id and {'orgId': org_id} or None
-        try:
-            await self.post(ep, data=encoder, headers={'Content-Type': encoder.content_type}, params=params)
-        finally:
-            if must_close:
-                content.close()
+        with _multipart_upload(
+            content,
+            filename=upload_as,
+            content_type='audio/wav',
+            params=params,
+            encoder_factory=MultipartEncoder,
+        ) as request_kwargs:
+            await self.post(ep, **request_kwargs)
 
     def configure_busy_greeting(
         self, entity_id: str, content: BufferedReader | str, upload_as: str = None, org_id: str = None
@@ -22862,18 +22840,11 @@ class AsAIReceptionistApi(AsApiChild, base=''):
         params: dict[str, Any] = dict()
         if org_id is not None:
             params['orgId'] = org_id
-        upload_as = os.path.basename(file)
-        content_type, _ = mimetypes.guess_type(upload_as)
-
-        if content_type is None:
-            raise ValueError(f'Could not determine content type for {upload_as!r}')
-
-        with open(file, mode='rb') as content:
-            encoder = MultipartEncoder({'file': (upload_as, content, content_type)})
-            url = self.ep(f'telephony/config/knowledgeBases/{knowledge_base_id}/documents/actions/upload/invoke')
-            data = await super().post(url, params=params, data=encoder, headers={'Content-Type': encoder.content_type})
-            r = data['id']
-            return r
+        url = self.ep(f'telephony/config/knowledgeBases/{knowledge_base_id}/documents/actions/upload/invoke')
+        with _multipart_upload(file, params=params, encoder_factory=MultipartEncoder) as request_kwargs:
+            data = await super().post(url, **request_kwargs)
+        r = data['id']
+        return r
 
     async def delete_knowledge_base_document(self, knowledge_base_id: str, document_id: str, org_id: str = None) -> None:
         """
@@ -23564,66 +23535,102 @@ class AsAnnouncementsRepositoryApi(AsApiChild, base='telephony/config'):
         url = self.ep('announcements')
         return [o async for o in self.session.follow_pagination(url=url, model=RepoAnnouncement, item_key='announcements', params=params)]
 
-    async def _upload_or_modify(self, *, url, name, file, file_uri, upload_as, params, is_upload,
-                                is_text_to_speech) -> dict:
-        if is_upload:
-            meth = super().post
-        else:
-            meth = super().put
-        if isinstance(file, str):
-            upload_as = upload_as or os.path.basename(file)
-            file = open(file, mode='rb')
-            must_close = True
-        else:
-            must_close = False
-            # an existing reader
-            if not upload_as:
-                raise ValueError('upload_as is required')
+    async def upload_announcement(
+        self,
+        name: str,
+        file_uri: str = None,
+        file: BufferedReader | str | None = None,
+        is_text_to_speech: bool = None,
+        upload_as: str = None,
+        location_id: str = None,
+        org_id: str = None,
+    ) -> str:
+        """
+        Upload a binary announcement greeting at organization or location level
 
-        if file_uri is None:
-            dt = {'name': name, 'file': (upload_as, file, 'audio/wav')}
-            if is_text_to_speech is not None:
-                dt['isTextToSpeech'] = str(is_text_to_speech).lower()
-            data = MultipartEncoder(dt)
-            ct = data.content_type
-            json = None
-        else:
-            json = {'name': name, 'fileUri': file_uri,
-                    'fileName': upload_as}
-            if is_text_to_speech is not None:
-                json['isTextToSpeech'] = str(is_text_to_speech).lower()
-            data = None
-            ct = 'application/json'
-        try:
-            data = await meth(url, data=data, json=json, headers={'Content-Type': ct}, params=params)
-        finally:
-            if must_close:
-                file.close()
-        return data
-        
+        Upload a binary file to the announcement repository at organization or location level.
 
-    async def upload_announcement(self, name: str, file_uri: str = None, file: Union[BufferedReader, str] = None,
-                            upload_as: str = None,
-                            is_text_to_speech: bool = False, location_id: str = None,
-                            org_id: str = None) -> str:
+        An admin can upload a file at an organization or location level. This file will be uploaded to the
+        announcement repository.
+
+        This API requires a full administrator auth token with a scope of spark-admin:telephony_config_write .
+
+        :param name: The announcement file name (e.g., "greeting.wav"). This is a required field.
+        :type name: str
+        :param file_uri: URI of the announcement file.
+        :type file_uri: str
+        :param file: the file to be uploaded, can be a path to a file or a buffered reader (opened file); if a
+            reader referring to an open file is passed then make sure to open the file as binary b/c otherwise the
+            content length might be calculated wrong. Must be in WAV format
+        :type file: Union[BufferedReader, str]
+        :param upload_as: filename for the content. Only required if content is a reader or if using file_uri;
+            has to be a .wav file name.
+        :type upload_as: str
+        :param is_text_to_speech: Indicates whether the announcement is text-to-speech. If omitted or set to null or
+            false, the announcement is stored as non-text-to-speech and text-to-speech metadata, such as the text,
+            voice, and language, is not retained.
+        :type is_text_to_speech: bool
+        :param location_id: Unique identifier of a location where an announcement is being created.
+        :type location_id: str
+        :param org_id: Create an announcement in this organization.
+        :type org_id: str
+        :return: id of announcement
+        :rtype: str
+
+        Examples:
+
+            .. code-block:: python
+
+                # upload a local file as announcement at the org level
+                r = api.telephony.announcements_repo.upload_announcement(name='Sample', file='sample.wav')
+
+                # upload an announcement from an open file
+                # any files-like object can be used as input.
+                # note: the upload_as parameter is required to set the file name for the upload
+                with open('sample.wav', mode='rb') as wav_file:
+                    r = api.telephony.announcements_repo.upload_announcement(name='Sample', file=wav_file,
+                                                                             upload_as='sample.wav')
+
+                # upload an announcement from content in a string
+                with open('sample.wav', mode='rb') as wav_file:
+                    data = wav_file.read()
+
+                # data now is a bytes object with the file content. As we can use files-like objects as input
+                # it's also possible to use a BytesIO as input for upload_announcement()
+                binary_file = io.BytesIO(data)
+                r = self.api.telephony.announcements_repo.upload_announcement(name='Sample', file=binary_file,
+                                                                              upload_as='from_string.wav')
+
+        """
         params = org_id and {'orgId': org_id} or None
         if location_id is None:
             url = self.ep('announcements')
         else:
             url = self.ep(f'locations/{location_id}/announcements')
-        data = await self._upload_or_modify(
-            url=url,
-            name=name,
-            file=file,
-            file_uri=file_uri,
-            upload_as=upload_as,
-            params=params,
-            is_text_to_speech=is_text_to_speech,
-            is_upload=True
-        )
-        return data["id"]
-
-        
+        if file_uri is not None:
+            if isinstance(file, str):
+                upload_as = upload_as or os.path.basename(file)
+            elif not upload_as:
+                raise ValueError('upload_as is required')
+            payload = {'name': name, 'fileUri': file_uri, 'fileName': upload_as}
+            if is_text_to_speech is not None:
+                payload['isTextToSpeech'] = str(is_text_to_speech).lower()
+            data = await super().post(url, json=payload, headers={'Content-Type': 'application/json'}, params=params)
+        else:
+            fields = {'name': name}
+            if is_text_to_speech is not None:
+                fields['isTextToSpeech'] = str(is_text_to_speech).lower()
+            with _multipart_upload(
+                file,  # type: ignore[arg-type]
+                filename=upload_as,
+                content_type='audio/wav',
+                fields=fields,
+                params=params,
+                encoder_factory=MultipartEncoder,
+            ) as request_kwargs:
+                data = await super().post(url, **request_kwargs)
+        # noinspection unbound-local-variable
+        return data['id']
 
     async def generate_upload_url(self, org_id: str = None) -> GenerateUploadUrlResponse:
         """
@@ -23736,27 +23743,81 @@ class AsAnnouncementsRepositoryApi(AsApiChild, base='telephony/config'):
             url = self.ep(f'locations/{location_id}/announcements/{announcement_id}')
         await super().delete(url=url, params=params)
 
-    async def modify(self, announcement_id: str, name: str, file_uri: str = None,
-                file: Union[BufferedReader, str] = None,
-               upload_as: str = None, is_text_to_speech: bool = None, location_id: str = None, org_id: str = None):
+    async def modify(
+        self,
+        announcement_id: str,
+        name: str,
+        file_uri: str = None,
+        file: BufferedReader | str | None = None,
+        upload_as: str = None,
+        is_text_to_speech: bool = None,
+        location_id: str = None,
+        org_id: str = None,
+    ):
+        """
+        Modify a binary announcement greeting at organization or location level
+
+        Modify an existing announcement greeting at a organization or location level.
+
+        An admin can upload a file or modify an existing file at a location level. This file will be uploaded to the
+        announcement repository.
+
+        Your request will need to be a `multipart/form-data` request rather than JSON, using the `audio/wav`
+        Content-Type.
+
+        This API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.
+
+        :param announcement_id: Unique identifier of an announcement.
+        :type announcement_id: str
+        :param name: Announcement name
+        :type name: str
+        :param file_uri: URI of the announcement file.
+        :type file_uri: str
+        :param file: the file to be uploaded, can be a path to a file or a buffered reader (opened file); if a
+            reader referring to an open file is passed then make sure to open the file as binary b/c otherwise the
+            content length might be calculated wrong
+        :type file: Union[BufferedReader, str]
+        :param upload_as: filename for the content. Only required if content is a reader or if using file_uri;
+            has to be a .wav file name.
+        :type upload_as: str
+        :param is_text_to_speech: Indicates whether the announcement is text-to-speech. If omitted or set to null or
+            false, the announcement is stored as non-text-to-speech and text-to-speech metadata, such as the text,
+            voice, and language, is not retained.
+        :type is_text_to_speech: bool
+        :param location_id: Unique identifier of a location where announcement is being deleted.
+        :type location_id: str
+        :param org_id: Modify an announcement in this organization.
+        :type org_id: str
+
+        """
         params = org_id and {'orgId': org_id} or None
         if location_id is None:
             url = self.ep(f'announcements/{announcement_id}')
         else:
             url = self.ep(f'locations/{location_id}/announcements/{announcement_id}')
-        await self._upload_or_modify(
-            url=url,
-            name=name,
-            file=file,
-            file_uri=file_uri,
-            upload_as=upload_as,
-            params=params,
-            is_text_to_speech=is_text_to_speech,
-            is_upload=False
-        )
+        if file_uri is not None:
+            if isinstance(file, str):
+                upload_as = upload_as or os.path.basename(file)
+            elif not upload_as:
+                raise ValueError('upload_as is required')
+            payload = {'name': name, 'fileUri': file_uri, 'fileName': upload_as}
+            if is_text_to_speech is not None:
+                payload['isTextToSpeech'] = str(is_text_to_speech).lower()
+            await super().put(url, json=payload, headers={'Content-Type': 'application/json'}, params=params)
+        else:
+            fields = {'name': name}
+            if is_text_to_speech is not None:
+                fields['isTextToSpeech'] = str(is_text_to_speech).lower()
+            with _multipart_upload(
+                file,  # type: ignore[arg-type]
+                filename=upload_as,
+                content_type='audio/wav',
+                fields=fields,
+                params=params,
+                encoder_factory=MultipartEncoder,
+            ) as request_kwargs:
+                await super().put(url, **request_kwargs)
         return
-
-        
 
     async def get_announcement_file_uri(self, announcement_id: str, org_id: str = None) -> str:
         """
@@ -38513,21 +38574,18 @@ class AsTelephonyDevicesApi(AsApiChild, base='telephony/config'):
         url = self.ep(f'devices/{device_id}/actions/backgroundImageUpload/invoke')
         if isinstance(file, str):
             file_name = file_name or os.path.basename(file)
-            file = open(file, mode='rb')
-            must_close = True
-        else:
-            must_close = False
-            # an existing reader
-            if not file_name:
-                raise ValueError('file_name is required')
-        encoder = MultipartEncoder(
-            {'fileName': file_name, 'file': (file_name, file, f'image/{file_name.split(".")[-1].lower()}')}
-        )
-        try:
-            data = await super().post(url, data=encoder, headers={'Content-Type': encoder.content_type}, params=params)
-        finally:
-            if must_close:
-                file.close()
+        elif not file_name:
+            raise ValueError('file_name is required')
+        content_type = f'image/{file_name.split(".")[-1].lower()}'
+        with _multipart_upload(
+            file,
+            filename=file_name,
+            content_type=content_type,
+            fields={'fileName': file_name},
+            params=params,
+            encoder_factory=MultipartEncoder,
+        ) as request_kwargs:
+            data = await super().post(url, **request_kwargs)
         r = BackgroundImage.model_validate(data)
         return r
 

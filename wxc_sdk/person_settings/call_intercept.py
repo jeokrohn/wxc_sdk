@@ -2,14 +2,13 @@
 Call intercept API
 """
 
-import os
 from io import BufferedReader
 from typing import Any, Optional
 
 from pydantic import Field
-from requests_toolbelt.multipart.encoder import MultipartEncoder
+from requests_toolbelt import MultipartEncoder
 
-from ..base import ApiModel
+from ..base import ApiModel, _multipart_upload
 from ..base import SafeEnum as Enum
 from ..common import Greeting
 from .common import PersonSettingsApiChild
@@ -236,21 +235,14 @@ class CallInterceptApi(PersonSettingsApiChild):
             may use this parameter as the default is the same organization as the token used to access API.
         :type org_id: str
         """
-        if isinstance(content, str):
-            upload_as = os.path.basename(content)
-            content = open(content, mode='rb')
-            must_close = True
-        else:
-            must_close = False
-            # an existing reader
-            if not upload_as:
-                raise ValueError('upload_as is required')
-        encoder = MultipartEncoder({'file': (upload_as, content, 'audio/wav')})
         ep = self.f_ep(person_id=entity_id, path='actions/announcementUpload/invoke')
         params = org_id and {'orgId': org_id} or None
-        try:
-            self.post(ep, data=encoder, headers={'Content-Type': encoder.content_type}, params=params)
-        finally:
-            if must_close:
-                content.close()
+        with _multipart_upload(
+            content,
+            filename=upload_as,
+            content_type='audio/wav',
+            params=params,
+            encoder_factory=MultipartEncoder,
+        ) as request_kwargs:
+            self.post(ep, **request_kwargs)
         return

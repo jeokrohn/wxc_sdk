@@ -2,13 +2,12 @@
 Voicemail API
 """
 
-import os
 from io import BufferedReader
 from typing import Any, Optional
 
 from requests_toolbelt.multipart.encoder import MultipartEncoder
 
-from ..base import ApiModel
+from ..base import ApiModel, _multipart_upload
 from ..common import (
     Greeting,
     MediaFile,
@@ -198,23 +197,16 @@ class VoicemailApi(PersonSettingsApiChild):
         :type org_id: str
         :param greeting_key: 'uploadBusyGreeting' or 'uploadNoAnswerGreeting'
         """
-        if isinstance(content, str):
-            upload_as = os.path.basename(content)
-            content = open(content, mode='rb')
-            must_close = True
-        else:
-            must_close = False
-            # an existing reader
-            if not upload_as:
-                raise ValueError('upload_as is required')
-        encoder = MultipartEncoder({'file': (upload_as, content, 'audio/wav')})
         ep = self.f_ep(entity_id, path=f'actions/{greeting_key}/invoke')
         params = org_id and {'orgId': org_id} or None
-        try:
-            self.post(ep, data=encoder, headers={'Content-Type': encoder.content_type}, params=params)
-        finally:
-            if must_close:
-                content.close()
+        with _multipart_upload(
+            content,
+            filename=upload_as,
+            content_type='audio/wav',
+            params=params,
+            encoder_factory=MultipartEncoder,
+        ) as request_kwargs:
+            self.post(ep, **request_kwargs)
 
     def configure_busy_greeting(
         self, entity_id: str, content: BufferedReader | str, upload_as: str = None, org_id: str = None

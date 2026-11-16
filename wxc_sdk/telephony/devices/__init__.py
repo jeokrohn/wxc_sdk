@@ -13,7 +13,7 @@ from pydantic import Field, TypeAdapter, field_serializer, field_validator
 from requests_toolbelt import MultipartEncoder
 
 from ...api_child import ApiChild
-from ...base import ApiModel, E164Number, enum_str, to_camel
+from ...base import ApiModel, E164Number, _multipart_upload, enum_str, to_camel
 from ...base import SafeEnum as Enum
 from ...common import (
     ApplyLineKeyTemplateAction,
@@ -1464,21 +1464,18 @@ class TelephonyDevicesApi(ApiChild, base='telephony/config'):
         url = self.ep(f'devices/{device_id}/actions/backgroundImageUpload/invoke')
         if isinstance(file, str):
             file_name = file_name or os.path.basename(file)
-            file = open(file, mode='rb')
-            must_close = True
-        else:
-            must_close = False
-            # an existing reader
-            if not file_name:
-                raise ValueError('file_name is required')
-        encoder = MultipartEncoder(
-            {'fileName': file_name, 'file': (file_name, file, f'image/{file_name.split(".")[-1].lower()}')}
-        )
-        try:
-            data = super().post(url, data=encoder, headers={'Content-Type': encoder.content_type}, params=params)
-        finally:
-            if must_close:
-                file.close()
+        elif not file_name:
+            raise ValueError('file_name is required')
+        content_type = f'image/{file_name.split(".")[-1].lower()}'
+        with _multipart_upload(
+            file,
+            filename=file_name,
+            content_type=content_type,
+            fields={'fileName': file_name},
+            params=params,
+            encoder_factory=MultipartEncoder,
+        ) as request_kwargs:
+            data = super().post(url, **request_kwargs)
         r = BackgroundImage.model_validate(data)
         return r
 

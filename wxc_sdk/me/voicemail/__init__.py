@@ -1,10 +1,10 @@
-import os
 from io import BufferedReader
-from typing import Any, Union
+from typing import Any
 
 from requests_toolbelt import MultipartEncoder
 
 from wxc_sdk.api_child import ApiChild
+from wxc_sdk.base import _multipart_upload
 
 __all__ = ['MeVoicemailApi']
 
@@ -56,7 +56,7 @@ class MeVoicemailApi(ApiChild, base='telephony/config/people/me'):
         url = self.ep('settings/voicemail')
         super().put(url, json=body)
 
-    def _configure_greeting(self, *, content: Union[BufferedReader, str], upload_as: str = None, greeting_key: str):
+    def _configure_greeting(self, *, content: BufferedReader | str, upload_as: str = None, greeting_key: str):
         """
         handle greeting upload
 
@@ -68,24 +68,16 @@ class MeVoicemailApi(ApiChild, base='telephony/config/people/me'):
         :type upload_as: str
         :param greeting_key: 'busyGreetingUpload' or 'noAnswerGreetingUpload'
         """
-        if isinstance(content, str):
-            upload_as = os.path.basename(content)
-            content = open(content, mode='rb')
-            must_close = True
-        else:
-            must_close = False
-            # an existing reader
-            if not upload_as:
-                raise ValueError('upload_as is required')
-        encoder = MultipartEncoder({'file': (upload_as, content, 'audio/wav')})
         url = self.ep(f'settings/voicemail/actions/{greeting_key}/invoke')
-        try:
-            self.post(url, data=encoder, headers={'Content-Type': encoder.content_type})
-        finally:
-            if must_close:
-                content.close()
+        with _multipart_upload(
+            content,
+            filename=upload_as,
+            content_type='audio/wav',
+            encoder_factory=MultipartEncoder,
+        ) as request_kwargs:
+            self.post(url, **request_kwargs)
 
-    def upload_busy_greeting(self, content: Union[BufferedReader, str], upload_as: str = None):
+    def upload_busy_greeting(self, content: BufferedReader | str, upload_as: str = None):
         """
         Upload Voicemail Busy Greeting
 
@@ -108,7 +100,7 @@ class MeVoicemailApi(ApiChild, base='telephony/config/people/me'):
         """
         return self._configure_greeting(content=content, upload_as=upload_as, greeting_key='busyGreetingUpload')
 
-    def upload_no_answer_greeting(self, content: Union[BufferedReader, str], upload_as: str = None):
+    def upload_no_answer_greeting(self, content: BufferedReader | str, upload_as: str = None):
         """
         Upload Voicemail No Answer Greeting
 

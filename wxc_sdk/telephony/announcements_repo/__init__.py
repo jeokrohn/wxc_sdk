@@ -14,7 +14,7 @@ from pydantic import Field
 from requests_toolbelt import MultipartEncoder
 
 from ...api_child import ApiChild
-from ...base import ApiModel
+from ...base import ApiModel, _multipart_upload
 from ...common import AnnouncementLevel, IdAndName, MediaFileType
 
 __all__ = [
@@ -173,89 +173,6 @@ class AnnouncementsRepositoryApi(ApiChild, base='telephony/config'):
         url = self.ep('announcements')
         return self.session.follow_pagination(url=url, model=RepoAnnouncement, item_key='announcements', params=params)
 
-    def _upload_or_modify(
-        self, *, url, name, file, file_uri, upload_as, params, is_upload, is_text_to_speech
-    ) -> dict[str, Any]:
-        """
-
-        :meta private:
-        """
-        """async
-    async def _upload_or_modify(self, *, url, name, file, file_uri, upload_as, params, is_upload,
-                                is_text_to_speech) -> dict:
-        if is_upload:
-            meth = super().post
-        else:
-            meth = super().put
-        if isinstance(file, str):
-            upload_as = upload_as or os.path.basename(file)
-            file = open(file, mode='rb')
-            must_close = True
-        else:
-            must_close = False
-            # an existing reader
-            if not upload_as:
-                raise ValueError('upload_as is required')
-
-        if file_uri is None:
-            dt = {'name': name, 'file': (upload_as, file, 'audio/wav')}
-            if is_text_to_speech is not None:
-                dt['isTextToSpeech'] = str(is_text_to_speech).lower()
-            data = MultipartEncoder(dt)
-            ct = data.content_type
-            json = None
-        else:
-            json = {'name': name, 'fileUri': file_uri,
-                    'fileName': upload_as}
-            if is_text_to_speech is not None:
-                json['isTextToSpeech'] = str(is_text_to_speech).lower()
-            data = None
-            ct = 'application/json'
-        try:
-            data = await meth(url, data=data, json=json, headers={'Content-Type': ct}, params=params)
-        finally:
-            if must_close:
-                file.close()
-        return data
-        """
-        if is_upload:
-            meth = super().post
-        else:
-            meth = super().put
-        if isinstance(file, str):
-            upload_as = upload_as or os.path.basename(file)
-            file = open(file, mode='rb')
-            must_close = True
-        else:
-            must_close = False
-            # an existing reader
-            if not upload_as:
-                raise ValueError('upload_as is required')
-
-        if file_uri is None:
-            dt = {'name': name, 'file': (upload_as, file, 'audio/wav')}
-            if is_text_to_speech is not None:
-                dt['isTextToSpeech'] = str(is_text_to_speech).lower()
-            data = MultipartEncoder(dt)
-            ct = data.content_type
-            json = None
-        else:
-            json = {
-                'name': name,
-                'fileUri': file_uri,
-                'fileName': upload_as,
-            }
-            if is_text_to_speech is not None:
-                json['isTextToSpeech'] = str(is_text_to_speech).lower()
-            data = None
-            ct = 'application/json'
-        try:
-            data = meth(url, data=data, json=json, headers={'Content-Type': ct}, params=params)
-        finally:
-            if must_close:
-                file.close()
-        return data  # type: ignore[return-value]
-
     def upload_announcement(
         self,
         name: str,
@@ -323,45 +240,35 @@ class AnnouncementsRepositoryApi(ApiChild, base='telephony/config'):
                                                                               upload_as='from_string.wav')
 
         """
-        """async
-    async def upload_announcement(self, name: str, file_uri: str = None, file: Union[BufferedReader, str] = None,
-                            upload_as: str = None,
-                            is_text_to_speech: bool = False, location_id: str = None,
-                            org_id: str = None) -> str:
         params = org_id and {'orgId': org_id} or None
         if location_id is None:
             url = self.ep('announcements')
         else:
             url = self.ep(f'locations/{location_id}/announcements')
-        data = await self._upload_or_modify(
-            url=url,
-            name=name,
-            file=file,
-            file_uri=file_uri,
-            upload_as=upload_as,
-            params=params,
-            is_text_to_speech=is_text_to_speech,
-            is_upload=True
-        )
-        return data["id"]
-
-        """
-        params = org_id and {'orgId': org_id} or None
-        if location_id is None:
-            url = self.ep('announcements')
+        if file_uri is not None:
+            if isinstance(file, str):
+                upload_as = upload_as or os.path.basename(file)
+            elif not upload_as:
+                raise ValueError('upload_as is required')
+            payload = {'name': name, 'fileUri': file_uri, 'fileName': upload_as}
+            if is_text_to_speech is not None:
+                payload['isTextToSpeech'] = str(is_text_to_speech).lower()
+            data = super().post(url, json=payload, headers={'Content-Type': 'application/json'}, params=params)
         else:
-            url = self.ep(f'locations/{location_id}/announcements')
-        data = self._upload_or_modify(
-            url=url,
-            name=name,
-            file=file,
-            file_uri=file_uri,
-            upload_as=upload_as,
-            is_text_to_speech=is_text_to_speech,
-            params=params,
-            is_upload=True,
-        )
-        return data['id']  # type: ignore[no-any-return]
+            fields = {'name': name}
+            if is_text_to_speech is not None:
+                fields['isTextToSpeech'] = str(is_text_to_speech).lower()
+            with _multipart_upload(
+                file,  # type: ignore[arg-type]
+                filename=upload_as,
+                content_type='audio/wav',
+                fields=fields,
+                params=params,
+                encoder_factory=MultipartEncoder,
+            ) as request_kwargs:
+                data = super().post(url, **request_kwargs)
+        # noinspection unbound-local-variable
+        return data['id']
 
     def generate_upload_url(self, org_id: str = None) -> GenerateUploadUrlResponse:
         """
@@ -521,43 +428,33 @@ class AnnouncementsRepositoryApi(ApiChild, base='telephony/config'):
         :type org_id: str
 
         """
-        """async
-    async def modify(self, announcement_id: str, name: str, file_uri: str = None,
-                file: Union[BufferedReader, str] = None,
-               upload_as: str = None, is_text_to_speech: bool = None, location_id: str = None, org_id: str = None):
         params = org_id and {'orgId': org_id} or None
         if location_id is None:
             url = self.ep(f'announcements/{announcement_id}')
         else:
             url = self.ep(f'locations/{location_id}/announcements/{announcement_id}')
-        await self._upload_or_modify(
-            url=url,
-            name=name,
-            file=file,
-            file_uri=file_uri,
-            upload_as=upload_as,
-            params=params,
-            is_text_to_speech=is_text_to_speech,
-            is_upload=False
-        )
-        return
-
-        """
-        params = org_id and {'orgId': org_id} or None
-        if location_id is None:
-            url = self.ep(f'announcements/{announcement_id}')
+        if file_uri is not None:
+            if isinstance(file, str):
+                upload_as = upload_as or os.path.basename(file)
+            elif not upload_as:
+                raise ValueError('upload_as is required')
+            payload = {'name': name, 'fileUri': file_uri, 'fileName': upload_as}
+            if is_text_to_speech is not None:
+                payload['isTextToSpeech'] = str(is_text_to_speech).lower()
+            super().put(url, json=payload, headers={'Content-Type': 'application/json'}, params=params)
         else:
-            url = self.ep(f'locations/{location_id}/announcements/{announcement_id}')
-        self._upload_or_modify(
-            url=url,
-            name=name,
-            file=file,
-            file_uri=file_uri,
-            upload_as=upload_as,
-            params=params,
-            is_upload=False,
-            is_text_to_speech=is_text_to_speech,
-        )
+            fields = {'name': name}
+            if is_text_to_speech is not None:
+                fields['isTextToSpeech'] = str(is_text_to_speech).lower()
+            with _multipart_upload(
+                file,  # type: ignore[arg-type]
+                filename=upload_as,
+                content_type='audio/wav',
+                fields=fields,
+                params=params,
+                encoder_factory=MultipartEncoder,
+            ) as request_kwargs:
+                super().put(url, **request_kwargs)
         return
 
     def get_announcement_file_uri(self, announcement_id: str, org_id: str = None) -> str:

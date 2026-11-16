@@ -1,6 +1,4 @@
 import builtins
-import mimetypes
-import os
 from collections.abc import Generator
 from datetime import datetime
 from typing import Any, Optional
@@ -9,9 +7,15 @@ from pydantic import Field, TypeAdapter
 from requests_toolbelt import MultipartEncoder
 
 from wxc_sdk.api_child import ApiChild
-from wxc_sdk.base import ApiModel
+from wxc_sdk.base import ApiModel, _multipart_upload
 from wxc_sdk.base import SafeEnum as Enum
-from wxc_sdk.common import AlternateNumber, AnnAudioFile, DirectLineCallerIdNameSelection, Greeting, IdAndName
+from wxc_sdk.common import (
+    AlternateNumber,
+    AnnAudioFile,
+    DirectLineCallerIdNameSelection,
+    Greeting,
+    IdAndName,
+)
 from wxc_sdk.person_settings.available_numbers import AvailableNumber
 
 __all__ = [
@@ -964,18 +968,11 @@ class AIReceptionistApi(ApiChild, base=''):
         params: dict[str, Any] = dict()
         if org_id is not None:
             params['orgId'] = org_id
-        upload_as = os.path.basename(file)
-        content_type, _ = mimetypes.guess_type(upload_as)
-
-        if content_type is None:
-            raise ValueError(f'Could not determine content type for {upload_as!r}')
-
-        with open(file, mode='rb') as content:
-            encoder = MultipartEncoder({'file': (upload_as, content, content_type)})
-            url = self.ep(f'telephony/config/knowledgeBases/{knowledge_base_id}/documents/actions/upload/invoke')
-            data = super().post(url, params=params, data=encoder, headers={'Content-Type': encoder.content_type})
-            r = data['id']
-            return r
+        url = self.ep(f'telephony/config/knowledgeBases/{knowledge_base_id}/documents/actions/upload/invoke')
+        with _multipart_upload(file, params=params, encoder_factory=MultipartEncoder) as request_kwargs:
+            data = super().post(url, **request_kwargs)
+        r = data['id']
+        return r
 
     def delete_knowledge_base_document(self, knowledge_base_id: str, document_id: str, org_id: str = None) -> None:
         """

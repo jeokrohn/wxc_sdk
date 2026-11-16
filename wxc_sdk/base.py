@@ -2,8 +2,15 @@ import base64
 import logging
 import os
 import re
+from collections.abc import Callable, Iterator, Mapping
+from contextlib import contextmanager
 from datetime import datetime
-from typing import Annotated, Any, Optional, Self, TypeVar, Union
+from mimetypes import guess_type
+
+# noinspection protected-member
+from os import PathLike, fspath
+from os.path import basename
+from typing import Annotated, Any, BinaryIO, Optional, Self, TypeVar
 
 from aenum import Enum, extend_enum
 from dateutil import tz
@@ -25,12 +32,121 @@ __all__ = [
     'E164Number',
 ]
 
-StrOrDict = Union[str, dict[str, Any]]
+StrOrDict = str | dict[str, Any]
 
 log = logging.getLogger(__name__)
 
 # maximum wait time for 429 retries
 RETRY_429_MAX_WAIT = 60
+
+
+@contextmanager
+def _multipart_upload(
+    file: str | PathLike[str] | BinaryIO,
+    *,
+    filename: Optional[str] = None,
+    content_type: Optional[str] = None,
+    field_name: str = 'file',
+    fields: Optional[Mapping[str, Any]] = None,
+    params: Optional[Mapping[str, Any]] = None,
+    encoder_factory: Callable[[dict[str, Any]], Any],
+) -> Iterator[dict[str, Any]]:
+    """Prepare multipart request arguments and manage the uploaded file's lifetime.
+
+    The context manager builds a multipart encoder for one file part and any additional form
+    fields. Its yielded keyword arguments can be passed directly
+    to a request method such as ``post`` or ``put``. Keep the request inside the ``with`` block:
+    the encoder reads the stream as the request is sent, and a path-backed stream is closed
+    as soon as the block exits. A caller-provided stream is never closed by this helper.
+
+    The multipart filename is the explicit ``filename`` when provided. Otherwise, it is the
+    basename of a path input or the basename of the stream's ``name`` attribute. MIME type
+    inference uses that resolved multipart filename. An explicit ``content_type`` takes
+    precedence and avoids inference, which is useful when an endpoint requires a specific
+    MIME type for a file extension that may map differently on the local system.
+
+    Additional ``fields`` are copied into the multipart form without converting their values.
+    They may not contain ``field_name``, since that would replace the uploaded file part.
+    ``params`` are returned unchanged for use as the request's query parameters.
+    ``encoder_factory`` constructs the multipart body and must match the HTTP client that will
+    consume it. Synchronous methods should pass ``requests_toolbelt.MultipartEncoder``;
+    asynchronous methods should pass ``wxc_sdk.as_mpe.MultipartEncoder``.
+
+    Example::
+
+        from requests_toolbelt import MultipartEncoder
+
+        with _multipart_upload(
+            file_path,
+            content_type='audio/wav',
+            fields={'name': 'Greeting'},
+            params={'orgId': org_id},
+            encoder_factory=MultipartEncoder,
+        ) as request_kwargs:
+            response = self.post(url, **request_kwargs)
+
+    :param file: Path to the file or caller-owned binary stream to upload.
+    :type file: str | os.PathLike[str] | typing.BinaryIO
+    :param filename: Optional name to send in the multipart file part. If omitted, infer it
+        from the path or the stream's ``name`` attribute.
+    :type filename: str | None
+    :param content_type: Optional MIME type override. If omitted, infer the type from the
+        resolved multipart filename.
+    :type content_type: str | None
+    :param field_name: Name of the multipart field carrying the file; defaults to ``file``.
+    :type field_name: str
+    :param fields: Additional multipart fields. Their values are passed to the encoder as-is.
+    :type fields: collections.abc.Mapping[str, typing.Any] | None
+    :param params: Query parameters to include in the request call.
+    :type params: collections.abc.Mapping[str, typing.Any] | None
+    :param encoder_factory: Callable that builds a multipart encoder from the field mapping.
+    :type encoder_factory: collections.abc.Callable[[dict[str, typing.Any]], typing.Any]
+    :yield: Request keyword arguments containing the multipart ``data``, its ``Content-Type``
+        ``headers``, and the query ``params``.
+    :yields: dict[str, typing.Any]
+    :raises ValueError: If no filename can be determined, MIME inference fails, or an
+        additional field conflicts with ``field_name``.
+    :raises OSError: If opening a path input fails.
+    :side effect: Opens path inputs in binary mode and closes them when the context exits;
+        caller-provided streams remain open.
+    """
+    # Only close streams created here; ownership of caller-provided streams stays with them.
+    is_path = isinstance(file, (str, PathLike))
+    stream = open(fspath(file), 'rb') if is_path else file  # type: ignore[arg-type]
+    try:
+        resolved_filename = filename
+        if resolved_filename is None:
+            source_name = fspath(file) if is_path else getattr(stream, 'name', None)  # type: ignore[arg-type]
+            if isinstance(source_name, (str, PathLike)):
+                resolved_filename = basename(fspath(source_name))
+        if not resolved_filename:
+            raise ValueError('A filename is required when it cannot be inferred from the input')
+
+        resolved_content_type = content_type
+        if resolved_content_type is None:
+            # Infer against the filename sent to the server, including an explicit override.
+            resolved_content_type, _ = guess_type(resolved_filename)
+        if resolved_content_type is None:
+            raise ValueError(f'Could not determine content type for {resolved_filename!r}')
+
+        # Copy fields so building the request never mutates a mapping owned by the caller.
+        multipart_fields = dict(fields or {})
+        if field_name in multipart_fields:
+            # A duplicate key would silently replace the file part in the encoder's mapping.
+            raise ValueError(f'Additional multipart fields cannot replace the file field {field_name!r}')
+        multipart_fields[field_name] = (resolved_filename, stream, resolved_content_type)
+
+        encoder = encoder_factory(multipart_fields)
+        # MultipartEncoder reads the stream lazily, so the caller must send the request in this context.
+        yield {
+            'data': encoder,
+            'headers': {'Content-Type': encoder.content_type},
+            'params': params,
+        }
+    finally:
+        if is_path:
+            # noinspection unresolved-references
+            stream.close()
 
 
 class SafeEnum(Enum):  # type: ignore[misc]
@@ -52,7 +168,7 @@ class SafeEnum(Enum):  # type: ignore[misc]
             return extend_enum(cls, value, value)
 
 
-def enum_str(enum_or_str: Union[Enum, str]) -> str:
+def enum_str(enum_or_str: Enum | str) -> str:
     """
     return str value of enum or string
 
