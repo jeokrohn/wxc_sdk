@@ -1,0 +1,3 @@
+interface:
+  display_name: "Webex SDK Sync"
+  short_description: "Sync Webex API changes into the synchronous SDK"
