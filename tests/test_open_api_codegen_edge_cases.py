@@ -77,16 +77,17 @@ def _operation(
     return operation
 
 
-def _generate(tmp_path: Path, spec: dict[str, Any]) -> tuple[OACodeGenerator, str]:
+def _generate(tmp_path: Path, spec: dict[str, Any], *, body_style: str = 'args') -> tuple[OACodeGenerator, str]:
     """Generate and normalize Python source for a synthetic OpenAPI document.
 
     :param tmp_path: Pytest-provided temporary directory.
     :param spec: OpenAPI document to generate.
+    :param body_style: Request-body presentation style passed to the generator.
     :return: Generator instance and complete generated source.
     """
     spec_path = tmp_path / 'spec.json'
     spec_path.write_text(json.dumps(spec), encoding='utf-8')
-    generator = OACodeGenerator()
+    generator = OACodeGenerator(body_style=body_style)
     generator.add_open_api_spec(
         OpenApiSpecInfo(
             api_name='edge-case-test',
@@ -459,6 +460,155 @@ def test_divergent_request_media_types_are_rejected(tmp_path: Path) -> None:
     )
 
     with pytest.raises(ValueError, match='different schemas or encodings'):
+        _generate(tmp_path, spec)
+
+
+def test_multipart_request_generates_file_upload_and_form_fields(tmp_path: Path) -> None:
+    """Generate a multipart upload using the sync SDK helper and declared part MIME type.
+
+    :param tmp_path: Pytest-provided temporary directory.
+    :return: None.
+    """
+    request_body = {
+        'required': True,
+        'content': {
+            'multipart/form-data': {
+                'schema': {
+                    'type': 'object',
+                    'required': ['file', 'displayName'],
+                    'properties': {
+                        'file': {'type': 'string', 'format': 'binary'},
+                        'displayName': {'type': 'string'},
+                        'enabled': {'type': 'boolean'},
+                    },
+                },
+                'encoding': {'file': {'contentType': 'audio/wav'}},
+            }
+        },
+    }
+    spec = _minimal_spec(
+        {},
+        {'/uploads': {'post': _operation('uploadFile', request_body=request_body)}},
+    )
+
+    generator, source = _generate(tmp_path, spec)
+    endpoint = next(endpoint for _, endpoint in generator.all_endpoints())
+
+    assert endpoint.multipart_file_field == 'file'
+    assert endpoint.multipart_file_content_type == 'audio/wav'
+    assert 'from requests_toolbelt import MultipartEncoder' in source
+    assert 'from wxc_sdk.base import ApiModel, _multipart_upload, dt_iso_str, enum_str' in source
+    assert 'file: Union[str, PathLike[str], BinaryIO]' in source
+    assert 'filename: str = None' in source
+    assert "fields['displayName'] = display_name" in source
+    assert 'if enabled is not None:' in source
+    assert "content_type='audio/wav'" in source
+    assert 'encoder_factory=MultipartEncoder' in source
+    assert 'super().post(url, **request_kwargs)' in source
+    assert 'json=body' not in source
+
+
+def test_multipart_request_omits_content_type_when_oas_encoding_is_absent(tmp_path: Path) -> None:
+    """Let the multipart helper infer a file MIME type when OAS encoding omits it.
+
+    :param tmp_path: Pytest-provided temporary directory.
+    :return: None.
+    """
+    request_body = {
+        'required': True,
+        'content': {
+            'multipart/form-data': {
+                'schema': {
+                    'type': 'object',
+                    'required': ['upload'],
+                    'properties': {'upload': {'type': 'string', 'format': 'binary'}},
+                }
+            }
+        },
+    }
+    spec = _minimal_spec(
+        {},
+        {'/uploads': {'post': _operation('uploadFile', request_body=request_body)}},
+    )
+
+    _, source = _generate(tmp_path, spec)
+
+    assert "field_name='upload'" in source
+    assert 'content_type=' not in source
+    assert 'filename=filename' in source
+    assert 'params=params' in source
+
+
+def test_multipart_request_keeps_file_argument_with_model_body_style(tmp_path: Path) -> None:
+    """Keep multipart fields as method arguments when model body style is selected.
+
+    :param tmp_path: Pytest-provided temporary directory.
+    :return: None.
+    """
+    request_body = {
+        'required': True,
+        'content': {
+            'multipart/form-data': {
+                'schema': {
+                    'type': 'object',
+                    'required': ['file'],
+                    'properties': {
+                        'file': {'type': 'string', 'format': 'binary'},
+                        'label': {'type': 'string'},
+                    },
+                }
+            }
+        },
+    }
+    spec = _minimal_spec(
+        {},
+        {'/uploads': {'post': _operation('uploadFile', request_body=request_body)}},
+    )
+
+    _, source = _generate(tmp_path, spec, body_style='model')
+
+    assert 'file: Union[str, PathLike[str], BinaryIO]' in source
+    assert 'settings:' not in source
+    assert 'with _multipart_upload(' in source
+
+
+@pytest.mark.parametrize(
+    ('properties', 'required', 'binary_count'),
+    [
+        ({'label': {'type': 'string'}}, [], 0),
+        (
+            {
+                'first': {'type': 'string', 'format': 'binary'},
+                'second': {'type': 'string', 'format': 'binary'},
+            },
+            ['first', 'second'],
+            2,
+        ),
+    ],
+)
+def test_multipart_request_rejects_unsupported_binary_field_counts(
+    tmp_path: Path, properties: dict[str, Any], required: list[str], binary_count: int
+) -> None:
+    """Reject multipart schemas that do not have exactly one binary property.
+
+    :param tmp_path: Pytest-provided temporary directory.
+    :param properties: Schema properties for the request body.
+    :param required: Required schema property names.
+    :param binary_count: Expected count reported by the generator.
+    :return: None.
+    """
+    request_body = {
+        'required': True,
+        'content': {
+            'multipart/form-data': {'schema': {'type': 'object', 'properties': properties, 'required': required}}
+        },
+    }
+    spec = _minimal_spec(
+        {},
+        {'/uploads': {'post': _operation('uploadFile', request_body=request_body)}},
+    )
+
+    with pytest.raises(ValueError, match=rf'uploadFile.*found {binary_count}'):
         _generate(tmp_path, spec)
 
 

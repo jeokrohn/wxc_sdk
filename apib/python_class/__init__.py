@@ -285,6 +285,18 @@ class Parameter:
             f"mode='json', by_alias=True, exclude_none=True)"
         )
 
+    def source_for_multipart_field_init(self) -> Generator[str, None, None]:
+        """Yield code that adds this value unchanged to a multipart fields mapping.
+
+        :return: Generated assignment, guarded by a non-``None`` check when optional.
+        :rtype: Generator[str, None, None]
+        """
+        if self.optional:
+            yield f'if {self.python_name} is not None:'
+            yield f"    fields['{self.name}'] = {self.python_name}"
+        else:
+            yield f"fields['{self.name}'] = {self.python_name}"
+
 
 class SourceIO(StringIO):
     def __init__(self):
@@ -306,7 +318,8 @@ class Endpoint:
     ``result_referenced_class`` remains the legacy primary response reference.
     ``result_referenced_classes`` carries every class needed by compound result types.
     ``request_media_type`` and ``body_is_raw`` preserve request serialization choices
-    made while resolving the OpenAPI operation.
+    made while resolving the OpenAPI operation. Multipart endpoints also retain the file
+    field name and its declared part content type for source generation.
     """
 
     # python name for the method
@@ -338,8 +351,11 @@ class Endpoint:
     #   'model'  – single model-instance parameter (body_parameter is ignored)
     #   'hybrid' – optional model instance + individual kwargs; model takes priority if supplied
     body_style: str = field(default='args', repr=False)
-    # selected request content type; non-default JSON variants are emitted explicitly
+    # selected request content type for JSON or multipart serialization
     request_media_type: Optional[str] = field(default=None, repr=False)
+    # OAS field name and part media type for multipart file uploads
+    multipart_file_field: Optional[str] = field(default=None, repr=False)
+    multipart_file_content_type: Optional[str] = field(default=None, repr=False)
     # true when body_parameter contains one complete scalar, array, or free-form request value
     body_is_raw: bool = field(default=False, repr=False)
     # python type for result
@@ -456,8 +472,11 @@ class Endpoint:
         return (p for p in self.href_parameter if p.name not in p_filter)
 
     def parameters_for_args(self) -> Generator[Parameter, None, None]:
-        """
-        Generator for parameters in order required for method arguments
+        """Yield method arguments in required-first order, including multipart metadata.
+
+        :return: Endpoint arguments ordered with required parameters first and optional
+            organization identifiers last.
+        :rtype: Generator[Parameter, None, None]
         """
         # order
         #   * mandatory parameters; href before body
@@ -504,6 +523,17 @@ class Endpoint:
                 org_id = p
                 continue
             yield p
+        if self.multipart_file_field:
+            yield Parameter(
+                name='filename',
+                python_type='str',
+                referenced_class=None,
+                docstring='Filename to use for an unnamed file stream.',
+                sample=None,
+                optional=True,
+                url_parameter=False,
+                registry=self.registry,
+            )
         # out orgId parameter to the end
         if org_id:
             yield org_id
@@ -525,6 +555,42 @@ class Endpoint:
         if media_type and media_type.startswith('application/') and media_type.endswith('+json'):
             return media_type
         return None
+
+    def source_result_conversion(self, source: SourceIO) -> None:
+        """Write response conversion code for a non-paginated endpoint.
+
+        :param source: Destination for generated endpoint source.
+        :type source: SourceIO
+        :return: None.
+        """
+        if not self.result:
+            return
+        if self.result != self.result_referenced_class:
+            # complex return type -> need to use TypeAdapter
+            source.print(f'r = TypeAdapter({self.result}).validate_python(data)')
+        else:
+            # simple return type
+            if not (sra := self.single_result_attribute):
+                # not a single result attribute -> need to deserialize for result
+                source.print(f'r = {self.result}.model_validate(data)')
+            else:
+                # single result attribute->instead of deserializing the result type we take the value of the
+                # attribute and deserialize that .. if needed
+                if not sra.referenced_class:
+                    # no need to parse anything, just pick the value from the data
+                    source.print(f"r = data['{sra.name}']")
+                else:
+                    # single result attribute is not a simple Python type -> we need deserialization
+                    if sra.referenced_class == sra.python_type:
+                        result_class = self.registry.get(sra.referenced_class)
+                        result_class: PythonClass
+                        if result_class.is_enum:
+                            source.print(f"r = {sra.python_type}(data['{sra.name}'])")
+                        else:
+                            source.print(f"r = {sra.python_type}.model_validate(data['{sra.name}'])")
+                    else:
+                        source.print(f"r = TypeAdapter({sra.python_type}).validate_python(data['{sra.name}'])")
+        source.print('return r')
 
     @property
     def single_result_attribute(self) -> Optional['Attribute']:
@@ -721,8 +787,26 @@ class Endpoint:
 
         JSON-compatible request bodies use ``json=``. A selected ``application/*+json``
         variant is forwarded explicitly so the REST layer emits the required content type.
+        Multipart bodies are sent inside the `_multipart_upload` context so file streams
+        remain open until the request has consumed them.
         """
-        if pa := self.paginated:
+        if self.multipart_file_field:
+            file_parameter = next(p for p in self.body_parameter if p.name == self.multipart_file_field)
+            call_line = f'super().{self.method.lower()}(url, **request_kwargs)'
+            if self.result:
+                call_line = f'data = {call_line}'
+            source.print('with _multipart_upload(')
+            source.print(f'    {file_parameter.python_name},')
+            source.print('    filename=filename,')
+            if self.multipart_file_content_type:
+                source.print(f'    content_type={self.multipart_file_content_type!r},')
+            source.print(f'    field_name={self.multipart_file_field!r},')
+            source.print('    fields=fields,')
+            source.print('    params=params,')
+            source.print('    encoder_factory=MultipartEncoder,')
+            source.print(') as request_kwargs:')
+            source.print(f'    {call_line}')
+        elif pa := self.paginated:
             # return self.session.follow_pagination(url=ep, model=Person, params=params)
             call_line = (
                 f"return self.session.follow_pagination(url=url, model={pa.referenced_class}, item_key='{pa.name}'"
@@ -751,34 +835,8 @@ class Endpoint:
             call_line = f'{call_line})'
             source.print(call_line)
 
-            # parse result
-            if self.result:
-                if self.result != self.result_referenced_class:
-                    # complex return type -> need to use TypeAdapter
-                    source.print(f'r = TypeAdapter({self.result}).validate_python(data)')
-                else:
-                    # simple return type
-                    if not (sra := self.single_result_attribute):
-                        # not a single result attribute -> need to deserialize for result
-                        source.print(f'r = {self.result}.model_validate(data)')
-                    else:
-                        # single result attribute->instead of deserializing the result type we take the value of the
-                        # attribute and deserialize that .. if needed
-                        if not sra.referenced_class:
-                            # no need to parse anything, just pick the return value from the data
-                            source.print(f"r = data['{sra.name}']")
-                        else:
-                            # single result attribute is not a simple Python type -> we need deserialization
-                            if sra.referenced_class == sra.python_type:
-                                result_class = self.registry.get(sra.referenced_class)
-                                result_class: PythonClass
-                                if result_class.is_enum:
-                                    source.print(f"r = {sra.python_type}(data['{sra.name}'])")
-                                else:
-                                    source.print(f"r = {sra.python_type}.model_validate(data['{sra.name}'])")
-                            else:
-                                source.print(f"r = TypeAdapter({sra.python_type}).validate_python(data['{sra.name}'])")
-                source.print('return r')
+        if not self.paginated:
+            self.source_result_conversion(source)
 
     def source(self, base: str, class_names: set[str]) -> str:
         """
@@ -797,7 +855,7 @@ class Endpoint:
         self.source_docstring(source)
 
         # code to prepare params (only href params which are not URL params
-        if self.params_required:
+        if self.params_required or self.multipart_file_field:
             if not self.paginated:
                 # methods with pagination have a **params argument
                 source.print('params: dict[str, Any] = dict()')
@@ -808,7 +866,13 @@ class Endpoint:
                 list(map(source.print, p.source_for_param_init()))
 
         # prepare body
-        if self.body_class_name and self.body_style == 'model':
+        if self.multipart_file_field:
+            source.print('fields: dict[str, Any] = dict()')
+            for parameter in self.body_parameter:
+                if parameter.name == self.multipart_file_field:
+                    continue
+                list(map(source.print, parameter.source_for_multipart_field_init()))
+        elif self.body_class_name and self.body_style == 'model':
             # body comes from a model-instance parameter via its named method (post() or put())
             source.print(f'body = settings.{self.body_method_name}()')
         elif self.body_class_name and self.body_style == 'hybrid':

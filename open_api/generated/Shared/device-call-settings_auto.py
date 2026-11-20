@@ -4,13 +4,15 @@ import builtins
 from collections.abc import Generator
 from datetime import datetime
 from json import loads
-from typing import Optional, Union, Any
+from os import PathLike
+from typing import BinaryIO, Optional, Union, Any
 
 from dateutil.parser import isoparse
 from pydantic import Field, TypeAdapter
+from requests_toolbelt import MultipartEncoder
 
 from wxc_sdk.api_child import ApiChild
-from wxc_sdk.base import ApiModel, dt_iso_str, enum_str
+from wxc_sdk.base import ApiModel, _multipart_upload, dt_iso_str, enum_str
 from wxc_sdk.base import SafeEnum as Enum
 
 
@@ -2625,7 +2627,8 @@ class DeviceCallSettingsApi(ApiChild, base='telephony/config'):
         url = self.ep(f'devices/{device_id}/actions/applyChanges/invoke')
         super().post(url, params=params)
 
-    def upload_adevice_background_image(self, device_id: str, file: str, file_name: str,
+    def upload_adevice_background_image(self, device_id: str, file: Union[str, PathLike[str], BinaryIO],
+                                        file_name: str, filename: str = None,
                                         org_id: str = None) -> UploadAdeviceBackgroundImageResponse:
         """
         Upload a Device Background Image
@@ -2648,9 +2651,11 @@ class DeviceCallSettingsApi(ApiChild, base='telephony/config'):
         :param device_id: Unique identifier for the device.
         :type device_id: str
         :param file: The image file to upload. Must be in `.jpeg` or `.png` format. Maximum file size is 625 KB.
-        :type file: str
+        :type file: Union[str, PathLike[str], BinaryIO]
         :param file_name: The name of the image file being uploaded.
         :type file_name: str
+        :param filename: Filename to use for an unnamed file stream.
+        :type filename: str
         :param org_id: Uploads the image in this organization.
         :type org_id: str
         :rtype: :class:`UploadAdeviceBackgroundImageResponse`
@@ -2658,11 +2663,18 @@ class DeviceCallSettingsApi(ApiChild, base='telephony/config'):
         params: dict[str, Any] = dict()
         if org_id is not None:
             params['orgId'] = org_id
-        body: dict[str, Any] = dict()
-        body['file'] = file
-        body['fileName'] = file_name
+        fields: dict[str, Any] = dict()
+        fields['fileName'] = file_name
         url = self.ep(f'devices/{device_id}/actions/backgroundImageUpload/invoke')
-        data = super().post(url, params=params, json=body)
+        with _multipart_upload(
+            file,
+            filename=filename,
+            field_name='file',
+            fields=fields,
+            params=params,
+            encoder_factory=MultipartEncoder,
+        ) as request_kwargs:
+            data = super().post(url, **request_kwargs)
         r = UploadAdeviceBackgroundImageResponse.model_validate(data)
         return r
 

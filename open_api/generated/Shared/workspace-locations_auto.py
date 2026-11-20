@@ -4,13 +4,15 @@ import builtins
 from collections.abc import Generator
 from datetime import datetime
 from json import loads
-from typing import Optional, Union, Any
+from os import PathLike
+from typing import BinaryIO, Optional, Union, Any
 
 from dateutil.parser import isoparse
 from pydantic import Field, TypeAdapter
+from requests_toolbelt import MultipartEncoder
 
 from wxc_sdk.api_child import ApiChild
-from wxc_sdk.base import ApiModel, dt_iso_str, enum_str
+from wxc_sdk.base import ApiModel, _multipart_upload, dt_iso_str, enum_str
 from wxc_sdk.base import SafeEnum as Enum
 
 

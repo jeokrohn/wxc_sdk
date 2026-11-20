@@ -72,12 +72,18 @@ class _ResolvedRequestBody:
     :type body_is_raw: bool
     :param schema: Effective schema after resolving a component reference.
     :type schema: Optional[OASchemaProperty]
+    :param multipart_file_field: OAS property name carrying the multipart file, when applicable.
+    :type multipart_file_field: Optional[str]
+    :param multipart_file_content_type: Declared MIME type for the file part, when present.
+    :type multipart_file_content_type: Optional[str]
     """
 
     parameters: list[Parameter]
     media_type: Optional[str] = None
     body_is_raw: bool = False
     schema: Optional[OASchemaProperty] = None
+    multipart_file_field: Optional[str] = None
+    multipart_file_content_type: Optional[str] = None
 
 
 def _strip_model_name(qualified: str) -> str:
@@ -1011,7 +1017,8 @@ class OpenApiPythonClassRegistry(PythonClassRegistry):
         :type operation: OAOperation
         :return: SDK parameters and serialization metadata derived from the request body.
         :rtype: _ResolvedRequestBody
-        :raises ValueError: If media types differ, the body lacks a schema, or a component reference is unknown.
+        :raises ValueError: If media types differ, the body lacks a schema, a component reference is unknown, or a
+            multipart body does not have exactly one required binary property.
         """
         req_body, media_type, body_content = self._select_request_body_content(spec, operation)
         if req_body is None or body_content is None:
@@ -1036,6 +1043,36 @@ class OpenApiPythonClassRegistry(PythonClassRegistry):
                 self._parameter_from_schema_property(prop_name=prop_name, prop=prop, param_required=param_required)
                 for prop_name, prop in effective_schema.properties.items()
             ]
+            if media_type == 'multipart/form-data':
+                binary_fields = [
+                    (prop_name, prop)
+                    for prop_name, prop in effective_schema.properties.items()
+                    if prop.type == 'string' and prop.format == 'binary'
+                ]
+                operation_name = operation.operation_id or '<unnamed operation>'
+                if len(binary_fields) != 1:
+                    raise ValueError(
+                        f'Operation {operation_name!r} multipart request body must declare exactly one '
+                        f'string/binary property; found {len(binary_fields)}'
+                    )
+                file_field, _file_schema = binary_fields[0]
+                if file_field not in param_required:
+                    raise ValueError(
+                        f'Operation {operation_name!r} multipart file property {file_field!r} must be required'
+                    )
+                file_parameter = next(parameter for parameter in parameters if parameter.name == file_field)
+                file_parameter.python_type = 'Union[str, PathLike[str], BinaryIO]'
+
+                encoding = body_content.encoding
+                file_encoding = encoding.get(file_field, {}) if isinstance(encoding, dict) else {}
+                file_content_type = file_encoding.get('contentType') if isinstance(file_encoding, dict) else None
+                return _ResolvedRequestBody(
+                    parameters=parameters,
+                    media_type=media_type,
+                    schema=effective_schema,
+                    multipart_file_field=file_field,
+                    multipart_file_content_type=file_content_type,
+                )
             return _ResolvedRequestBody(
                 parameters=parameters,
                 media_type=media_type,
@@ -1044,6 +1081,12 @@ class OpenApiPythonClassRegistry(PythonClassRegistry):
             )
 
         # Scalar, array, and free-form object bodies are a single typed JSON value.
+        if media_type == 'multipart/form-data':
+            operation_name = operation.operation_id or '<unnamed operation>'
+            raise ValueError(
+                f'Operation {operation_name!r} multipart request body must be an object with exactly one '
+                'required string/binary property'
+            )
         parameter_name = operation.request_body_name or component_name or 'body'
         resolved_type = self._add_or_get_type_for_property(
             effective_schema,
@@ -1161,7 +1204,12 @@ class OpenApiPythonClassRegistry(PythonClassRegistry):
         # If so, use the model as the single body argument (instead of individual parameters).
         # POST → model.post()   PUT → model.put()
         # Skipped entirely when body_style is 'args'.
-        if self.body_style != 'args' and method.upper() in ('POST', 'PUT') and len(body_parameter) > 1:
+        if (
+            not resolved_body.multipart_file_field
+            and self.body_style != 'args'
+            and method.upper() in ('POST', 'PUT')
+            and len(body_parameter) > 1
+        ):
             body_field_names = frozenset(p.name for p in body_parameter)
             matched_model: Optional[str] = None
             for class_name, python_class in self._classes.items():
@@ -1290,6 +1338,8 @@ class OpenApiPythonClassRegistry(PythonClassRegistry):
             body_method_name=body_method_name,
             body_style=self.body_style if body_class_name else 'args',
             request_media_type=resolved_body.media_type,
+            multipart_file_field=resolved_body.multipart_file_field,
+            multipart_file_content_type=resolved_body.multipart_file_content_type,
             body_is_raw=resolved_body.body_is_raw,
             response_body=response_body,
             result=result,
