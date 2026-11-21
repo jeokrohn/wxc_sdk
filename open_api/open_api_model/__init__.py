@@ -133,8 +133,8 @@ class OASchemaProperty(OABaseModel):
     examples: Optional[Any] = None
     # ref for array items if type == 'array'
     items: Optional['OASchemaProperty'] = None
-    # enum values if type == 'string'
-    enum: Optional[list[Optional[str | int]]] = None
+    # enum values for supported scalar types
+    enum: Optional[list[Optional[str | int | bool]]] = None
     # properties if type == 'object'
     properties: Optional[dict[str, 'OASchemaProperty']] = None
     required: Optional[list[str]] = Field(default_factory=list)
@@ -168,11 +168,33 @@ class OASchemaProperty(OABaseModel):
     @classmethod
     def validate_enum(cls, v: Any, validation: ValidationInfo) -> Any:
         """
-        Validate enum. Only valid for type 'string' and 'integer'
+        Validate enum values for string, integer, and boolean schemas.
+
+        Boolean enums may omit ``type`` when every value is a JSON boolean. Boolean values
+        are checked by exact Python type because ``bool`` is a subclass of ``int``.
+
+        :param v: Raw enum values supplied by the OpenAPI document.
+        :type v: Any
+        :param validation: Validation context containing fields validated before ``enum``.
+        :type validation: ValidationInfo
+        :return: The original enum values for Pydantic field validation.
+        :rtype: Any
+        :raises ValueError: If the schema type or enum values are incompatible.
         """
-        data = validation.data
-        if data['type'] not in {'string', 'integer'}:
-            raise ValueError("enum is only valid for type 'string' and 'integer")
+        schema_type = validation.data.get('type')
+        values = v if isinstance(v, list) else []
+        non_null_values = [value for value in values if value is not None]
+
+        if schema_type == 'boolean':
+            if any(type(value) is not bool for value in non_null_values):
+                raise ValueError("boolean enum values must contain only 'true' or 'false'")
+        elif schema_type in {'string', 'integer'}:
+            if any(type(value) is bool for value in non_null_values):
+                raise ValueError("boolean enum values require type 'boolean' or an omitted type")
+        elif schema_type is None and values and all(type(value) is bool for value in values):
+            pass
+        else:
+            raise ValueError("enum is only valid for type 'string', 'integer', or 'boolean'")
         return v
 
     @model_validator(mode='after')
@@ -446,10 +468,15 @@ class OASpec(OABaseModel):
         Referenced component compositions and nested inline compositions are resolved recursively.
         Properties are merged and required fields are unioned. Identical duplicate properties are
         accepted because several upstream specifications repeat a base definition for documentation.
-
+        Some Webex specs place a ``oneOf`` inside an ``allOf`` branch only to express conditional
+        validation over properties already declared by the containing object. SDK models do not
+        evaluate that JSON Schema condition, so the branch is omitted only after checking that it
+        contributes no new object properties. This avoids both rejecting a representable model and
+        silently losing fields that the branch alone would introduce.
         :return: None.
         :raises ValueError: If a reference cannot be resolved, a composition contains a non-object
-            alternative, duplicate properties conflict, or component compositions form a cycle.
+            alternative, an omitted ``oneOf`` introduces undeclared properties, duplicate properties
+            conflict, or component compositions form a cycle.
         """
 
         def component_name(ref: str, context: str) -> str:
@@ -489,6 +516,50 @@ class OASpec(OABaseModel):
             ):
                 raise ValueError(f'{context}: conflicting allOf definitions for property {name!r}')
 
+        def one_of_property_names(
+            schema: OASchemaProperty,
+            context: str,
+            component_stack: tuple[str, ...],
+        ) -> set[str]:
+            """Collect object property names mentioned by an omitted ``oneOf`` constraint.
+
+            :param schema: Alternative whose object fields must be retained by the parent.
+            :type schema: OASchemaProperty
+            :param context: Human-readable composition context for errors.
+            :type context: str
+            :param component_stack: Component names currently being expanded.
+            :type component_stack: tuple[str, ...]
+            :return: Property names declared by this alternative and nested compositions.
+            :rtype: set[str]
+            :raises ValueError: If an alternative is cyclic, unresolved, or non-object.
+            """
+            if schema.ref:
+                name = component_name(schema.ref, context)
+                if name in component_stack:
+                    cycle = ' -> '.join((*component_stack, name))
+                    raise ValueError(f'{context}: oneOf reference cycle detected: {cycle}')
+                try:
+                    referenced = self.components.schemas[name]
+                except KeyError as error:
+                    raise ValueError(f'{context}: oneOf reference {schema.ref!r} could not be resolved') from error
+                return one_of_property_names(referenced, f'{context} -> {name}', (*component_stack, name))
+
+            if schema.type not in {None, 'object'} or schema.items is not None or schema.enum is not None:
+                raise ValueError(f'{context}: omitted oneOf constraints must contain object alternatives')
+
+            names = set(schema.properties or {})
+            for composition_field in ('all_of', 'any_of', 'one_of'):
+                alternatives = getattr(schema, composition_field)
+                for index, alternative in enumerate(alternatives or []):
+                    names.update(
+                        one_of_property_names(
+                            alternative,
+                            f'{context} {composition_field}[{index}]',
+                            component_stack,
+                        )
+                    )
+            return names
+
         def flatten_object(
             schema: OASchemaProperty,
             context: str,
@@ -497,9 +568,13 @@ class OASpec(OABaseModel):
             """Return merged properties and required names for one object composition.
 
             :param schema: Schema or reference participating in the composition.
+            :type schema: OASchemaProperty
             :param context: Human-readable composition context for errors.
+            :type context: str
             :param component_stack: Component names currently being expanded.
+            :type component_stack: tuple[str, ...]
             :return: Merged properties and required field names.
+            :rtype: tuple[dict[str, OASchemaProperty], set[str]]
             :raises ValueError: If the composition is invalid or cyclic.
             """
             if schema.ref:
@@ -523,8 +598,33 @@ class OASpec(OABaseModel):
             for prop_name, prop in schema.properties.items() if schema.properties else ():
                 merge_property(properties, prop_name, prop, context)
 
+            omitted_one_of_properties: list[tuple[str, set[str]]] = []
+            one_of_metadata_fields = {'one_of', 'description', 'title', 'example', 'examples', 'deprecated'}
             for index, alternative in enumerate(schema.all_of or []):
                 alternative_context = f'{context} allOf[{index}]'
+                if alternative.one_of is not None:
+                    # This is an allOf intersection branch, not an alternative object to emit.
+                    # The supported case carries only a oneOf validation condition and metadata.
+                    unexpected_fields = sorted(alternative.model_fields_set - one_of_metadata_fields)
+                    if unexpected_fields:
+                        raise ValueError(
+                            f'{alternative_context}: only constraint-only oneOf alternatives may be omitted; '
+                            f'unexpected fields: {", ".join(unexpected_fields)}'
+                        )
+                    if not alternative.one_of:
+                        raise ValueError(f'{alternative_context}: oneOf must contain at least one alternative')
+                    mentioned_properties: set[str] = set()
+                    for one_of_index, option in enumerate(alternative.one_of):
+                        mentioned_properties.update(
+                            one_of_property_names(
+                                option,
+                                f'{alternative_context} oneOf[{one_of_index}]',
+                                component_stack,
+                            )
+                        )
+                    omitted_one_of_properties.append((alternative_context, mentioned_properties))
+                    continue
+
                 alternative_properties, alternative_required = flatten_object(
                     alternative,
                     alternative_context,
@@ -533,6 +633,16 @@ class OASpec(OABaseModel):
                 for prop_name, prop in alternative_properties.items():
                     merge_property(properties, prop_name, prop, context)
                 required.update(alternative_required)
+
+            for omitted_context, mentioned_properties in omitted_one_of_properties:
+                # Keep omitting the logical condition only when every field it mentions already
+                # exists in the merged object shape; otherwise dropping it would hide SDK fields.
+                new_properties = sorted(mentioned_properties - properties.keys())
+                if new_properties:
+                    raise ValueError(
+                        f'{omitted_context}: omitted oneOf alternatives introduce properties not declared '
+                        f'by the object schema: {", ".join(new_properties)}'
+                    )
             return properties, required
 
         for schema_name, schema in self.components.schemas.items():
@@ -547,28 +657,41 @@ class OASpec(OABaseModel):
 
     def unify_one_of_schemas(self) -> None:
         """
-        Unify ``oneOf`` schemas in ``components/schemas`` in-place.
+        Normalize ``oneOf`` and object-shaped ``anyOf`` schemas in-place.
 
-        For every schema whose ``one_of`` field is set this method:
+        For every schema with ``oneOf`` or ``anyOf`` this method:
 
         1. Validates that no incompatible schema-defining fields are set. A redundant
            ``type: object`` is accepted.
-        2. Dereferences component alternatives and accepts inline object alternatives.
-        3. Computes the union of all properties across the alternatives.
-        4. Marks a property as *required* only when it is required in **every** alternative.
-        5. For enum-typed properties, merges the enum value lists across all alternatives
+        2. For object schemas with sibling ``properties`` or ``required``, keeps that declared
+           shape, adds properties mentioned only by alternatives as optional fields, and omits the
+           union constraint.
+        3. Otherwise, dereferences component ``oneOf`` alternatives and accepts inline object alternatives.
+        4. Computes the union of all properties across pure union alternatives.
+        5. Marks a property as *required* only when it is required in **every** alternative.
+        6. For enum-typed properties, merges the enum value lists across all alternatives
            that carry that property, preserving original order with duplicates removed.
-        6. Replaces ``one_of`` with the unified ``type='object'`` / ``properties`` / ``required``
+        7. Replaces ``one_of`` with the unified ``type='object'`` / ``properties`` / ``required``
            representation on the schema object so that downstream codegen sees a normal object.
 
-        Nested ``oneOf`` declarations are left intact for the type resolver. Component-level
-        declarations must contain only object schemas so this compatibility normalization cannot
-        silently change a primitive or array union into an object. Parsed ``not`` constraints are
-        intentionally ignored because generated SDK models do not implement JSON Schema logic.
+        Nested compositions and pure ``anyOf`` schemas are left intact for the type resolver. Pure
+        component-level ``oneOf`` declarations must contain only object schemas so this compatibility
+        normalization cannot silently change a primitive or array union into an object. Logical
+        ``oneOf``, ``anyOf``, and ``not`` constraints are omitted for object-shaped siblings because
+        generated SDK models do not implement JSON Schema logic. Alternative-only fields are made
+        optional and their enum restrictions are dropped.
+
+        This specifically handles object schemas such as organization schedule events, where the
+        top-level ``properties`` and ``required`` fields define the SDK model while sibling
+        ``oneOf``/``anyOf``/``not`` schemas describe conditional request validity. For example,
+        timed and all-day event branches constrain ``allDayEnabled`` and the time fields; weekly
+        recurrence branches constrain which weekday is true. The generated model retains those
+        fields and their declared base types, but does not claim to enforce those conditions.
 
         :return: None.
-        :raises ValueError: If a component-level ``oneOf`` is empty, contains a non-object
-            alternative, has an unresolved reference, or is combined with other schema-defining fields.
+        :raises ValueError: If a component-level union is empty, contains a non-object
+            alternative, has conflicting alternative property definitions, has an unresolved
+            reference, or is combined with unsupported schema-defining fields.
         """
 
         def ref_to_schema_name(ref: str) -> str:
@@ -576,8 +699,145 @@ class OASpec(OABaseModel):
             return ref_match.group(1) if ref_match else ref
 
         for schema_name, schema in self.components.schemas.items():
-            if schema.one_of is None:
+            composition_field = next(
+                (field for field in ('one_of', 'any_of') if getattr(schema, field) is not None),
+                None,
+            )
+            if composition_field is None:
                 continue
+            composition_name = 'oneOf' if composition_field == 'one_of' else 'anyOf'
+            alternatives = getattr(schema, composition_field)
+
+            if not alternatives:
+                raise ValueError(f'Schema {schema_name!r}: top-level {composition_name} must contain alternatives')
+
+            # A declared property map or required list distinguishes a base object shape from a
+            # pure union, whose fields must continue to be derived from its alternatives below.
+            object_shape_siblings = schema.properties is not None or 'required' in schema.model_fields_set
+            if object_shape_siblings:
+                if schema.type not in {None, 'object'}:
+                    raise ValueError(
+                        f'Schema {schema_name!r}: {composition_name} object siblings require type "object" '
+                        'or an omitted type'
+                    )
+
+                # Existing properties and required fields are the generated object shape. Keep
+                # them verbatim and drop only the logical composition constraints: the generated
+                # Pydantic model has no validators corresponding to JSON Schema oneOf/anyOf/not.
+                allowed_shape_fields = {
+                    'default',
+                    'deprecated',
+                    'description',
+                    'discriminator',
+                    'example',
+                    'examples',
+                    'nullable',
+                    'not_',
+                    composition_field,
+                    'properties',
+                    'read_only',
+                    'required',
+                    'title',
+                    'type',
+                }
+                unsupported_fields = sorted(
+                    field
+                    for field in schema.model_fields_set - allowed_shape_fields
+                    if getattr(schema, field) is not None
+                )
+                if unsupported_fields:
+                    raise ValueError(
+                        f'Schema {schema_name!r}: object {composition_name} cannot be omitted when other '
+                        'schema-defining '
+                        f'fields are set: {", ".join(unsupported_fields)}'
+                    )
+
+                sibling_shape_properties = {
+                    name: prop.model_copy(deep=True) for name, prop in (schema.properties or {}).items()
+                }
+                declared_property_names = set(sibling_shape_properties)
+                composition_schema_names: list[str] = []
+                for index, option in enumerate(alternatives):
+                    if option.ref:
+                        try:
+                            referenced_schema = self.get_schema(option.ref)
+                        except KeyError as error:
+                            raise ValueError(
+                                f'Schema {schema_name!r}: {composition_name} reference {option.ref!r} '
+                                'could not be resolved'
+                            ) from error
+                        composition_schema_names.append(ref_to_schema_name(option.ref))
+                    else:
+                        referenced_schema = option
+                        composition_schema_names.append(f'<inline:{index}>')
+
+                    has_object_keywords = referenced_schema.properties is not None or (
+                        'required' in referenced_schema.model_fields_set
+                    )
+                    if schema.type == 'object' and referenced_schema.not_ is not None:
+                        # A not-only branch is ambiguous without context. Under an explicitly
+                        # object-typed parent, it still constrains that object even though it does
+                        # not repeat properties or required names.
+                        has_object_keywords = True
+                    if referenced_schema.type not in {None, 'object'} or (
+                        referenced_schema.type is None and not has_object_keywords
+                    ):
+                        raise ValueError(
+                            f'Schema {schema_name!r}: {composition_name} alternatives must be object schemas '
+                            'or omit type '
+                            'while declaring properties or required'
+                        )
+                    for prop_name, prop in (referenced_schema.properties or {}).items():
+                        if prop_name in declared_property_names:
+                            # The parent definition supplies the stable SDK field type; an enum on
+                            # an alternative is only a branch-specific validation restriction.
+                            continue
+                        # Preserve a new field's base type so it remains representable in the SDK,
+                        # but drop its branch-local enum because the parent no longer enforces which
+                        # union branch was selected. Do not add alternative.required names below:
+                        # branch-only fields must remain optional in the combined object model.
+                        optional_property = prop.model_copy(deep=True)
+                        if optional_property.enum is not None:
+                            if (
+                                optional_property.type is None
+                                and optional_property.enum
+                                and all(type(enum_value) is bool for enum_value in optional_property.enum)
+                            ):
+                                optional_property.type = 'boolean'
+                            optional_property.enum = None
+                        existing = sibling_shape_properties.get(prop_name)
+                        if existing is not None:
+                            if existing.model_dump(by_alias=True, exclude_none=True) != optional_property.model_dump(
+                                by_alias=True, exclude_none=True
+                            ):
+                                raise ValueError(
+                                    f'Schema {schema_name!r}: conflicting {composition_name} definitions for '
+                                    f'property {prop_name!r}'
+                                )
+                        else:
+                            sibling_shape_properties[prop_name] = optional_property
+
+                log.info(
+                    'unify_object_union_schemas: schema_name=%s omitted_%s_refs=%s retained_properties=%s',
+                    schema_name,
+                    composition_name,
+                    sorted(composition_schema_names),
+                    list(sibling_shape_properties),
+                )
+                schema.type = 'object'
+                schema.properties = sibling_shape_properties
+                # Required fields are intentionally left as declared on the parent schema.
+                schema.not_ = None
+                setattr(schema, composition_field, None)
+                continue
+
+            # Pure anyOf components remain unions and are resolved by the code generator.
+            if composition_field == 'any_of':
+                continue
+
+            one_of_alternatives = schema.one_of
+            if one_of_alternatives is None:
+                raise ValueError(f'Schema {schema_name!r}: top-level oneOf must contain alternatives')
 
             # A redundant ``type: object`` is compatible with the object-only flattening.
             allowed_fields = {
@@ -603,11 +863,9 @@ class OASpec(OABaseModel):
                 )
 
             # --- 1. Resolve references and validate inline alternatives ---
-            if not schema.one_of:
-                raise ValueError(f'Schema {schema_name!r}: top-level oneOf must contain alternatives')
             referenced: list[OASchemaProperty] = []
             one_of_schema_names: list[str] = []
-            for index, option in enumerate(schema.one_of):
+            for index, option in enumerate(one_of_alternatives):
                 if option.ref:
                     try:
                         referenced_schema = self.get_schema(option.ref)

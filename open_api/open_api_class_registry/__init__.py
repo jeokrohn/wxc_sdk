@@ -497,6 +497,9 @@ class OpenApiPythonClassRegistry(PythonClassRegistry):
         """
         Resolve an OpenAPI property to a generated Python type.
 
+        Boolean enum constraints resolve directly to ``bool`` because the generator's enum
+        classes are string-valued and cannot preserve JSON boolean values.
+
         :param prop: OpenAPI schema property to resolve.
         :type prop: OASchemaProperty
         :param name: Owning generated class name.
@@ -533,6 +536,10 @@ class OpenApiPythonClassRegistry(PythonClassRegistry):
         except AttributeError:
             raise
 
+        if prop.enum and all(type(enum_value) is bool for enum_value in prop.enum):
+            # Boolean values cannot be members of the generated ``str, Enum`` classes used
+            # for string and integer enums; retain their JSON type as a Python bool instead.
+            return _ResolvedPythonType('bool')
         if prop.enum:
             # create an enum class
             # with the enum values as attributes

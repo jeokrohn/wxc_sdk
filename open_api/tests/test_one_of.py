@@ -465,6 +465,151 @@ def test_top_level_referenced_object_union_is_still_flattened() -> None:
     assert combined.required == ['shared']
 
 
+def test_top_level_one_of_with_object_siblings_keeps_declared_shape() -> None:
+    """Keep the base request model while omitting conditional timed/all-day validation.
+
+    :return: None.
+    :rtype: None
+    """
+    schemas = {
+        'CombinedResponse': {
+            'type': 'object',
+            'required': ['name'],
+            'properties': {
+                'name': {'type': 'string'},
+                'allDayEnabled': {'type': 'boolean'},
+                'startTime': {'type': 'string'},
+                'endTime': {'type': 'string'},
+            },
+            'oneOf': [
+                # Timed events require both times and constrain allDayEnabled to false.
+                {
+                    'required': ['startTime', 'endTime'],
+                    'properties': {'allDayEnabled': {'enum': [False]}},
+                },
+                # All-day events require allDayEnabled and prohibit time fields. The Python
+                # model keeps the parent shape but does not implement either validation rule.
+                {
+                    'required': ['allDayEnabled'],
+                    'properties': {'allDayEnabled': {'enum': [True]}},
+                    'not': {'required': ['startTime']},
+                },
+            ],
+        },
+    }
+    spec = OASpec.model_validate(_base_spec(schemas))
+
+    spec.unify_one_of_schemas()
+
+    combined = spec.components.schemas['CombinedResponse']
+    assert combined.type == 'object'
+    assert combined.one_of is None
+    assert combined.required == ['name']
+    assert list(combined.properties or {}) == ['name', 'allDayEnabled', 'startTime', 'endTime']
+    assert combined.properties is not None
+    assert combined.properties['allDayEnabled'].type == 'boolean'
+    assert combined.properties['allDayEnabled'].enum is None
+
+
+def test_top_level_one_of_infers_object_from_declared_shape() -> None:
+    """Infer a missing parent object type from its declared properties.
+
+    :return: None.
+    :rtype: None
+    """
+    schemas = {
+        'CombinedResponse': {
+            'properties': {'enabled': {'type': 'boolean'}},
+            'oneOf': [{'properties': {'enabled': {'enum': [True]}}}],
+        },
+    }
+    spec = OASpec.model_validate(_base_spec(schemas))
+
+    spec.unify_one_of_schemas()
+
+    combined = spec.components.schemas['CombinedResponse']
+    assert combined.type == 'object'
+    assert combined.one_of is None
+    assert list(combined.properties or {}) == ['enabled']
+
+
+def test_top_level_one_of_merges_new_properties_as_optional() -> None:
+    """Merge alternative-only fields without their enum or required constraints.
+
+    :return: None.
+    :rtype: None
+    """
+    schemas = {
+        'CombinedResponse': {
+            'type': 'object',
+            'required': ['enabled'],
+            'properties': {'enabled': {'type': 'boolean'}},
+            'oneOf': [
+                {
+                    'required': ['enabled', 'extra'],
+                    'properties': {
+                        'enabled': {'enum': [True]},
+                        'extra': {'type': 'string', 'enum': ['first']},
+                    },
+                },
+                {
+                    'required': ['extra'],
+                    'properties': {'extra': {'type': 'string', 'enum': ['second']}},
+                },
+            ],
+        },
+    }
+    spec = OASpec.model_validate(_base_spec(schemas))
+
+    spec.unify_one_of_schemas()
+
+    combined = spec.components.schemas['CombinedResponse']
+    assert combined.one_of is None
+    assert combined.required == ['enabled']
+    assert combined.properties is not None
+    assert combined.properties['extra'].type == 'string'
+    assert combined.properties['extra'].enum is None
+
+
+def test_top_level_one_of_rejects_scalar_alternatives_with_object_siblings() -> None:
+    """Reject explicit scalar alternatives when the parent declares an object shape.
+
+    :return: None.
+    :rtype: None
+    """
+    schemas = {
+        'CombinedResponse': {
+            'type': 'object',
+            'properties': {'enabled': {'type': 'boolean'}},
+            'oneOf': [{'type': 'string'}],
+        },
+    }
+    spec = OASpec.model_validate(_base_spec(schemas))
+
+    with pytest.raises(ValueError, match='oneOf alternatives must be object schemas'):
+        spec.unify_one_of_schemas()
+
+
+def test_top_level_one_of_rejects_an_additional_composition_sibling() -> None:
+    """Reject a second composition keyword alongside the object-shape sibling path.
+
+    :return: None.
+    :rtype: None
+    """
+    schemas = {
+        'CombinedResponse': {
+            'type': 'object',
+            'properties': {'enabled': {'type': 'boolean'}},
+            'oneOf': [{'properties': {'enabled': {'enum': [True]}}}],
+            'anyOf': [{'properties': {'enabled': {'enum': [False]}}}],
+        },
+    }
+    spec = OASpec.model_validate(_base_spec(schemas))
+
+    with pytest.raises(ValueError, match='object oneOf cannot be omitted.*any_of'):
+        spec.unify_one_of_schemas()
+
+
 def test_flattened_union_resolves_schema_free_object_references(tmp_path: Path) -> None:
     """
     Verify flattened object unions can reference schema-free map components.

@@ -10,9 +10,10 @@ from types import ModuleType
 from typing import Any, cast
 
 import pytest
+from pydantic import ValidationError
 
 from open_api.open_api_code_generator import OACodeGenerator  # type: ignore[import-untyped]
-from open_api.open_api_model import OASchemaProperty  # type: ignore[import-untyped]
+from open_api.open_api_model import OASchemaProperty, OASpec  # type: ignore[import-untyped]
 from open_api.open_api_sources import OpenApiSpecInfo  # type: ignore[import-untyped]
 
 
@@ -213,6 +214,169 @@ def test_parser_accepts_nested_any_of_alternatives() -> None:
     assert prop.any_of[1].items is not None
     assert prop.any_of[1].items.any_of is not None
     assert [option.type for option in prop.any_of[1].items.any_of] == ['string', 'integer']
+
+
+def test_unify_any_of_with_object_siblings_keeps_declared_shape() -> None:
+    """Keep object fields and required names while omitting sibling ``anyOf`` constraints.
+
+    :return: None.
+    :rtype: None
+    """
+    spec = OASpec.model_validate(
+        _base_spec(
+            {
+                'CombinedResponse': {
+                    'type': 'object',
+                    'required': ['name'],
+                    'properties': {
+                        'name': {'type': 'string'},
+                        'monday': {'type': 'boolean'},
+                    },
+                    'anyOf': [
+                        # The parent declares monday as bool; this branch narrows it to true and
+                        # introduces mondayLabel, which must survive as an optional shape field.
+                        {
+                            'required': ['monday', 'mondayLabel'],
+                            'properties': {
+                                'monday': {'enum': [True]},
+                                'mondayLabel': {'type': 'string', 'enum': ['Monday']},
+                            },
+                        },
+                        # This constraint-only branch is valid in the context of the object parent,
+                        # even though it has no type, properties, or required list of its own.
+                        {'not': {'required': ['monday']}},
+                    ],
+                    # The converter's generated ApiModel has no JSON Schema validator for this rule.
+                    'not': {'required': ['monday']},
+                },
+            }
+        )
+    )
+
+    spec.unify_all_of_schemas()
+    spec.unify_one_of_schemas()
+
+    response = spec.components.schemas['CombinedResponse']
+    assert response.type == 'object'
+    assert response.any_of is None
+    assert response.not_ is None
+    assert response.required == ['name']
+    assert list(response.properties or {}) == ['name', 'monday', 'mondayLabel']
+    assert response.properties is not None
+    assert response.properties['monday'].enum is None
+    assert response.properties['mondayLabel'].type == 'string'
+    assert response.properties['mondayLabel'].enum is None
+
+
+def test_generator_emits_object_fields_with_any_of_siblings(tmp_path: Path) -> None:
+    """Generate the declared object model and ignore its sibling ``anyOf`` constraint.
+
+    :param tmp_path: Pytest-provided temporary directory.
+    :type tmp_path: pathlib.Path
+    :return: None.
+    :rtype: None
+    """
+    spec = _base_spec(
+        {
+            'CombinedResponse': {
+                'type': 'object',
+                'properties': {
+                    'monday': {'type': 'boolean'},
+                    'tuesday': {'type': 'boolean'},
+                },
+                'anyOf': [
+                    {'required': ['monday'], 'properties': {'monday': {'enum': [True]}}},
+                    {'required': ['tuesday'], 'properties': {'tuesday': {'enum': [True]}}},
+                ],
+            },
+        }
+    )
+
+    source = _generate_source(spec, tmp_path)
+
+    assert 'monday: Optional[bool] = None' in source
+    assert 'tuesday: Optional[bool] = None' in source
+
+
+@pytest.mark.parametrize(
+    'schema',
+    [
+        {'type': 'boolean', 'enum': [True]},
+        {'type': 'boolean', 'enum': [False, True]},
+        {'enum': [True]},
+        {'enum': [False]},
+    ],
+)
+def test_parser_accepts_boolean_enums(schema: dict[str, Any]) -> None:
+    """
+    Verify explicitly typed and type-inferred boolean enum schemas are accepted.
+
+    :param schema: Boolean enum schema to validate.
+    :type schema: dict[str, Any]
+    :return: None.
+    :rtype: None
+    """
+    prop = OASchemaProperty.model_validate(schema)
+
+    assert prop.enum is not None
+    assert all(type(value) is bool for value in prop.enum)
+
+
+@pytest.mark.parametrize(
+    'schema',
+    [
+        {'enum': [True, 'enabled']},
+        {'enum': [True, 1]},
+        {'type': 'string', 'enum': [True]},
+        {'type': 'integer', 'enum': [False]},
+        {'type': 'boolean', 'enum': [1]},
+        {'type': 'boolean', 'enum': ['true']},
+    ],
+)
+def test_parser_rejects_mixed_or_mismatched_boolean_enums(schema: dict[str, Any]) -> None:
+    """
+    Verify boolean enum members cannot be mixed with or declared as other scalar types.
+
+    :param schema: Invalid boolean enum schema to validate.
+    :type schema: dict[str, Any]
+    :return: None.
+    :rtype: None
+    """
+    with pytest.raises(ValidationError):
+        OASchemaProperty.model_validate(schema)
+
+
+def test_generator_emits_boolean_enums_as_bool(tmp_path: Path) -> None:
+    """
+    Verify explicit, inferred, and composed boolean enums generate Python ``bool`` fields.
+
+    :param tmp_path: Pytest-provided temporary directory.
+    :type tmp_path: pathlib.Path
+    :return: None.
+    :rtype: None
+    """
+    boolean_enum_schema = _base_spec(
+        {
+            'CombinedResponse': {
+                'type': 'object',
+                'properties': {
+                    'explicit': {'type': 'boolean', 'enum': [True]},
+                    'inferred': {'enum': [False]},
+                    'choice': {'anyOf': [{'enum': [True]}, {'enum': [False]}]},
+                },
+            },
+        }
+    )
+
+    code_gen = _build_generator(boolean_enum_schema, tmp_path)
+    source = code_gen.source(with_example=False)
+
+    assert 'explicit: Optional[bool] = None' in source
+    assert 'inferred: Optional[bool] = None' in source
+    assert 'choice: Optional[bool] = None' in source
+    assert 'class CombinedResponseExplicit(str, Enum):' not in source
+    assert 'class CombinedResponseInferred(str, Enum):' not in source
+    assert 'class CombinedResponseChoiceAnyOf1(str, Enum):' not in source
 
 
 def test_generator_emits_nested_unions_and_tracks_references(tmp_path: Path) -> None:
