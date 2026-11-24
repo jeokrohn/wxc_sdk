@@ -498,3 +498,193 @@ def test_added_only_treats_new_generated_file_as_all_added(
 
     assert [match.generated.name for match in result.matches] == ['GeneratedThing']
     assert result.matches[0].status == 'matched'
+
+
+def test_model_candidate_report_includes_alias_and_requiredness_differences(tmp_path: Path) -> None:
+    """Verify identical field names expose aliases and requiredness differences.
+
+    :param tmp_path: Pytest temporary directory.
+    :type tmp_path: Path
+    :return: ``None``.
+    :rtype: None
+    """
+    result = analyze(
+        tmp_path,
+        """
+        from typing import Optional
+        from wxc_sdk.base import ApiModel
+        from pydantic import Field
+
+
+        class GeneratedThing(ApiModel):
+            #: Generated description.
+            value: Optional[str] = Field(default=None, alias='wireValue')
+            required_value: Optional[str] = None
+        """,
+        {
+            '__init__.py': """
+                from wxc_sdk.base import ApiModel
+                from typing import Optional
+                from pydantic import Field
+
+
+                class ExistingThing(ApiModel):
+                    value: Optional[str] = Field(default=None, alias='differentWireName')
+                    required_value: str
+            """,
+        },
+    )
+
+    match = matches_by_generated_name(result)['GeneratedThing']
+    differences = fem.model_shape_differences(match.generated, match.candidates[0])
+
+    assert 'value' in differences
+    assert any('alias:' in difference for difference in differences['value'])
+    assert any('Field options:' in difference for difference in differences['value'])
+    assert 'required_value' in differences
+    assert any('required:' in difference for difference in differences['required_value'])
+
+
+def test_enum_candidate_report_matches_wire_values(tmp_path: Path) -> None:
+    """Verify enum candidates are found from equal wire values.
+
+    :param tmp_path: Pytest temporary directory.
+    :type tmp_path: Path
+    :return: ``None``.
+    :rtype: None
+    """
+    result = analyze(
+        tmp_path,
+        """
+        from enum import Enum
+
+
+        class GeneratedScheduleType(str, Enum):
+            business_hours = 'businessHours'
+            holidays = 'holidays'
+        """,
+        {
+            '__init__.py': """
+                from enum import Enum
+
+
+                class ScheduleType(str, Enum):
+                    business_hours = 'businessHours'
+                    holidays = 'holidays'
+            """,
+        },
+    )
+
+    match = result.enum_matches[0]
+    assert match.generated.values == frozenset({"'businessHours'", "'holidays'"})
+    assert [candidate.name for candidate in match.sdk_candidates] == ['ScheduleType']
+
+
+def test_multi_file_audit_finds_cross_stub_model_and_enum_candidates(tmp_path: Path) -> None:
+    """Verify selected files are compared with one another as well as the SDK.
+
+    :param tmp_path: Pytest temporary directory.
+    :type tmp_path: Path
+    :return: ``None``.
+    :rtype: None
+    """
+    generated_dir = tmp_path / 'open_api' / 'generated'
+    first_file = write_py(
+        generated_dir / 'first_auto.py',
+        """
+        from enum import Enum
+        from wxc_sdk.base import ApiModel
+
+
+        class FirstMode(str, Enum):
+            active = 'ACTIVE'
+            inactive = 'INACTIVE'
+
+
+        class FirstModel(ApiModel):
+            identifier: str
+        """,
+    )
+    second_file = write_py(
+        generated_dir / 'second_auto.py',
+        """
+        from enum import Enum
+        from wxc_sdk.base import ApiModel
+
+
+        class SecondMode(str, Enum):
+            enabled = 'ACTIVE'
+            disabled = 'INACTIVE'
+
+
+        class SecondModel(ApiModel):
+            identifier: str
+        """,
+    )
+
+    result = fem.analyse_generated_files(
+        generated_files=[first_file, second_file],
+        sdk_root=tmp_path / 'wxc_sdk',
+        changed_only=True,
+    )
+
+    model_matches = matches_by_generated_name(result)
+    assert [candidate.name for candidate in model_matches['FirstModel'].generated_candidates] == ['SecondModel']
+    enum_matches = {match.generated.name: match for match in result.enum_matches}
+    assert [candidate.name for candidate in enum_matches['FirstMode'].generated_candidates] == ['SecondMode']
+
+
+def test_changed_only_audit_includes_changed_model_and_enum(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Verify changed-only mode compares modified declarations, not just additions.
+
+    :param monkeypatch: Pytest monkeypatch fixture.
+    :type monkeypatch: pytest.MonkeyPatch
+    :param tmp_path: Pytest temporary directory.
+    :type tmp_path: Path
+    :return: ``None``.
+    :rtype: None
+    """
+    generated_file = write_py(
+        tmp_path / 'open_api' / 'generated' / 'feature_auto.py',
+        """
+        from enum import Enum
+        from wxc_sdk.base import ApiModel
+
+
+        class ChangedMode(str, Enum):
+            active = 'ACTIVE'
+            paused = 'PAUSED'
+
+
+        class UnchangedModel(ApiModel):
+            value: str
+        """,
+    )
+    monkeypatch.setattr(
+        fem,
+        'load_generated_source_at_ref',
+        lambda generated_file, base_ref: textwrap.dedent(
+            """
+            from enum import Enum
+            from wxc_sdk.base import ApiModel
+
+
+            class ChangedMode(str, Enum):
+                active = 'ACTIVE'
+                paused = 'INACTIVE'
+
+
+            class UnchangedModel(ApiModel):
+                value: str
+            """
+        ),
+    )
+
+    result = fem.analyse_generated_files(
+        generated_files=[generated_file],
+        sdk_root=tmp_path / 'wxc_sdk',
+        changed_only=True,
+    )
+
+    assert result.matches == ()
+    assert [enum.name for enum in result.generated_enums] == ['ChangedMode']
