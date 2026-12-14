@@ -71,6 +71,7 @@ SERVICE_APP_ENVS = (
 SERVICE_APP_REDIRECT_URL = 'http://localhost:6001/redirect'
 REQUIRED_COLUMNS = ('model', 'mac_address', 'display_name')
 RESULT_COLUMNS = ('result',)
+MAC_VALIDATION_BATCH_SIZE = 50
 
 
 @dataclass(frozen=True)
@@ -389,31 +390,34 @@ def process_rows(
             else:
                 owners[index] = owner_result
 
-    # Validate all eligible MACs together; retain each original trimmed value for creation.
+    # Validate MACs in bounded batches; retain each original value for device creation.
     eligible = [
         index
         for index, row in enumerate(rows)
         if index not in row_errors and _mac_key(str(row['mac_address']).strip()) not in duplicate_keys
     ]
     mac_errors: dict[int, str] = {}
-    if eligible:
+    for offset in range(0, len(eligible), MAC_VALIDATION_BATCH_SIZE):
+        batch_indices = eligible[offset : offset + MAC_VALIDATION_BATCH_SIZE]
+        macs = [str(rows[index]['mac_address']).strip() for index in batch_indices]
         try:
-            macs = [str(rows[index]['mac_address']).strip() for index in eligible]
             # The validation endpoint requires 12 hexadecimal characters without separators.
             api_macs = [mac.replace(':', '') for mac in macs]
             validation = api.telephony.devices.validate_macs(api_macs)
-            if validation.status != ValidationStatus.ok:
-                status_by_mac = {_mac_key(item.mac): item for item in (validation.mac_status or [])}
-                for index, mac in zip(eligible, macs, strict=True):
-                    status = status_by_mac.get(_mac_key(mac))
-                    if status is None:
-                        mac_errors[index] = 'MAC validation response omitted this address'
-                    elif status.state != MACState.available:
-                        description = status.message or status.state.value
-                        mac_errors[index] = f'MAC address is not available: {description}'
         except Exception as error:
-            for index in eligible:
+            for index in batch_indices:
                 mac_errors[index] = f'MAC validation failed: {error}'
+            continue
+
+        if validation.status != ValidationStatus.ok:
+            status_by_mac = {_mac_key(item.mac): item for item in (validation.mac_status or [])}
+            for index, mac in zip(batch_indices, macs, strict=True):
+                status = status_by_mac.get(_mac_key(mac))
+                if status is None:
+                    mac_errors[index] = 'MAC validation response omitted this address'
+                elif status.state != MACState.available:
+                    description = status.message or status.state.value
+                    mac_errors[index] = f'MAC address is not available: {description}'
 
     for index, row in enumerate(rows):
         if index in row_errors:
