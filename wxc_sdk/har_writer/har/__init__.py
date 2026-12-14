@@ -176,6 +176,10 @@ class HARRequest(HARModel):
     @model_validator(mode='after')
     def val_model(self) -> 'HARRequest':
         """
+        Normalize request data for HAR serialization.
+
+        :return: Validated HAR request.
+        :raises UnicodeDecodeError: If a JSON request body is not valid UTF-8.
 
         :meta private:
         """
@@ -208,8 +212,12 @@ class HARRequest(HARModel):
                 content_type = self.headers['Content-Type'].lower()
                 if content_type.startswith('application/json'):
                     # Handle application/json
+                    body_size = len(pd) if isinstance(pd, bytes) else len(pd.encode('utf-8'))
+                    if isinstance(pd, bytes):
+                        # HAR stores JSON request bodies as text; Requests exposes them as UTF-8 bytes.
+                        pd = pd.decode('utf-8')
                     self.postData = PostData(text=pd, mimeType=content_type)
-                    self.bodySize = len(pd)
+                    self.bodySize = body_size
                 elif content_type.startswith('multipart/form-data'):
                     if isinstance(pd, requests_toolbelt.MultipartEncoder):
                         pd: requests_toolbelt.MultipartEncoder  # type: ignore[no-redef]

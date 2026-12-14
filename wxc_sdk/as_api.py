@@ -10,7 +10,8 @@ from dataclasses import dataclass
 from datetime import datetime, date, timedelta
 from enum import Enum
 from io import BufferedReader
-from typing import Any, Union, Optional, Literal, Self
+from os import PathLike
+from typing import Any, BinaryIO, Union, Optional, Literal, Self
 
 import pytz
 from dateutil import tz
