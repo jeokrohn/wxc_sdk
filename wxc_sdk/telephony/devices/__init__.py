@@ -124,6 +124,9 @@ class LineKeyType(str, Enum):
     closed = 'CLOSED'
     #: Allows users to manage call forwarding for features via schedule-based routing.
     mode_management = 'MODE_MANAGEMENT'
+    #: Displays voicemail access lines such as call queues, hunt groups, or auto attendants that the device owner is a
+    #: member of. Allows the owner to access voicemail for those features.
+    voicemail_access = 'VOICEMAIL_ACCESS'
 
 
 class SupportedDevice(ApiModel):
