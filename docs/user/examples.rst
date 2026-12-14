@@ -69,7 +69,6 @@ Source: |modify_voicemail.py|_
 .. literalinclude:: ../../examples/modify_voicemail.py
     :linenos:
 
-
 Holiday schedule w/ US national holidays for all US locations
 -------------------------------------------------------------
 
@@ -582,6 +581,38 @@ Source: |workspace_w_3rd_party.py|_
 .. literalinclude:: ../../examples/workspace_w_3rd_party.py
     :linenos:
 
+Provision Poly devices from a CSV
+---------------------------------
+
+This example validates supported third-party device models, MAC addresses, and user or workspace display names before
+creating devices. It writes one result row for each input row with a ``result`` column indicating success or the row
+error. Use ``--dry-run`` to check the CSV without creating devices. Add
+``--log-file requests.log`` to capture SDK debug logs, or use a ``.har`` extension (for example,
+``--log-file requests.har``) for HAR output. The SDK masks bearer authorization headers in HAR output, but the logs can
+include secrets in request or response bodies. Log files are written with owner-only permissions; protect them
+accordingly.
+
+The input CSV requires ``model``, ``mac_address``, and ``display_name`` columns. Colon-separated MAC addresses are
+accepted and stripped of colons for validation and creation. A sample input is provided here:
+
+.. literalinclude:: ../../examples/bulk_poly_devices.csv (sample)
+    :language: csv
+
+The script accepts an explicit ``--token``, ``WEBEX_ACCESS_TOKEN``, or service app credentials in
+``bulk_poly_devices.env``. The output report and cached service app tokens are written with owner-only permissions.
+Copy and fill in this environment file to use a service app:
+
+.. literalinclude:: ../../examples/bulk_poly_devices.env (sample)
+    :language: text
+
+Source: |bulk_poly_devices.py|_
+
+.. |bulk_poly_devices.py| replace:: ``bulk_poly_devices.py``
+
+.. literalinclude:: ../../examples/bulk_poly_devices.py
+    :linenos:
+
+
 
 .. _examples directory on GitHub: https://github.com/jeokrohn/wxc_sdk/tree/master/examples
 .. _"Integrations" page on developer.cisco.com: https://developer.webex.com/docs/integrations
@@ -607,6 +638,7 @@ Source: |workspace_w_3rd_party.py|_
 .. _add_numbers.py: https://github.com/jeokrohn/wxc_sdk/blob/master/examples/add_numbers.py
 .. _ocp_pattern.py: https://github.com/jeokrohn/wxc_sdk/blob/master/examples/ocp_pattern.py
 .. _workspace_w_3rd_party.py: https://github.com/jeokrohn/wxc_sdk/blob/master/examples/workspace_w_3rd_party.py
+.. _bulk_poly_devices.py: https://github.com/jeokrohn/wxc_sdk/blob/master/examples/bulk_poly_devices.py
 
 .. _webbrowser module: https://docs.python.org/3/library/webbrowser.html
 .. _My Webex Apps on developer.webex.com: https://developer.webex.com/my-apps
