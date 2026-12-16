@@ -22,13 +22,13 @@ from time import sleep
 from typing import ClassVar, Optional
 from unittest import skip
 
-import yaml
 from dotenv import load_dotenv
 from pydantic import TypeAdapter
 from test_helper.randomuser import User
 
 from tests.base import TestCaseWithLog, TestCaseWithUsers, TestWithLocations, WithIntegrationTokens, async_test
 from tests.testutil import available_extensions_gen, random_users
+from tests.token_cache import UnitTestTokenCache
 from wxc_sdk import WebexSimpleApi
 from wxc_sdk.as_api import AsWebexSimpleApi
 from wxc_sdk.as_rest import AsRestError
@@ -96,23 +96,14 @@ def get_tokens() -> Optional[Tokens]:
         """
         Get service app tokens from cache file, return None if cache does not exist
         """
-        path = yml_path()
-        if not os.path.isfile(path):
-            return None
-        try:
-            with open(path) as f:
-                data = yaml.safe_load(f)
-            tokens = Tokens.model_validate(data)
-        except Exception:
-            return None
-        return tokens
+        data = UnitTestTokenCache.read('service-app.scim', yml_path())
+        return Tokens.model_validate(data) if data else None
 
     def write_tokens_to_file(tokens: Tokens):
         """
         Write tokens to cache
         """
-        with open(yml_path(), mode='w') as f:
-            yaml.safe_dump(tokens.model_dump(exclude_none=True), f)
+        UnitTestTokenCache.write('service-app.scim', yml_path(), tokens.model_dump(exclude_none=True))
 
     def get_access_token() -> Tokens:
         """

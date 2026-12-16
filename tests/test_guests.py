@@ -12,6 +12,7 @@ import yaml
 from pydantic import TypeAdapter, ValidationError
 
 from tests.base import TestCaseWithLog
+from tests.token_cache import UnitTestTokenCache
 from wxc_sdk import WebexSimpleApi
 from wxc_sdk.guests import Guest
 from wxc_sdk.integration import Integration
@@ -33,26 +34,13 @@ def get_tokens() -> Optional[Tokens]:
         return path
 
     def read_tokens_from_file() -> Optional[Tokens]:
-        """
-        Get service app tokens from cache file, return None if cache does not exist
-        """
-        path = yml_path()
-        if not os.path.isfile(path):
-            return None
-        try:
-            with open(path) as f:
-                data = yaml.safe_load(f)
-            tokens = Tokens.model_validate(data)
-        except:
-            return None
-        return tokens
+        """Read guest service-app tokens from the platform token cache."""
+        data = UnitTestTokenCache.read('service-app.guests', yml_path())
+        return Tokens.model_validate(data) if data else None
 
     def write_tokens_to_file(tokens: Tokens):
-        """
-        Write tokens to cache
-        """
-        with open(yml_path(), mode='w') as f:
-            yaml.safe_dump(tokens.model_dump(exclude_none=True), f)
+        """Write guest service-app tokens to the platform token cache."""
+        UnitTestTokenCache.write('service-app.guests', yml_path(), tokens.model_dump(exclude_none=True))
 
     def get_access_token() -> Tokens:
         """

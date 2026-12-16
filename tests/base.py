@@ -12,6 +12,7 @@ import os
 import random
 import re
 import socketserver
+import sys
 import threading
 import time
 import urllib.parse
@@ -36,12 +37,12 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
-from yaml import safe_load
 from yaml.scanner import ScannerError
 
 load_dotenv()
 
 from tests.testutil import create_random_calling_user, create_workspace_with_webex_calling
+from tests.token_cache import UnitTestTokenCache
 from wxc_sdk import WebexSimpleApi
 from wxc_sdk.all_types import Person
 from wxc_sdk.as_api import AsWebexSimpleApi
@@ -144,25 +145,20 @@ def get_tokens() -> Optional[Tokens]:
     :rtype: Tokens
     """
 
-    def yml_path() -> str:
-        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'testtoken.yml')
-        return path
-
-    # noinspection PyShadowingNames
-    def write_tokens(*, tokens: Tokens):
-        with open(yml_path(), mode='w') as f:
-            yaml.dump(json.loads(tokens.model_dump_json()), f)
-        return
-
-    # read tokens from file
+    yml_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'testtoken.yml')
     integration = AdminIntegration()
     try:
-        with open(yml_path()) as f:
-            data = safe_load(f)
-            tokens = Tokens.model_validate(data)
+        data = UnitTestTokenCache.read('admin', yml_path)
+        tokens = Tokens.model_validate(data) if data else None
     except Exception as e:
+        if sys.platform == 'darwin':
+            raise
         log.debug(f'failed to read tokens from file: {e}')
         tokens = None
+
+    def write_tokens(*, tokens: Tokens):
+        UnitTestTokenCache.write('admin', yml_path, json.loads(tokens.model_dump_json()))
+
     if tokens:
         # validate tokens
         tokens: Tokens
@@ -294,7 +290,16 @@ class WithIntegrationTokens(TestCase):
         path = os.path.join(
             os.path.dirname(os.path.abspath(__file__)), f'{cls.integration_token_identifier.lower()}.yml'
         )
-        tokens = integration.get_cached_tokens_from_yml(yml_path=path)
+        cache_name = f'integration.{cls.integration_token_identifier.lower()}'
+
+        def read_tokens() -> Optional[Tokens]:
+            data = UnitTestTokenCache.read(cache_name, path)
+            return Tokens.model_validate(data) if data else None
+
+        def write_tokens(tokens: Tokens) -> None:
+            UnitTestTokenCache.write(cache_name, path, json.loads(tokens.model_dump_json()))
+
+        tokens = integration.get_cached_tokens(read_from_cache=read_tokens, write_to_cache=write_tokens)
         return tokens
 
     @classmethod
@@ -1159,9 +1164,11 @@ class UserTokens(TestCaseWithLog):
 
     @classmethod
     def write_user_cache(cls):
-        with open(cls._cache_file, 'w') as f:
-            yaml.dump(TokenCache.dump_python(cls._token_cache, mode='json'), f)
-        return
+        """Persist the per-user token map in the platform token cache.
+
+        :raises RuntimeError: If macOS Keychain storage is unavailable or fails.
+        """
+        UnitTestTokenCache.write('users', cls._cache_file, TokenCache.dump_python(cls._token_cache, mode='json'))
 
     @classmethod
     def read_and_validate_user_cache(cls):
@@ -1169,9 +1176,8 @@ class UserTokens(TestCaseWithLog):
         Read token cache from file and validate tokens
         """
         try:
-            with open(cls._cache_file) as f:
-                data = yaml.safe_load(f)
-                cls._token_cache = TokenCache.validate_python(data)
+            data = UnitTestTokenCache.read('users', cls._cache_file)
+            cls._token_cache = TokenCache.validate_python(data) if data else {}
         except FileNotFoundError:
             cls._token_cache = {}
 

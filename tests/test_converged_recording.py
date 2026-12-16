@@ -4,11 +4,11 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import ClassVar, Optional
 
-import yaml
 from dotenv import load_dotenv
 from pydantic import TypeAdapter
 
 from tests.base import TestCaseWithLog, WithIntegrationTokens
+from tests.token_cache import UnitTestTokenCache
 from wxc_sdk import WebexSimpleApi
 from wxc_sdk.base import webex_id_to_uuid
 from wxc_sdk.converged_recordings import ConvergedRecording, ConvergedRecordingMeta
@@ -65,23 +65,14 @@ class WithRecordingServiceApp(TestCaseWithLog):
             """
             Get service app tokens from cache file, return None if cache does not exist
             """
-            path = yml_path()
-            if not os.path.isfile(path):
-                return None
-            try:
-                with open(path) as f:
-                    data = yaml.safe_load(f)
-                tokens = Tokens.model_validate(data)
-            except Exception:
-                return None
-            return tokens
+            data = UnitTestTokenCache.read(f'service-app.{file_prefix}', yml_path())
+            return Tokens.model_validate(data) if data else None
 
         def write_tokens_to_file(tokens: Tokens):
             """
             Write tokens to cache
             """
-            with open(yml_path(), mode='w') as f:
-                yaml.safe_dump(tokens.model_dump(exclude_none=True), f)
+            UnitTestTokenCache.write(f'service-app.{file_prefix}', yml_path(), tokens.model_dump(exclude_none=True))
 
         def get_access_token() -> Tokens:
             """

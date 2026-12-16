@@ -92,6 +92,7 @@ dev = [
     "types-pyyaml>=6.0.12.20250915",
     "webex-kms-sdk>=0.3.0",
     "pycountry>=26.2.16",
+    "keyring>=25,<26",
 ]
 
 [tool.uv]
